@@ -28,6 +28,9 @@ C++20, header-only core, no external libraries.
 | `include/tickscope/net.hpp` | UDP sockets and the clock shared with the kernel: `SO_TIMESTAMP_MONOTONIC` (macOS) / `SO_TIMESTAMPNS` (Linux) receive timestamps |
 | `src/net_send.cpp` | Plays captures onto the network as UDP multicast (loopback, TTL 0) at recorded pace or faster; appends the send time to each datagram |
 | `src/net_recv.cpp` | The engine fed from a socket (spin or blocking receive): send→kernel, kernel→engine, stages 2–7, kernel→out; lost datagrams from sequence gaps |
+| `include/tickscope/rt.hpp` | #10 scheduling settings: QoS user-interactive, macOS real-time time-constraint policy; Linux nice, SCHED_FIFO, mlockall, core pinning |
+| `src/jitter.cpp` | #10 OS noise on one thread: gaps in a busy loop, lateness of a 1 ms wake-up |
+| `run_jitter.sh` | #10: jitter and net_recv at recorded pace under each setting → `results/jitter/summary.md` |
 | `run_net.sh` | #9: recorded pace and faster, spin vs blocking, large vs small socket buffer → `results/net/summary.md` |
 
 ## Run

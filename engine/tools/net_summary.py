@@ -17,7 +17,7 @@ def main():
     rows = ["| Run | Receive | Sent/s | Lost | Socket buffer | send→kernel p50 / p99 | kernel→engine p50 / p99 / p99.9 | "
             "engine (stages 2–7) p50 / p99 | **kernel→out** p50 / p99 / p99.9 |",
             "|---|---|---|---|---|---|---|---|---|"]
-    clock = ""
+    clock, machine = "", platform.platform()
     for name in ORDER:
         p = R / f"{name}.json"
         if not p.exists():
@@ -32,10 +32,11 @@ def main():
                     f"{us(k['p50'])} / {us(k['p99'])} / {us(k['p99.9'])} | {us(e['p50'])} / {us(e['p99'])} | "
                     f"**{us(o['p50'])} / {us(o['p99'])} / {us(o['p99.9'])}** |")
         clock = j["clock"]
+        machine = j.get("os") or ("macOS, Apple Silicon" if "mach" in clock["net"] else platform.platform())
     text = ["# Network receive (#9)", "",
             "2025-03-27 08:30 CT packets sent as UDP multicast on this machine (loopback, TTL 0) by `net_send`, "
             "received from a socket by `net_recv` (hash book). All times in microseconds.", "",
-            f"Machine: {platform.platform()}. Clocks: {clock}.", "",
+            f"Machine: {machine}. Clocks: net `{clock['net']}`, stages `{clock['stages']}` ({clock['stage_resolution_ns']} ns ticks).", "",
             "- **send→kernel**: `sendto()` called until the kernel queued the datagram on the receiving socket.",
             "- **kernel→engine**: from that kernel timestamp until `recvmsg()` returned it to the engine: time "
             "waiting behind earlier packets in the socket buffer, plus the spin poll or the thread wake-up, plus the "

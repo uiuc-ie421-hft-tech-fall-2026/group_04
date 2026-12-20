@@ -1,0 +1,30 @@
+{
+ "label": "x1_spin",
+ "mode": "spin",
+ "book": "hash",
+ "group": "239.255.31.10",
+ "iface": "127.0.0.1",
+ "rcvbuf_bytes": 8388608,
+ "packets": 113351,
+ "lost": 0,
+ "lost_pct": 0.0000,
+ "seconds": 119.99,
+ "packets_per_second": 945,
+ "no_kernel_timestamp": 0,
+ "framing_errors": 0,
+ "orders_out": 27375,
+ "empty_polls": 399553689,
+ "clock": {"net": "mach_absolute_time + SO_TIMESTAMP_MONOTONIC", "stages": "mach_absolute_time", "stage_resolution_ns": 41.67},
+ "latency_ns": {
+  "0a_wire_send_to_kernel": {"mean": 192896.4, "p50": 80417, "p90": 471917, "p99": 1545209, "p99.9": 2589958, "max": 3200000},
+  "0b_kernel_to_engine": {"mean": 20554.5, "p50": 12750, "p90": 46875, "p99": 157542, "p99.9": 468875, "max": 1089125},
+  "2_parse": {"mean": 7.9, "p50": 0, "p90": 42, "p99": 42, "p99.9": 125, "max": 667},
+  "3_decode": {"mean": 34.6, "p50": 42, "p90": 42, "p99": 167, "p99.9": 375, "max": 13458},
+  "4_apply": {"mean": 183.7, "p50": 167, "p90": 333, "p99": 667, "p99.9": 3083, "max": 37833},
+  "5_top_of_book": {"mean": 15.6, "p50": 0, "p90": 42, "p99": 125, "p99.9": 417, "max": 3542},
+  "6_strategy": {"mean": 5.9, "p50": 0, "p90": 42, "p99": 42, "p99.9": 42, "max": 208},
+  "7_out": {"mean": 5.9, "p50": 0, "p90": 42, "p99": 42, "p99.9": 42, "max": 83},
+  "engine_2_to_7": {"mean": 253.7, "p50": 208, "p90": 417, "p99": 917, "p99.9": 3167, "max": 37917},
+  "kernel_to_out": {"mean": 20807.9, "p50": 13000, "p90": 47125, "p99": 157833, "p99.9": 469166, "max": 1089375}
+ }
+}

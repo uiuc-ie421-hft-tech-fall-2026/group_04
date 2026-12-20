@@ -2,7 +2,8 @@
 // packet from send() through the kernel into the order book and out again.
 //
 //   net_recv [--group 239.255.31.10] [--port 14310] [--iface 127.0.0.1] [--mode spin|block]
-//            [--rcvbuf BYTES] [--book hash] [--out f.json] [--label TEXT] file.slim ...
+//            [--rcvbuf BYTES] [--book hash] [--rt none|qos|rt] [--cpu N] [--out f.json] [--label TEXT]
+//            file.slim ...
 //
 //   --mode spin   non-blocking recvmsg() in a busy loop (one core at 100%; what HFT feed
 //                 handlers do)
@@ -25,6 +26,7 @@
 #include <cstdio>
 #include <fstream>
 #include <string>
+#include <sys/utsname.h>
 #include <vector>
 
 #include "tickscope/book_baseline.hpp"
@@ -34,6 +36,7 @@
 #include "tickscope/mdp3.hpp"
 #include "tickscope/net.hpp"
 #include "tickscope/pipeline.hpp"
+#include "tickscope/rt.hpp"
 
 using namespace tickscope;
 
@@ -41,7 +44,9 @@ struct Options {
     std::string group = "239.255.31.10", iface = "127.0.0.1", mode = "spin", book = "hash", out, label;
     uint16_t port = 14310;
     int rcvbuf = 8 << 20;
-    double idle_exit = 10;     // give up if nothing arrives for this long (seconds)
+    double idle_exit = 10;
+    std::string rt = "none";   // scheduling of the receive thread (rt.hpp): none | qos | rt
+    int cpu = -1;              // Linux: pin to this core     // give up if nothing arrives for this long (seconds)
     std::vector<std::string> files;
 };
 
@@ -69,8 +74,9 @@ static int run(const Options& o) {
     }
     const bool spin = o.mode == "spin";
     net::RxSocket rx = net::open_rx(o.group.c_str(), o.port, o.iface.c_str(), o.rcvbuf, spin);
-    std::fprintf(stderr, "net_recv: %s:%u on %s, %s, rcvbuf %d, book %s - waiting\n", o.group.c_str(), o.port,
-                 o.iface.c_str(), o.mode.c_str(), rx.rcvbuf, o.book.c_str());
+    const std::string applied = rt::apply(o.rt, o.cpu);
+    std::fprintf(stderr, "net_recv: %s:%u on %s, %s, rcvbuf %d, book %s, %s - waiting\n", o.group.c_str(), o.port,
+                 o.iface.c_str(), o.mode.c_str(), rx.rcvbuf, o.book.c_str(), applied.c_str());
 
     Events ev;
     ev.orders.reserve(256); ev.levels.reserve(256); ev.marks.reserve(64);
@@ -161,14 +167,16 @@ static int run(const Options& o) {
     const double secs = double(last_ns - first_ns) * 1e-9;
 
     std::string js;
-    char b[700];
+    char b[900];
+    utsname un{};
+    uname(&un);
     std::snprintf(b, sizeof b,
-                  "{\n \"label\": \"%s\",\n \"mode\": \"%s\",\n \"book\": \"%s\",\n \"group\": \"%s\",\n \"iface\": \"%s\",\n"
+                  "{\n \"label\": \"%s\",\n \"os\": \"%s %s %s\",\n \"scheduling\": \"%s\",\n \"mode\": \"%s\",\n \"book\": \"%s\",\n \"group\": \"%s\",\n \"iface\": \"%s\",\n"
                   " \"rcvbuf_bytes\": %d,\n \"packets\": %" PRIu64 ",\n \"lost\": %" PRIu64 ",\n \"lost_pct\": %.4f,\n"
                   " \"seconds\": %.2f,\n \"packets_per_second\": %.0f,\n \"no_kernel_timestamp\": %" PRIu64 ",\n"
                   " \"framing_errors\": %" PRIu64 ",\n \"orders_out\": %" PRIu64 ",\n \"empty_polls\": %" PRIu64 ",\n"
                   " \"clock\": {\"net\": \"%s\", \"stages\": \"%s\", \"stage_resolution_ns\": %.2f},\n",
-                  o.label.c_str(), o.mode.c_str(), o.book.c_str(), o.group.c_str(), o.iface.c_str(), rx.rcvbuf, packets, lost,
+                  o.label.c_str(), un.sysname, un.release, un.machine, applied.c_str(), o.mode.c_str(), o.book.c_str(), o.group.c_str(), o.iface.c_str(), rx.rcvbuf, packets, lost,
                   100.0 * double(lost) / double(std::max<uint64_t>(packets + lost, 1)), secs, double(packets) / std::max(secs, 1e-9),
                   no_kernel_ts, framing, orders_out, polls_empty, net::clock_name(), clk.source, clk.resolution_ns);
     js += b;
@@ -204,6 +212,8 @@ int main(int argc, char** argv) {
         else if (a == "--out" && i + 1 < argc) o.out = argv[++i];
         else if (a == "--label" && i + 1 < argc) o.label = argv[++i];
         else if (a == "--idle-exit" && i + 1 < argc) o.idle_exit = std::atof(argv[++i]);
+        else if (a == "--rt" && i + 1 < argc) o.rt = argv[++i];
+        else if (a == "--cpu" && i + 1 < argc) o.cpu = std::atoi(argv[++i]);
         else o.files.push_back(a);
     }
     if (o.mode != "spin" && o.mode != "block") { std::fprintf(stderr, "--mode spin|block\n"); return 2; }
