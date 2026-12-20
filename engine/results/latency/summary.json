@@ -1,0 +1,2703 @@
+{
+ "days": [
+  {
+   "day": "20250211",
+   "hours": 0.967,
+   "front_security": 5002
+  },
+  {
+   "day": "20250313",
+   "hours": 0.967,
+   "front_security": 5002
+  },
+  {
+   "day": "20250317",
+   "hours": 4.3,
+   "front_security": 4916
+  },
+  {
+   "day": "20250318",
+   "hours": 4.3,
+   "front_security": 4916
+  },
+  {
+   "day": "20250319",
+   "hours": 4.3,
+   "front_security": 4916
+  },
+  {
+   "day": "20250320",
+   "hours": 4.3,
+   "front_security": 4916
+  },
+  {
+   "day": "20250327",
+   "hours": 6.8,
+   "front_security": 4916
+  },
+  {
+   "day": "20250407",
+   "hours": 1.967,
+   "front_security": 4916
+  },
+  {
+   "day": "20250410",
+   "hours": 1.967,
+   "front_security": 4916
+  },
+  {
+   "day": "20250423",
+   "hours": 0.967,
+   "front_security": 4916
+  }
+ ],
+ "hours": 30.834999999999997,
+ "tick_usd": 12.5,
+ "horizons": [
+  "100ms",
+  "1s",
+  "10s"
+ ],
+ "rows": [
+  {
+   "strategy": "take_imb",
+   "latency_ns": 0,
+   "signals": 1411037,
+   "fills": 1411037,
+   "fill_rate": 1.0,
+   "fills_per_hour": 45760.888600616185,
+   "spread_per_fill": -0.5273671066031578,
+   "markout_per_fill": [
+    -0.1725971661454092,
+    -0.15073655786329118,
+    -0.1602374676170854
+   ],
+   "adverse_per_fill": [
+    0.35476994045774857,
+    0.37663054873986657,
+    0.36712963898607237
+   ],
+   "pnl_ticks_per_hour": -6897.437976325605,
+   "pnl_usd_per_hour": -86217.97470407006,
+   "cost_vs_fastest_usd_per_hour": 0.0
+  },
+  {
+   "strategy": "take_imb",
+   "latency_ns": 1000,
+   "signals": 1411037,
+   "fills": 1393484,
+   "fill_rate": 0.987560212808027,
+   "fills_per_hour": 45191.63288470894,
+   "spread_per_fill": -0.5272870015012731,
+   "markout_per_fill": [
+    -0.17538083287703476,
+    -0.15325275368809047,
+    -0.16386894877742528
+   ],
+   "adverse_per_fill": [
+    0.3519061686242383,
+    0.3740342478131826,
+    0.36341805272384775
+   ],
+   "pnl_ticks_per_hour": -6925.3445759688675,
+   "pnl_usd_per_hour": -86566.80719961085,
+   "cost_vs_fastest_usd_per_hour": 348.83249554078793
+  },
+  {
+   "strategy": "take_imb",
+   "latency_ns": 3000,
+   "signals": 1411037,
+   "fills": 1382247,
+   "fill_rate": 0.9795965662133594,
+   "fills_per_hour": 44827.209340035675,
+   "spread_per_fill": -0.5272646639855251,
+   "markout_per_fill": [
+    -0.17744797868938564,
+    -0.15496065236689924,
+    -0.16562940585546335
+   ],
+   "adverse_per_fill": [
+    0.3498166852961394,
+    0.3723040116186258,
+    0.3616352581300617
+   ],
+   "pnl_ticks_per_hour": -6946.051564780283,
+   "pnl_usd_per_hour": -86825.64455975353,
+   "cost_vs_fastest_usd_per_hour": 607.6698556834745
+  },
+  {
+   "strategy": "take_imb",
+   "latency_ns": 10000,
+   "signals": 1411037,
+   "fills": 1357615,
+   "fill_rate": 0.9621399013633236,
+   "fills_per_hour": 44028.376844494895,
+   "spread_per_fill": -0.5271218276168133,
+   "markout_per_fill": [
+    -0.18151098638027682,
+    -0.15870113205101005,
+    -0.1672625622577025
+   ],
+   "adverse_per_fill": [
+    0.3456108412365364,
+    0.3684206955658032,
+    0.3598592653591107
+   ],
+   "pnl_ticks_per_hour": -6986.94665153235,
+   "pnl_usd_per_hour": -87336.83314415437,
+   "cost_vs_fastest_usd_per_hour": 1118.8584400843101
+  },
+  {
+   "strategy": "take_imb",
+   "latency_ns": 30000,
+   "signals": 1411037,
+   "fills": 1310970,
+   "fill_rate": 0.9290826533960485,
+   "fills_per_hour": 42515.64780282147,
+   "spread_per_fill": -0.5267267748308504,
+   "markout_per_fill": [
+    -0.1892793448395281,
+    -0.16587344209371618,
+    -0.17429656999655077
+   ],
+   "adverse_per_fill": [
+    0.33744742999132227,
+    0.3608533327371342,
+    0.35243020483429965
+   ],
+   "pnl_ticks_per_hour": -7051.808010377818,
+   "pnl_usd_per_hour": -88147.60012972273,
+   "cost_vs_fastest_usd_per_hour": 1929.6254256526736
+  },
+  {
+   "strategy": "take_imb",
+   "latency_ns": 100000,
+   "signals": 1411037,
+   "fills": 1228958,
+   "fill_rate": 0.8709608607003219,
+   "fills_per_hour": 39855.94292200422,
+   "spread_per_fill": -0.5258275709991717,
+   "markout_per_fill": [
+    -0.20280771562369043,
+    -0.17776494770865273,
+    -0.1841579354813501
+   ],
+   "adverse_per_fill": [
+    0.3230198553754812,
+    0.34806262329051896,
+    0.3416696355178216
+   ],
+   "pnl_ticks_per_hour": -7084.562996594779,
+   "pnl_usd_per_hour": -88557.03745743474,
+   "cost_vs_fastest_usd_per_hour": 2339.0627533646766
+  },
+  {
+   "strategy": "take_imb",
+   "latency_ns": 300000,
+   "signals": 1411037,
+   "fills": 978093,
+   "fill_rate": 0.6931731768904713,
+   "fills_per_hour": 31720.220528620077,
+   "spread_per_fill": -0.5250088692997497,
+   "markout_per_fill": [
+    -0.2604194570144999,
+    -0.2264792972009096,
+    -0.24106251534244333
+   ],
+   "adverse_per_fill": [
+    0.26458941228524974,
+    0.29852957209884007,
+    0.28394635395730633
+   ],
+   "pnl_ticks_per_hour": -7183.525214853252,
+   "pnl_usd_per_hour": -89794.06518566565,
+   "cost_vs_fastest_usd_per_hour": 3576.0904815955873
+  },
+  {
+   "strategy": "take_imb",
+   "latency_ns": 1000000,
+   "signals": 1411037,
+   "fills": 892049,
+   "fill_rate": 0.6321939112865219,
+   "fills_per_hour": 28929.75514837036,
+   "spread_per_fill": -0.5263416023110838,
+   "markout_per_fill": [
+    -0.3113278828378898,
+    -0.26642817344160075,
+    -0.27992968211155533
+   ],
+   "adverse_per_fill": [
+    0.21501371947319403,
+    0.2599134288694831,
+    0.2464119201995285
+   ],
+   "pnl_ticks_per_hour": -7707.183395492136,
+   "pnl_usd_per_hour": -96339.79244365169,
+   "cost_vs_fastest_usd_per_hour": 10121.817739581631
+  },
+  {
+   "strategy": "take_imb",
+   "latency_ns": 3000000,
+   "signals": 1411037,
+   "fills": 867676,
+   "fill_rate": 0.6149207993837157,
+   "fills_per_hour": 28139.322198800066,
+   "spread_per_fill": -0.5270723173166021,
+   "markout_per_fill": [
+    -0.3385708160837936,
+    -0.29003365528687675,
+    -0.30539451716154264
+   ],
+   "adverse_per_fill": [
+    0.1885015012328085,
+    0.23703866202972534,
+    0.22167780015505945
+   ],
+   "pnl_ticks_per_hour": -8160.823739257338,
+   "pnl_usd_per_hour": -102010.29674071673,
+   "cost_vs_fastest_usd_per_hour": 15792.32203664667
+  },
+  {
+   "strategy": "take_imb",
+   "latency_ns": 10000000,
+   "signals": 1411037,
+   "fills": 840529,
+   "fill_rate": 0.5956817574592304,
+   "fills_per_hour": 27258.92654451111,
+   "spread_per_fill": -0.5289062007378686,
+   "markout_per_fill": [
+    -0.3784682852890332,
+    -0.3279084377085869,
+    -0.35544514034198166
+   ],
+   "adverse_per_fill": [
+    0.15043791544883545,
+    0.20099776302928174,
+    0.173461060395887
+   ],
+   "pnl_ticks_per_hour": -8937.879033565754,
+   "pnl_usd_per_hour": -111723.48791957193,
+   "cost_vs_fastest_usd_per_hour": 25505.513215501865
+  },
+  {
+   "strategy": "take_imb",
+   "latency_ns": 30000000,
+   "signals": 1411037,
+   "fills": 804136,
+   "fill_rate": 0.56989008792824,
+   "fills_per_hour": 26078.676828279557,
+   "spread_per_fill": -0.532593367291105,
+   "markout_per_fill": [
+    -0.41644447705436266,
+    -0.36617583961894573,
+    -0.3923182288109341
+   ],
+   "adverse_per_fill": [
+    0.1161488902367423,
+    0.16641752767215923,
+    0.14027513848017087
+   ],
+   "pnl_ticks_per_hour": -9548.775741851792,
+   "pnl_usd_per_hour": -119359.6967731474,
+   "cost_vs_fastest_usd_per_hour": 33141.72206907734
+  },
+  {
+   "strategy": "take_imb",
+   "latency_ns": 100000000,
+   "signals": 1411037,
+   "fills": 770488,
+   "fill_rate": 0.5460437961584281,
+   "fills_per_hour": 24987.449327063405,
+   "spread_per_fill": -0.5400700594947617,
+   "markout_per_fill": [
+    -0.4635038248983099,
+    -0.417899270042676,
+    -0.4296710573296373
+   ],
+   "adverse_per_fill": [
+    0.07656623459645184,
+    0.1221707894520857,
+    0.11039900216512444
+   ],
+   "pnl_ticks_per_hour": -10441.803145775904,
+   "pnl_usd_per_hour": -130522.5393221988,
+   "cost_vs_fastest_usd_per_hour": 44304.564618128745
+  },
+  {
+   "strategy": "take_imb_90",
+   "latency_ns": 0,
+   "signals": 691007,
+   "fills": 691007,
+   "fill_rate": 1.0,
+   "fills_per_hour": 22409.82649586509,
+   "spread_per_fill": -0.5120100085816787,
+   "markout_per_fill": [
+    -0.11723729225639512,
+    -0.1055623173765614,
+    -0.15203893586497524
+   ],
+   "adverse_per_fill": [
+    0.39477271632528355,
+    0.40644769120511726,
+    0.3599710727167034
+   ],
+   "pnl_ticks_per_hour": -2365.5099724339225,
+   "pnl_usd_per_hour": -29568.87465542403,
+   "cost_vs_fastest_usd_per_hour": 0.0
+  },
+  {
+   "strategy": "take_imb_90",
+   "latency_ns": 1000,
+   "signals": 691007,
+   "fills": 674576,
+   "fill_rate": 0.976221659114886,
+   "fills_per_hour": 21876.95800227015,
+   "spread_per_fill": -0.5120616505775479,
+   "markout_per_fill": [
+    -0.12200529229948189,
+    -0.10960135796246331,
+    -0.15806999332690738
+   ],
+   "adverse_per_fill": [
+    0.39005635827806606,
+    0.40246029261508465,
+    0.3539916572506405
+   ],
+   "pnl_ticks_per_hour": -2397.6163450624294,
+   "pnl_usd_per_hour": -29970.204313280366,
+   "cost_vs_fastest_usd_per_hour": 401.32965785633496
+  },
+  {
+   "strategy": "take_imb_90",
+   "latency_ns": 3000,
+   "signals": 691007,
+   "fills": 665571,
+   "fill_rate": 0.9631899532132091,
+   "fills_per_hour": 21584.91973406843,
+   "spread_per_fill": -0.5120843606467229,
+   "markout_per_fill": [
+    -0.12470175491315584,
+    -0.1121225780762845,
+    -0.16072365247006448
+   ],
+   "adverse_per_fill": [
+    0.3873826057335671,
+    0.3999617825704384,
+    0.35136070817665843
+   ],
+   "pnl_ticks_per_hour": -2420.0259445435386,
+   "pnl_usd_per_hour": -30250.32430679423,
+   "cost_vs_fastest_usd_per_hour": 681.4496513701997
+  },
+  {
+   "strategy": "take_imb_90",
+   "latency_ns": 10000,
+   "signals": 691007,
+   "fills": 647820,
+   "fill_rate": 0.9375013567156338,
+   "fills_per_hour": 21009.24274363548,
+   "spread_per_fill": -0.5121098453274058,
+   "markout_per_fill": [
+    -0.1296840581097206,
+    -0.11654502117989947,
+    -0.16593499073502163
+   ],
+   "adverse_per_fill": [
+    0.38242578721768516,
+    0.3955648241475063,
+    0.3461748545923842
+   ],
+   "pnl_ticks_per_hour": -2448.386573698719,
+   "pnl_usd_per_hour": -30604.83217123399,
+   "cost_vs_fastest_usd_per_hour": 1035.9575158099578
+  },
+  {
+   "strategy": "take_imb_90",
+   "latency_ns": 30000,
+   "signals": 691007,
+   "fills": 617138,
+   "fill_rate": 0.8930994910326523,
+   "fills_per_hour": 20014.204637587158,
+   "spread_per_fill": -0.5120005574117944,
+   "markout_per_fill": [
+    -0.1391561218355379,
+    -0.12493720649098529,
+    -0.17425291119871364
+   ],
+   "adverse_per_fill": [
+    0.37284443557625646,
+    0.3870633509208091,
+    0.33774764621308073
+   ],
+   "pnl_ticks_per_hour": -2500.3729528133617,
+   "pnl_usd_per_hour": -31254.661910167022,
+   "cost_vs_fastest_usd_per_hour": 1685.7872547429906
+  },
+  {
+   "strategy": "take_imb_90",
+   "latency_ns": 100000,
+   "signals": 691007,
+   "fills": 566010,
+   "fill_rate": 0.8191089236433206,
+   "fills_per_hour": 18356.08886006162,
+   "spread_per_fill": -0.5118822988993127,
+   "markout_per_fill": [
+    -0.15360009469981395,
+    -0.1372713234176835,
+    -0.18550750251851328
+   ],
+   "adverse_per_fill": [
+    0.35828220419949874,
+    0.3746109754816292,
+    0.3263747963807994
+   ],
+   "pnl_ticks_per_hour": -2519.6043457110427,
+   "pnl_usd_per_hour": -31495.054321388034,
+   "cost_vs_fastest_usd_per_hour": 1926.1796659640022
+  },
+  {
+   "strategy": "take_imb_90",
+   "latency_ns": 300000,
+   "signals": 691007,
+   "fills": 436653,
+   "fill_rate": 0.6319082151121479,
+   "fills_per_hour": 14160.95346197503,
+   "spread_per_fill": -0.5111942434839564,
+   "markout_per_fill": [
+    -0.213573299988091,
+    -0.18863097623819067,
+    -0.2561776902105432
+   ],
+   "adverse_per_fill": [
+    0.2976209434958654,
+    0.3225632672457657,
+    0.25501655327341316
+   ],
+   "pnl_ticks_per_hour": -2671.0231879357875,
+   "pnl_usd_per_hour": -33387.78984919735,
+   "cost_vs_fastest_usd_per_hour": 3818.915193773315
+  },
+  {
+   "strategy": "take_imb_90",
+   "latency_ns": 1000000,
+   "signals": 691007,
+   "fills": 400857,
+   "fill_rate": 0.5801055560942219,
+   "fills_per_hour": 13000.064861358847,
+   "spread_per_fill": -0.5111511087495042,
+   "markout_per_fill": [
+    -0.2730429663040197,
+    -0.24038435150973853,
+    -0.30731547844836193
+   ],
+   "adverse_per_fill": [
+    0.2381081424454845,
+    0.2707667572397657,
+    0.20383563030114227
+   ],
+   "pnl_ticks_per_hour": -3124.8094697583915,
+   "pnl_usd_per_hour": -39060.118371979894,
+   "cost_vs_fastest_usd_per_hour": 9491.243716555862
+  },
+  {
+   "strategy": "take_imb_90",
+   "latency_ns": 3000000,
+   "signals": 691007,
+   "fills": 393649,
+   "fill_rate": 0.5696744027195093,
+   "fills_per_hour": 12766.30452407978,
+   "spread_per_fill": -0.5107786378220192,
+   "markout_per_fill": [
+    -0.30463036116664677,
+    -0.2661123347737833,
+    -0.3348068727334643
+   ],
+   "adverse_per_fill": [
+    0.2061482766553724,
+    0.24466630304823583,
+    0.17597176508855483
+   ],
+   "pnl_ticks_per_hour": -3397.0812388519544,
+   "pnl_usd_per_hour": -42463.51548564943,
+   "cost_vs_fastest_usd_per_hour": 12894.640830225395
+  },
+  {
+   "strategy": "take_imb_90",
+   "latency_ns": 10000000,
+   "signals": 691007,
+   "fills": 387456,
+   "fill_rate": 0.5607121201377121,
+   "fills_per_hour": 12565.46132641479,
+   "spread_per_fill": -0.5111509435910142,
+   "markout_per_fill": [
+    -0.34456365757469387,
+    -0.30246285838177145,
+    -0.37571873765526925
+   ],
+   "adverse_per_fill": [
+    0.16658728601632034,
+    0.20868808520924276,
+    0.13543220593574495
+   ],
+   "pnl_ticks_per_hour": -3800.389168153073,
+   "pnl_usd_per_hour": -47504.86460191342,
+   "cost_vs_fastest_usd_per_hour": 17935.989946489386
+  },
+  {
+   "strategy": "take_imb_90",
+   "latency_ns": 30000000,
+   "signals": 691007,
+   "fills": 375215,
+   "fill_rate": 0.5429973936588197,
+   "fills_per_hour": 12168.477379601103,
+   "spread_per_fill": -0.5126514131897711,
+   "markout_per_fill": [
+    -0.38178258934401543,
+    -0.34419885232400393,
+    -0.3963866086163641
+   ],
+   "adverse_per_fill": [
+    0.1308688238457557,
+    0.1684525608657672,
+    0.11626480457340704
+   ],
+   "pnl_ticks_per_hour": -4188.13037133128,
+   "pnl_usd_per_hour": -52351.629641641,
+   "cost_vs_fastest_usd_per_hour": 22782.754986216965
+  },
+  {
+   "strategy": "take_imb_90",
+   "latency_ns": 100000000,
+   "signals": 691007,
+   "fills": 365956,
+   "fill_rate": 0.5295981082680783,
+   "fills_per_hour": 11868.20171882601,
+   "spread_per_fill": -0.5164227393457137,
+   "markout_per_fill": [
+    -0.43085431969220006,
+    -0.3958449472591135,
+    -0.4176195461714882
+   ],
+   "adverse_per_fill": [
+    0.08556841965351364,
+    0.12057779208660019,
+    0.09880319317422548
+   ],
+   "pnl_ticks_per_hour": -4697.762283119831,
+   "pnl_usd_per_hour": -58722.028538997896,
+   "cost_vs_fastest_usd_per_hour": 29153.153883573865
+  },
+  {
+   "strategy": "take_imb_95",
+   "latency_ns": 0,
+   "signals": 197013,
+   "fills": 197013,
+   "fill_rate": 1.0,
+   "fills_per_hour": 6389.265445111076,
+   "spread_per_fill": -0.5148010537375706,
+   "markout_per_fill": [
+    -0.0967331773352757,
+    -0.09367100173605823,
+    -0.2622530477123752
+   ],
+   "adverse_per_fill": [
+    0.41806787640229487,
+    0.4211300520015123,
+    0.2525480060251954
+   ],
+   "pnl_ticks_per_hour": -598.4433273877088,
+   "pnl_usd_per_hour": -7480.54159234636,
+   "cost_vs_fastest_usd_per_hour": 0.0
+  },
+  {
+   "strategy": "take_imb_95",
+   "latency_ns": 1000,
+   "signals": 197013,
+   "fills": 190746,
+   "fill_rate": 0.9681899164014558,
+   "fills_per_hour": 6186.022377168802,
+   "spread_per_fill": -0.5149701697545427,
+   "markout_per_fill": [
+    -0.10369133498301389,
+    -0.09957217232647027,
+    -0.2709168047660003
+   ],
+   "adverse_per_fill": [
+    0.4112788347715288,
+    0.41539799742807243,
+    0.2440533649885424
+   ],
+   "pnl_ticks_per_hour": -615.9072482568511,
+   "pnl_usd_per_hour": -7698.840603210639,
+   "cost_vs_fastest_usd_per_hour": 218.2990108642789
+  },
+  {
+   "strategy": "take_imb_95",
+   "latency_ns": 3000,
+   "signals": 197013,
+   "fills": 187741,
+   "fill_rate": 0.9529371158248441,
+   "fills_per_hour": 6088.568185503487,
+   "spread_per_fill": -0.5149754182623935,
+   "markout_per_fill": [
+    -0.10700227443418789,
+    -0.10283604828313606,
+    -0.27887776469397213
+   ],
+   "adverse_per_fill": [
+    0.4079731438282056,
+    0.4121393699792574,
+    0.23609765356842133
+   ],
+   "pnl_ticks_per_hour": -626.0742662558781,
+   "pnl_usd_per_hour": -7825.928328198476,
+   "cost_vs_fastest_usd_per_hour": 345.38673585211654
+  },
+  {
+   "strategy": "take_imb_95",
+   "latency_ns": 10000,
+   "signals": 197013,
+   "fills": 181891,
+   "fill_rate": 0.9232436438204585,
+   "fills_per_hour": 5898.848710880494,
+   "spread_per_fill": -0.515102451468187,
+   "markout_per_fill": [
+    -0.11293701103420217,
+    -0.10843926631331237,
+    -0.2895930836876
+   ],
+   "adverse_per_fill": [
+    0.40216544043398483,
+    0.40666318515487465,
+    0.225509367780587
+   ],
+   "pnl_ticks_per_hour": -639.6140749148695,
+   "pnl_usd_per_hour": -7995.1759364358695,
+   "cost_vs_fastest_usd_per_hour": 514.6343440895098
+  },
+  {
+   "strategy": "take_imb_95",
+   "latency_ns": 30000,
+   "signals": 197013,
+   "fills": 172518,
+   "fill_rate": 0.8756681031200987,
+   "fills_per_hour": 5594.8759526512085,
+   "spread_per_fill": -0.5150187226840098,
+   "markout_per_fill": [
+    -0.12371606111896867,
+    -0.11779505283966075,
+    -0.3073992682488418
+   ],
+   "adverse_per_fill": [
+    0.3913026615650412,
+    0.3972236698443491,
+    0.20761945443516805
+   ],
+   "pnl_ticks_per_hour": -658.991405869953,
+   "pnl_usd_per_hour": -8237.392573374413,
+   "cost_vs_fastest_usd_per_hour": 756.850981028053
+  },
+  {
+   "strategy": "take_imb_95",
+   "latency_ns": 100000,
+   "signals": 197013,
+   "fills": 157505,
+   "fill_rate": 0.799465009923203,
+   "fills_per_hour": 5107.994162477705,
+   "spread_per_fill": -0.5149265102695153,
+   "markout_per_fill": [
+    -0.13965130822904961,
+    -0.13286557876690583,
+    -0.32681706170769503
+   ],
+   "adverse_per_fill": [
+    0.3752752020404657,
+    0.38206093150260945,
+    0.18810944856182027
+   ],
+   "pnl_ticks_per_hour": -678.611966920707,
+   "pnl_usd_per_hour": -8482.649586508838,
+   "cost_vs_fastest_usd_per_hour": 1002.1079941624785
+  },
+  {
+   "strategy": "take_imb_95",
+   "latency_ns": 300000,
+   "signals": 197013,
+   "fills": 124837,
+   "fill_rate": 0.6336485409592261,
+   "fills_per_hour": 4048.548727095833,
+   "spread_per_fill": -0.5134976008715365,
+   "markout_per_fill": [
+    -0.19771298113509833,
+    -0.17832708453502533,
+    -0.4100062504006667
+   ],
+   "adverse_per_fill": [
+    0.3157846197364382,
+    0.3351705163365112,
+    0.10349135047086983
+   ],
+   "pnl_ticks_per_hour": -721.8907086103454,
+   "pnl_usd_per_hour": -9023.633857629318,
+   "cost_vs_fastest_usd_per_hour": 1543.0922652829586
+  },
+  {
+   "strategy": "take_imb_95",
+   "latency_ns": 1000000,
+   "signals": 197013,
+   "fills": 111587,
+   "fill_rate": 0.5663940958210879,
+   "fills_per_hour": 3618.8422247446088,
+   "spread_per_fill": -0.5137112746108418,
+   "markout_per_fill": [
+    -0.26990634941972486,
+    -0.244021904744833,
+    -0.47465551401701583
+   ],
+   "adverse_per_fill": [
+    0.2438049251911169,
+    0.2696893698660088,
+    0.03905576059382593
+   ],
+   "pnl_ticks_per_hour": -882.9738933030648,
+   "pnl_usd_per_hour": -11037.173666288309,
+   "cost_vs_fastest_usd_per_hour": 3556.632073941949
+  },
+  {
+   "strategy": "take_imb_95",
+   "latency_ns": 3000000,
+   "signals": 197013,
+   "fills": 110736,
+   "fill_rate": 0.5620745839107064,
+   "fills_per_hour": 3591.243716555862,
+   "spread_per_fill": -0.5129316572749603,
+   "markout_per_fill": [
+    -0.3072904437661423,
+    -0.2691439305679735,
+    -0.5140565151405652
+   ],
+   "adverse_per_fill": [
+    0.20564121350881798,
+    0.24378772670698678,
+    -0.0011248578656049002
+   ],
+   "pnl_ticks_per_hour": -966.4828928166046,
+   "pnl_usd_per_hour": -12081.036160207557,
+   "cost_vs_fastest_usd_per_hour": 4600.4945678611975
+  },
+  {
+   "strategy": "take_imb_95",
+   "latency_ns": 10000000,
+   "signals": 197013,
+   "fills": 110506,
+   "fill_rate": 0.5609071482592519,
+   "fills_per_hour": 3583.7846602886334,
+   "spread_per_fill": -0.5122979747706007,
+   "markout_per_fill": [
+    -0.34247176572793747,
+    -0.2974542064871127,
+    -0.5240024260419307
+   ],
+   "adverse_per_fill": [
+    0.1698262090426632,
+    0.214843768283488,
+    -0.011704451271330019
+   ],
+   "pnl_ticks_per_hour": -1065.9153559267068,
+   "pnl_usd_per_hour": -13323.941949083834,
+   "cost_vs_fastest_usd_per_hour": 5843.400356737474
+  },
+  {
+   "strategy": "take_imb_95",
+   "latency_ns": 30000000,
+   "signals": 197013,
+   "fills": 107676,
+   "fill_rate": 0.5465426139391817,
+   "fills_per_hour": 3492.0058375222966,
+   "spread_per_fill": -0.5127465730524908,
+   "markout_per_fill": [
+    -0.3788751230566339,
+    -0.3486829884459635,
+    -0.5237458193979934
+   ],
+   "adverse_per_fill": [
+    0.13387144999585693,
+    0.1640635846065273,
+    -0.010999246345502534
+   ],
+   "pnl_ticks_per_hour": -1217.5125668882765,
+   "pnl_usd_per_hour": -15218.907086103456,
+   "cost_vs_fastest_usd_per_hour": 7738.365493757096
+  },
+  {
+   "strategy": "take_imb_95",
+   "latency_ns": 100000000,
+   "signals": 197013,
+   "fills": 105664,
+   "fill_rate": 0.5363300898925452,
+   "fills_per_hour": 3426.7553105237557,
+   "spread_per_fill": -0.5138741671714112,
+   "markout_per_fill": [
+    -0.42441062623624165,
+    -0.40306093474927596,
+    -0.5252220181401602
+   ],
+   "adverse_per_fill": [
+    0.08946354093516956,
+    0.11081323242213525,
+    -0.011347850968749018
+   ],
+   "pnl_ticks_per_hour": -1381.0604832171234,
+   "pnl_usd_per_hour": -17263.256040214044,
+   "cost_vs_fastest_usd_per_hour": 9782.714447867686
+  },
+  {
+   "strategy": "take_deplete",
+   "latency_ns": 0,
+   "signals": 1372272,
+   "fills": 1372272,
+   "fill_rate": 1.0,
+   "fills_per_hour": 44503.71331279391,
+   "spread_per_fill": -0.5268091894318327,
+   "markout_per_fill": [
+    -0.1679712151575879,
+    -0.14780460431864392,
+    -0.15400911708078452
+   ],
+   "adverse_per_fill": [
+    0.35883797427424485,
+    0.3790045851131888,
+    0.37280007235104823
+   ],
+   "pnl_ticks_per_hour": -6577.4606778012,
+   "pnl_usd_per_hour": -82218.25847251501,
+   "cost_vs_fastest_usd_per_hour": 0.0
+  },
+  {
+   "strategy": "take_deplete",
+   "latency_ns": 1000,
+   "signals": 1372272,
+   "fills": 1352917,
+   "fill_rate": 0.9858956533398626,
+   "fills_per_hour": 43876.01751256689,
+   "spread_per_fill": -0.5268161313665214,
+   "markout_per_fill": [
+    -0.17131595578370826,
+    -0.15078472187316128,
+    -0.15819162458600242
+   ],
+   "adverse_per_fill": [
+    0.3555001755828131,
+    0.3760314094933601,
+    0.36862450678051895
+   ],
+   "pnl_ticks_per_hour": -6615.437003405222,
+   "pnl_usd_per_hour": -82692.96254256528,
+   "cost_vs_fastest_usd_per_hour": 474.70407005026937
+  },
+  {
+   "strategy": "take_deplete",
+   "latency_ns": 3000,
+   "signals": 1372272,
+   "fills": 1340983,
+   "fill_rate": 0.9771991267037439,
+   "fills_per_hour": 43488.98978433599,
+   "spread_per_fill": -0.5268135390232389,
+   "markout_per_fill": [
+    -0.17367246325582922,
+    -0.1527497908124531,
+    -0.16039181456696733
+   ],
+   "adverse_per_fill": [
+    0.3531410757674097,
+    0.3740637482107858,
+    0.3664217244562716
+   ],
+   "pnl_ticks_per_hour": -6642.532836062916,
+   "pnl_usd_per_hour": -83031.66045078645,
+   "cost_vs_fastest_usd_per_hour": 813.4019782714458
+  },
+  {
+   "strategy": "take_deplete",
+   "latency_ns": 10000,
+   "signals": 1372272,
+   "fills": 1315144,
+   "fill_rate": 0.9583697692585726,
+   "fills_per_hour": 42651.01345873196,
+   "spread_per_fill": -0.5267309131167386,
+   "markout_per_fill": [
+    -0.17803177195727848,
+    -0.15668743118205655,
+    -0.1619722059730762
+   ],
+   "adverse_per_fill": [
+    0.3486991411594601,
+    0.37004348193468206,
+    0.3647587071436624
+   ],
+   "pnl_ticks_per_hour": -6682.471217772013,
+   "pnl_usd_per_hour": -83530.89022215016,
+   "cost_vs_fastest_usd_per_hour": 1312.6317496351548
+  },
+  {
+   "strategy": "take_deplete",
+   "latency_ns": 30000,
+   "signals": 1372272,
+   "fills": 1266643,
+   "fill_rate": 0.923026193057936,
+   "fills_per_hour": 41078.09307604995,
+   "spread_per_fill": -0.5264127303431195,
+   "markout_per_fill": [
+    -0.18645262754002379,
+    -0.16420857657634896,
+    -0.1687153172137194
+   ],
+   "adverse_per_fill": [
+    0.33996010280309574,
+    0.36220415376677056,
+    0.3576974131294001
+   ],
+   "pnl_ticks_per_hour": -6744.965137019622,
+   "pnl_usd_per_hour": -84312.06421274527,
+   "cost_vs_fastest_usd_per_hour": 2093.8057402302657
+  },
+  {
+   "strategy": "take_deplete",
+   "latency_ns": 100000,
+   "signals": 1372272,
+   "fills": 1182367,
+   "fill_rate": 0.8616127123485723,
+   "fills_per_hour": 38344.96513701962,
+   "spread_per_fill": -0.525601188125176,
+   "markout_per_fill": [
+    -0.20084966596100806,
+    -0.17700111309219718,
+    -0.17794865590010397
+   ],
+   "adverse_per_fill": [
+    0.3247515221641679,
+    0.3486000750329788,
+    0.347652532225072
+   ],
+   "pnl_ticks_per_hour": -6786.670990757257,
+   "pnl_usd_per_hour": -84833.3873844657,
+   "cost_vs_fastest_usd_per_hour": 2615.1289119506982
+  },
+  {
+   "strategy": "take_deplete",
+   "latency_ns": 300000,
+   "signals": 1372272,
+   "fills": 930338,
+   "fill_rate": 0.6779545163058053,
+   "fills_per_hour": 30171.493432787418,
+   "spread_per_fill": -0.5252994073121812,
+   "markout_per_fill": [
+    -0.2608709672564983,
+    -0.22733712646878296,
+    -0.23025500789305026
+   ],
+   "adverse_per_fill": [
+    0.2644284400556829,
+    0.2979622808433982,
+    0.2950443994191309
+   ],
+   "pnl_ticks_per_hour": -6858.650883736015,
+   "pnl_usd_per_hour": -85733.1360467002,
+   "cost_vs_fastest_usd_per_hour": 3514.877574185186
+  },
+  {
+   "strategy": "take_deplete",
+   "latency_ns": 1000000,
+   "signals": 1372272,
+   "fills": 851597,
+   "fill_rate": 0.6205744925204333,
+   "fills_per_hour": 27617.869304361928,
+   "spread_per_fill": -0.5266769375655387,
+   "markout_per_fill": [
+    -0.31117687122760046,
+    -0.26679228266064775,
+    -0.26461107045056453
+   ],
+   "adverse_per_fill": [
+    0.21550006633793822,
+    0.25988465490489093,
+    0.26206586711497415
+   ],
+   "pnl_ticks_per_hour": -7367.715258634669,
+   "pnl_usd_per_hour": -92096.44073293336,
+   "cost_vs_fastest_usd_per_hour": 9878.182260418354
+  },
+  {
+   "strategy": "take_deplete",
+   "latency_ns": 3000000,
+   "signals": 1372272,
+   "fills": 828588,
+   "fill_rate": 0.6038074084438071,
+   "fills_per_hour": 26871.671801524244,
+   "spread_per_fill": -0.5275142773006609,
+   "markout_per_fill": [
+    -0.3391592271513244,
+    -0.2908631389900716,
+    -0.2903952987712039
+   ],
+   "adverse_per_fill": [
+    0.1883550501493365,
+    0.23665113831058932,
+    0.23711897852945701
+   ],
+   "pnl_ticks_per_hour": -7815.4694340846445,
+   "pnl_usd_per_hour": -97693.36792605805,
+   "cost_vs_fastest_usd_per_hour": 15475.109453543046
+  },
+  {
+   "strategy": "take_deplete",
+   "latency_ns": 10000000,
+   "signals": 1372272,
+   "fills": 803969,
+   "fill_rate": 0.585867087574475,
+   "fills_per_hour": 26073.260904815957,
+   "spread_per_fill": -0.5295614631907449,
+   "markout_per_fill": [
+    -0.3800077616574124,
+    -0.3299069931174658,
+    -0.3399555257456655
+   ],
+   "adverse_per_fill": [
+    0.14955370153333253,
+    0.19965447007327913,
+    0.18960593744507942
+   ],
+   "pnl_ticks_per_hour": -8601.216150478353,
+   "pnl_usd_per_hour": -107515.20188097941,
+   "cost_vs_fastest_usd_per_hour": 25296.9434084644
+  },
+  {
+   "strategy": "take_deplete",
+   "latency_ns": 30000000,
+   "signals": 1372272,
+   "fills": 770423,
+   "fill_rate": 0.5614214966129164,
+   "fills_per_hour": 24985.341332900927,
+   "spread_per_fill": -0.5335185995226,
+   "markout_per_fill": [
+    -0.4182770687739483,
+    -0.3680741611888221,
+    -0.37804393472510606
+   ],
+   "adverse_per_fill": [
+    0.11524153074865162,
+    0.16544443833377787,
+    0.1554746647974939
+   ],
+   "pnl_ticks_per_hour": -9195.897519053025,
+   "pnl_usd_per_hour": -114948.71898816281,
+   "cost_vs_fastest_usd_per_hour": 32730.460515647806
+  },
+  {
+   "strategy": "take_deplete",
+   "latency_ns": 100000000,
+   "signals": 1372272,
+   "fills": 740928,
+   "fill_rate": 0.5399279443142467,
+   "fills_per_hour": 24028.79844332739,
+   "spread_per_fill": -0.5412988846419625,
+   "markout_per_fill": [
+    -0.4650698252580235,
+    -0.420798246454645,
+    -0.4222524812966066
+   ],
+   "adverse_per_fill": [
+    0.07622905938393904,
+    0.12050063818731754,
+    0.11904640334535593
+   ],
+   "pnl_ticks_per_hour": -10110.880492946328,
+   "pnl_usd_per_hour": -126386.0061618291,
+   "cost_vs_fastest_usd_per_hour": 44167.747689314085
+  },
+  {
+   "strategy": "take_last",
+   "latency_ns": 0,
+   "signals": 622023,
+   "fills": 622023,
+   "fill_rate": 1.0,
+   "fills_per_hour": 20172.628506567213,
+   "spread_per_fill": -0.510200587438085,
+   "markout_per_fill": [
+    -0.11233143412024205,
+    -0.10395956828679699,
+    -0.15615235050329446
+   ],
+   "adverse_per_fill": [
+    0.397869153317843,
+    0.4062410191512881,
+    0.3540482369347906
+   ],
+   "pnl_ticks_per_hour": -2097.016377493109,
+   "pnl_usd_per_hour": -26212.70471866386,
+   "cost_vs_fastest_usd_per_hour": 0.0
+  },
+  {
+   "strategy": "take_last",
+   "latency_ns": 1000,
+   "signals": 622023,
+   "fills": 604776,
+   "fill_rate": 0.9722727294649877,
+   "fills_per_hour": 19613.296578563324,
+   "spread_per_fill": -0.5102963741947432,
+   "markout_per_fill": [
+    -0.11790116822236736,
+    -0.10886248635777358,
+    -0.16165915981732137
+   ],
+   "adverse_per_fill": [
+    0.3923952059723758,
+    0.4014338878369696,
+    0.3486372143774218
+   ],
+   "pnl_ticks_per_hour": -2135.0251337765526,
+   "pnl_usd_per_hour": -26687.81417220691,
+   "cost_vs_fastest_usd_per_hour": 475.1094535430493
+  },
+  {
+   "strategy": "take_last",
+   "latency_ns": 3000,
+   "signals": 622023,
+   "fills": 595323,
+   "fill_rate": 0.9570755422227153,
+   "fills_per_hour": 19306.72936598022,
+   "spread_per_fill": -0.5103330460943051,
+   "markout_per_fill": [
+    -0.12073164995834117,
+    -0.11153947591665869,
+    -0.16414415534659255
+   ],
+   "adverse_per_fill": [
+    0.3896013961359639,
+    0.3987935701776464,
+    0.34618889074771253
+   ],
+   "pnl_ticks_per_hour": -2153.3322523106863,
+   "pnl_usd_per_hour": -26916.653153883577,
+   "cost_vs_fastest_usd_per_hour": 703.9484352197178
+  },
+  {
+   "strategy": "take_last",
+   "latency_ns": 10000,
+   "signals": 622023,
+   "fills": 576941,
+   "fill_rate": 0.9275235803177696,
+   "fills_per_hour": 18710.588616831523,
+   "spread_per_fill": -0.5103962103577315,
+   "markout_per_fill": [
+    -0.12614961953789888,
+    -0.11612223849680624,
+    -0.16977615175211971
+   ],
+   "adverse_per_fill": [
+    0.38424659081983265,
+    0.3942739718609253,
+    0.34062005860561184
+   ],
+   "pnl_ticks_per_hour": -2172.5798605480786,
+   "pnl_usd_per_hour": -27157.248256850984,
+   "cost_vs_fastest_usd_per_hour": 944.5435381871248
+  },
+  {
+   "strategy": "take_last",
+   "latency_ns": 30000,
+   "signals": 622023,
+   "fills": 546990,
+   "fill_rate": 0.8793726277002619,
+   "fills_per_hour": 17739.25733744122,
+   "spread_per_fill": -0.510322857821898,
+   "markout_per_fill": [
+    -0.13639554717822805,
+    -0.12517414627189855,
+    -0.17718809266462932
+   ],
+   "adverse_per_fill": [
+    0.37392731064366996,
+    0.38514871154999947,
+    0.3331347651572687
+   ],
+   "pnl_ticks_per_hour": -2220.3502513377657,
+   "pnl_usd_per_hour": -27754.37814172207,
+   "cost_vs_fastest_usd_per_hour": 1541.6734230582115
+  },
+  {
+   "strategy": "take_last",
+   "latency_ns": 100000,
+   "signals": 622023,
+   "fills": 497462,
+   "fill_rate": 0.7997485623521959,
+   "fills_per_hour": 16133.030646992056,
+   "spread_per_fill": -0.5102037944606824,
+   "markout_per_fill": [
+    -0.1515596511013145,
+    -0.13780843783798996,
+    -0.18323107520848791
+   ],
+   "adverse_per_fill": [
+    0.3586441433593679,
+    0.37239535662269246,
+    0.3269727192521945
+   ],
+   "pnl_ticks_per_hour": -2223.106859088698,
+   "pnl_usd_per_hour": -27788.835738608726,
+   "cost_vs_fastest_usd_per_hour": 1576.1310199448671
+  },
+  {
+   "strategy": "take_last",
+   "latency_ns": 300000,
+   "signals": 622023,
+   "fills": 380600,
+   "fill_rate": 0.6118744805256398,
+   "fills_per_hour": 12343.116588292525,
+   "spread_per_fill": -0.5098476090383605,
+   "markout_per_fill": [
+    -0.21335370515855603,
+    -0.18868702899845496,
+    -0.2357186227634626
+   ],
+   "adverse_per_fill": [
+    0.29649390387980445,
+    0.3211605800399055,
+    0.2741289862748979
+   ],
+   "pnl_ticks_per_hour": -2328.814658667099,
+   "pnl_usd_per_hour": -29110.18323333874,
+   "cost_vs_fastest_usd_per_hour": 2897.47851467488
+  },
+  {
+   "strategy": "take_last",
+   "latency_ns": 1000000,
+   "signals": 622023,
+   "fills": 351628,
+   "fill_rate": 0.5652974246932991,
+   "fills_per_hour": 11403.534944057079,
+   "spread_per_fill": -0.5098783373337732,
+   "markout_per_fill": [
+    -0.2723878050167795,
+    -0.23977537101609206,
+    -0.2804598747606597
+   ],
+   "adverse_per_fill": [
+    0.23749053231699369,
+    0.27010296631768116,
+    0.2294184625731135
+   ],
+   "pnl_ticks_per_hour": -2734.0846440732935,
+   "pnl_usd_per_hour": -34176.05805091617,
+   "cost_vs_fastest_usd_per_hour": 7963.353332252307
+  },
+  {
+   "strategy": "take_last",
+   "latency_ns": 3000000,
+   "signals": 622023,
+   "fills": 345821,
+   "fill_rate": 0.5559617570411384,
+   "fills_per_hour": 11215.209988649263,
+   "spread_per_fill": -0.5098244467513541,
+   "markout_per_fill": [
+    -0.30445645478914907,
+    -0.26599402546551343,
+    -0.3113866083464959
+   ],
+   "adverse_per_fill": [
+    0.205367991962205,
+    0.24383042128584065,
+    0.19843783840485818
+   ],
+   "pnl_ticks_per_hour": -2983.0063239824876,
+   "pnl_usd_per_hour": -37287.579049781096,
+   "cost_vs_fastest_usd_per_hour": 11074.874331117237
+  },
+  {
+   "strategy": "take_last",
+   "latency_ns": 10000000,
+   "signals": 622023,
+   "fills": 341222,
+   "fill_rate": 0.5485681397633206,
+   "fills_per_hour": 11066.06129398411,
+   "spread_per_fill": -0.5104902380268564,
+   "markout_per_fill": [
+    -0.34598375213209304,
+    -0.30435254086277086,
+    -0.3502660627116408
+   ],
+   "adverse_per_fill": [
+    0.1645064858947634,
+    0.2061376971640856,
+    0.16022417531521566
+   ],
+   "pnl_ticks_per_hour": -3367.7963353332257,
+   "pnl_usd_per_hour": -42097.45419166532,
+   "cost_vs_fastest_usd_per_hour": 15884.749473001459
+  },
+  {
+   "strategy": "take_last",
+   "latency_ns": 30000000,
+   "signals": 622023,
+   "fills": 331661,
+   "fill_rate": 0.5331973255008255,
+   "fills_per_hour": 10755.991568023352,
+   "spread_per_fill": -0.5125037312195284,
+   "markout_per_fill": [
+    -0.38350474743180374,
+    -0.3448709443975395,
+    -0.3738383439256058
+   ],
+   "adverse_per_fill": [
+    0.12899898378772467,
+    0.1676327868219889,
+    0.13866538729392264
+   ],
+   "pnl_ticks_per_hour": -3709.1940976163455,
+   "pnl_usd_per_hour": -46364.92622020432,
+   "cost_vs_fastest_usd_per_hour": 20152.221501540458
+  },
+  {
+   "strategy": "take_last",
+   "latency_ns": 100000000,
+   "signals": 622023,
+   "fills": 325029,
+   "fill_rate": 0.5225353403330745,
+   "fills_per_hour": 10540.91130209178,
+   "spread_per_fill": -0.5168292675422809,
+   "markout_per_fill": [
+    -0.432560572263672,
+    -0.3974598017316177,
+    -0.40044690398951066
+   ],
+   "adverse_per_fill": [
+    0.08426869527860886,
+    0.11936946581066316,
+    0.11638236355277021
+   ],
+   "pnl_ticks_per_hour": -4189.395167828767,
+   "pnl_usd_per_hour": -52367.439597859586,
+   "cost_vs_fastest_usd_per_hour": 26154.734879195727
+  },
+  {
+   "strategy": "take_last_98",
+   "latency_ns": 0,
+   "signals": 9084,
+   "fills": 9084,
+   "fill_rate": 1.0,
+   "fills_per_hour": 294.60029187611485,
+   "spread_per_fill": -0.5503632760898283,
+   "markout_per_fill": [
+    -0.15114487010127697,
+    -0.3341044282881692,
+    -1.8337190082644628
+   ],
+   "adverse_per_fill": [
+    0.3992184059885513,
+    0.21625884780165905,
+    -1.2833557321746345
+   ],
+   "pnl_ticks_per_hour": -98.36225068915195,
+   "pnl_usd_per_hour": -1229.5281336143994,
+   "cost_vs_fastest_usd_per_hour": 0.0
+  },
+  {
+   "strategy": "take_last_98",
+   "latency_ns": 1000,
+   "signals": 9084,
+   "fills": 8806,
+   "fill_rate": 0.9693967415235579,
+   "fills_per_hour": 285.5845629965948,
+   "spread_per_fill": -0.550760844878492,
+   "markout_per_fill": [
+    -0.16148080853963206,
+    -0.3492613636363636,
+    -1.857337728771172
+   ],
+   "adverse_per_fill": [
+    0.3892800363388599,
+    0.20149948124212835,
+    -1.3065768838926801
+   ],
+   "pnl_ticks_per_hour": -99.67569320577267,
+   "pnl_usd_per_hour": -1245.9461650721585,
+   "cost_vs_fastest_usd_per_hour": 16.41803145775907
+  },
+  {
+   "strategy": "take_last_98",
+   "latency_ns": 3000,
+   "signals": 9084,
+   "fills": 8648,
+   "fill_rate": 0.9520035226772346,
+   "fills_per_hour": 280.4605156478028,
+   "spread_per_fill": -0.5505897317298798,
+   "markout_per_fill": [
+    -0.16703283996299723,
+    -0.3538532747049294,
+    -1.8767797198749856
+   ],
+   "adverse_per_fill": [
+    0.38355689176688257,
+    0.1967364570249504,
+    -1.3261899881451058
+   ],
+   "pnl_ticks_per_hour": -99.1730176747203,
+   "pnl_usd_per_hour": -1239.6627209340038,
+   "cost_vs_fastest_usd_per_hour": 10.134587319604407
+  },
+  {
+   "strategy": "take_last_98",
+   "latency_ns": 10000,
+   "signals": 9084,
+   "fills": 8327,
+   "fill_rate": 0.9166666666666666,
+   "fills_per_hour": 270.05026755310524,
+   "spread_per_fill": -0.5506785156719106,
+   "markout_per_fill": [
+    -0.16932868980425123,
+    -0.344910467491888,
+    -1.905506131281558
+   ],
+   "adverse_per_fill": [
+    0.3813498258676594,
+    0.20576804818002264,
+    -1.3548276156096475
+   ],
+   "pnl_ticks_per_hour": -93.07604994324632,
+   "pnl_usd_per_hour": -1163.450624290579,
+   "cost_vs_fastest_usd_per_hour": -66.07750932382032
+  },
+  {
+   "strategy": "take_last_98",
+   "latency_ns": 30000,
+   "signals": 9084,
+   "fills": 7843,
+   "fill_rate": 0.8633861734918538,
+   "fills_per_hour": 254.35381871250206,
+   "spread_per_fill": -0.5512558969781971,
+   "markout_per_fill": [
+    -0.18857580007650135,
+    -0.3483475819829016,
+    -1.8902859331120756
+   ],
+   "adverse_per_fill": [
+    0.3626800969016958,
+    0.2029083149952955,
+    -1.3390300361338785
+   ],
+   "pnl_ticks_per_hour": -88.53575482406357,
+   "pnl_usd_per_hour": -1106.6969353007946,
+   "cost_vs_fastest_usd_per_hour": -122.83119831360477
+  },
+  {
+   "strategy": "take_last_98",
+   "latency_ns": 100000,
+   "signals": 9084,
+   "fills": 7025,
+   "fill_rate": 0.7733377366798767,
+   "fills_per_hour": 227.8255229447057,
+   "spread_per_fill": -0.5494661921708185,
+   "markout_per_fill": [
+    -0.21665480427046263,
+    -0.3481265137483972,
+    -1.744512542759407
+   ],
+   "adverse_per_fill": [
+    0.33281138790035586,
+    0.2013396784224213,
+    -1.1950463505885884
+   ],
+   "pnl_ticks_per_hour": -79.2443651694503,
+   "pnl_usd_per_hour": -990.5545646181288,
+   "cost_vs_fastest_usd_per_hour": -238.97356899627061
+  },
+  {
+   "strategy": "take_last_98",
+   "latency_ns": 300000,
+   "signals": 9084,
+   "fills": 5185,
+   "fill_rate": 0.5707837956847204,
+   "fills_per_hour": 168.15307280687531,
+   "spread_per_fill": -0.5506268081002893,
+   "markout_per_fill": [
+    -0.30636451301832207,
+    -0.38745173745173744,
+    -1.6714947856315179
+   ],
+   "adverse_per_fill": [
+    0.24426229508196723,
+    0.16317507064855186,
+    -1.1208679775312285
+   ],
+   "pnl_ticks_per_hour": -65.08837360142695,
+   "pnl_usd_per_hour": -813.604670017837,
+   "cost_vs_fastest_usd_per_hour": -415.92346359656244
+  },
+  {
+   "strategy": "take_last_98",
+   "latency_ns": 1000000,
+   "signals": 9084,
+   "fills": 4812,
+   "fill_rate": 0.5297225891677675,
+   "fills_per_hour": 156.05642938219557,
+   "spread_per_fill": -0.5525768911055694,
+   "markout_per_fill": [
+    -0.3831047381546135,
+    -0.49937591013105886,
+    -1.5216441207075964
+   ],
+   "adverse_per_fill": [
+    0.1694721529509559,
+    0.05320098097451054,
+    -0.969067229602027
+   ],
+   "pnl_ticks_per_hour": -77.84984595427275,
+   "pnl_usd_per_hour": -973.1230744284094,
+   "cost_vs_fastest_usd_per_hour": -256.40505918599
+  },
+  {
+   "strategy": "take_last_98",
+   "latency_ns": 3000000,
+   "signals": 9084,
+   "fills": 4772,
+   "fill_rate": 0.5253192426243946,
+   "fills_per_hour": 154.75920220528621,
+   "spread_per_fill": -0.5541701592623638,
+   "markout_per_fill": [
+    -0.4246647108130763,
+    -0.48500733906479343,
+    -1.511747430249633
+   ],
+   "adverse_per_fill": [
+    0.12950544844928752,
+    0.06916282019757036,
+    -0.9575772709872692
+   ],
+   "pnl_ticks_per_hour": -75.01216150478353,
+   "pnl_usd_per_hour": -937.6520188097942,
+   "cost_vs_fastest_usd_per_hour": -291.8761148046052
+  },
+  {
+   "strategy": "take_last_98",
+   "latency_ns": 10000000,
+   "signals": 9084,
+   "fills": 4748,
+   "fill_rate": 0.5226772346983708,
+   "fills_per_hour": 153.9808658991406,
+   "spread_per_fill": -0.5527590564448188,
+   "markout_per_fill": [
+    -0.4564026958719461,
+    -0.5252951096121417,
+    -1.0341628005061156
+   ],
+   "adverse_per_fill": [
+    0.09635636057287272,
+    0.027463946832677166,
+    -0.4814037440612968
+   ],
+   "pnl_ticks_per_hour": -80.81725312145291,
+   "pnl_usd_per_hour": -1010.2156640181613,
+   "cost_vs_fastest_usd_per_hour": -219.3124695962381
+  },
+  {
+   "strategy": "take_last_98",
+   "latency_ns": 30000000,
+   "signals": 9084,
+   "fills": 4571,
+   "fill_rate": 0.5031924262439454,
+   "fills_per_hour": 148.2406356413167,
+   "spread_per_fill": -0.5506453730037191,
+   "markout_per_fill": [
+    -0.4807481951432947,
+    -0.5716943957968477,
+    -0.9480946123521682
+   ],
+   "adverse_per_fill": [
+    0.06989717786042438,
+    -0.02104902279312859,
+    -0.3974492393484491
+   ],
+   "pnl_ticks_per_hour": -84.6927193124696,
+   "pnl_usd_per_hour": -1058.65899140587,
+   "cost_vs_fastest_usd_per_hour": -170.8691422085294
+  },
+  {
+   "strategy": "take_last_98",
+   "latency_ns": 100000000,
+   "signals": 9084,
+   "fills": 4571,
+   "fill_rate": 0.5031924262439454,
+   "fills_per_hour": 148.2406356413167,
+   "spread_per_fill": -0.5569897177860424,
+   "markout_per_fill": [
+    -0.39280245022970905,
+    -0.5358940687240096,
+    -0.5923329682365827
+   ],
+   "adverse_per_fill": [
+    0.1641872675563334,
+    0.021095649062032873,
+    -0.03534325045054021
+   ],
+   "pnl_ticks_per_hour": -79.40651856656397,
+   "pnl_usd_per_hour": -992.5814820820497,
+   "cost_vs_fastest_usd_per_hour": -236.94665153234973
+  },
+  {
+   "strategy": "take_sweep",
+   "latency_ns": 0,
+   "signals": 1025900,
+   "fills": 1025900,
+   "fill_rate": 1.0,
+   "fills_per_hour": 33270.634019782716,
+   "spread_per_fill": -1.0609879130519544,
+   "markout_per_fill": [
+    -0.8843727031869286,
+    -0.9083659008070625,
+    -0.8695887936692774
+   ],
+   "adverse_per_fill": [
+    0.17661520986502577,
+    0.1526220122448919,
+    0.19139911938267695
+   ],
+   "pnl_ticks_per_hour": -30219.523269012487,
+   "pnl_usd_per_hour": -377744.0408626561,
+   "cost_vs_fastest_usd_per_hour": 0.0
+  },
+  {
+   "strategy": "take_sweep",
+   "latency_ns": 1000,
+   "signals": 1025900,
+   "fills": 1025508,
+   "fill_rate": 0.9996178964811385,
+   "fills_per_hour": 33257.92119344901,
+   "spread_per_fill": -1.029759397293829,
+   "markout_per_fill": [
+    -0.8828877234794039,
+    -0.9071041555331042,
+    -0.8701789440922888
+   ],
+   "adverse_per_fill": [
+    0.14687167381442512,
+    0.12265524176072484,
+    0.15958045320154024
+   ],
+   "pnl_ticks_per_hour": -30166.0450786444,
+   "pnl_usd_per_hour": -377075.56348305504,
+   "cost_vs_fastest_usd_per_hour": -668.4773796010413
+  },
+  {
+   "strategy": "take_sweep",
+   "latency_ns": 3000,
+   "signals": 1025900,
+   "fills": 1025226,
+   "fill_rate": 0.9993430158884882,
+   "fills_per_hour": 33248.775741851794,
+   "spread_per_fill": -1.0218029975829719,
+   "markout_per_fill": [
+    -0.8802677320806396,
+    -0.9043663048970586,
+    -0.8670329616707737
+   ],
+   "adverse_per_fill": [
+    0.1415352655023323,
+    0.11743669268591328,
+    0.15477003591219818
+   ],
+   "pnl_ticks_per_hour": -30066.726122912278,
+   "pnl_usd_per_hour": -375834.07653640345,
+   "cost_vs_fastest_usd_per_hour": -1909.964326252637
+  },
+  {
+   "strategy": "take_sweep",
+   "latency_ns": 10000,
+   "signals": 1025900,
+   "fills": 1024575,
+   "fill_rate": 0.9987084511160932,
+   "fills_per_hour": 33227.6633695476,
+   "spread_per_fill": -1.0035068199009345,
+   "markout_per_fill": [
+    -0.870668964904695,
+    -0.8946070991073651,
+    -0.8581390670531159
+   ],
+   "adverse_per_fill": [
+    0.13283785499623946,
+    0.10889972079356935,
+    0.14536775284781855
+   ],
+   "pnl_ticks_per_hour": -29723.382519863793,
+   "pnl_usd_per_hour": -371542.2814982974,
+   "cost_vs_fastest_usd_per_hour": -6201.759364358673
+  },
+  {
+   "strategy": "take_sweep",
+   "latency_ns": 30000,
+   "signals": 1025900,
+   "fills": 1023609,
+   "fill_rate": 0.9977668388731845,
+   "fills_per_hour": 33196.33533322524,
+   "spread_per_fill": -0.966448614656573,
+   "markout_per_fill": [
+    -0.8538849164751018,
+    -0.8776917898760074,
+    -0.8411437256856881
+   ],
+   "adverse_per_fill": [
+    0.11256369818147116,
+    0.08875682478056557,
+    0.12530488897088488
+   ],
+   "pnl_ticks_per_hour": -29133.87384465705,
+   "pnl_usd_per_hour": -364173.42305821314,
+   "cost_vs_fastest_usd_per_hour": -13570.61780444294
+  },
+  {
+   "strategy": "take_sweep",
+   "latency_ns": 100000,
+   "signals": 1025900,
+   "fills": 1021842,
+   "fill_rate": 0.9960444487766839,
+   "fills_per_hour": 33139.03032268526,
+   "spread_per_fill": -0.9259714319826353,
+   "markout_per_fill": [
+    -0.8278419878256444,
+    -0.8513117536177701,
+    -0.8173795375078454
+   ],
+   "adverse_per_fill": [
+    0.09812944415699087,
+    0.0746596783648652,
+    0.1085918944747899
+   ],
+   "pnl_ticks_per_hour": -28209.437327712018,
+   "pnl_usd_per_hour": -352617.96659640025,
+   "cost_vs_fastest_usd_per_hour": -25126.074266255833
+  },
+  {
+   "strategy": "take_sweep",
+   "latency_ns": 300000,
+   "signals": 1025900,
+   "fills": 1008006,
+   "fill_rate": 0.9825577541670728,
+   "fills_per_hour": 32690.319442192318,
+   "spread_per_fill": -0.7542653515951294,
+   "markout_per_fill": [
+    -0.8281983362847661,
+    -0.852108483939329,
+    -0.8241975411577165
+   ],
+   "adverse_per_fill": [
+    -0.07393298468963672,
+    -0.09784313234419961,
+    -0.06993218956258707
+   ],
+   "pnl_ticks_per_hour": -27853.543051726938,
+   "pnl_usd_per_hour": -348169.28814658674,
+   "cost_vs_fastest_usd_per_hour": -29574.752716069343
+  },
+  {
+   "strategy": "take_sweep",
+   "latency_ns": 1000000,
+   "signals": 1025900,
+   "fills": 962734,
+   "fill_rate": 0.9384286967540696,
+   "fills_per_hour": 31222.117723366307,
+   "spread_per_fill": -0.7411528002542759,
+   "markout_per_fill": [
+    -0.762074717932844,
+    -0.7784800001662064,
+    -0.745570696342239
+   ],
+   "adverse_per_fill": [
+    -0.020921917678568103,
+    -0.037327199911930564,
+    -0.004417896087963169
+   ],
+   "pnl_ticks_per_hour": -24303.875466191017,
+   "pnl_usd_per_hour": -303798.44332738774,
+   "cost_vs_fastest_usd_per_hour": -73945.59753526835
+  },
+  {
+   "strategy": "take_sweep",
+   "latency_ns": 3000000,
+   "signals": 1025900,
+   "fills": 938356,
+   "fill_rate": 0.9146661467979336,
+   "fills_per_hour": 30431.5226203989,
+   "spread_per_fill": -0.7311105806325104,
+   "markout_per_fill": [
+    -0.7513603868976572,
+    -0.7629782825790623,
+    -0.733137213924407
+   ],
+   "adverse_per_fill": [
+    -0.02024980626514672,
+    -0.03186770194655186,
+    -0.0020266332918965624
+   ],
+   "pnl_ticks_per_hour": -23216.685584562998,
+   "pnl_usd_per_hour": -290208.5698070375,
+   "cost_vs_fastest_usd_per_hour": -87535.4710556186
+  },
+  {
+   "strategy": "take_sweep",
+   "latency_ns": 10000000,
+   "signals": 1025900,
+   "fills": 903370,
+   "fill_rate": 0.8805634077395458,
+   "fills_per_hour": 29296.902870115133,
+   "spread_per_fill": -0.7115456568183579,
+   "markout_per_fill": [
+    -0.7315545120335285,
+    -0.7400907563174057,
+    -0.7498396819999712
+   ],
+   "adverse_per_fill": [
+    -0.020008855215170596,
+    -0.02854509949904782,
+    -0.03829402518161329
+   ],
+   "pnl_ticks_per_hour": -21680.63888438463,
+   "pnl_usd_per_hour": -271007.98605480784,
+   "cost_vs_fastest_usd_per_hour": -106736.05480784824
+  },
+  {
+   "strategy": "take_sweep",
+   "latency_ns": 30000000,
+   "signals": 1025900,
+   "fills": 862623,
+   "fill_rate": 0.8408451116093186,
+   "fills_per_hour": 27975.449975676995,
+   "spread_per_fill": -0.6985021266532425,
+   "markout_per_fill": [
+    -0.6996049172041864,
+    -0.6995264042664193,
+    -0.7164070908955944
+   ],
+   "adverse_per_fill": [
+    -0.0011027905509438662,
+    -0.001024277613176805,
+    -0.017904964242351884
+   ],
+   "pnl_ticks_per_hour": -19567.909842711208,
+   "pnl_usd_per_hour": -244598.8730338901,
+   "cost_vs_fastest_usd_per_hour": -133145.167828766
+  },
+  {
+   "strategy": "take_sweep",
+   "latency_ns": 100000000,
+   "signals": 1025900,
+   "fills": 812970,
+   "fill_rate": 0.7924456574714884,
+   "fills_per_hour": 26365.169450299985,
+   "spread_per_fill": -0.6845910673210573,
+   "markout_per_fill": [
+    -0.6769660537221343,
+    -0.6677038843072804,
+    -0.7497043284348052
+   ],
+   "adverse_per_fill": [
+    0.007625013598923092,
+    0.016887183013776896,
+    -0.06511326111374782
+   ],
+   "pnl_ticks_per_hour": -17602.870115128913,
+   "pnl_usd_per_hour": -220035.87643911142,
+   "cost_vs_fastest_usd_per_hour": -157708.16442354466
+  },
+  {
+   "strategy": "make_join",
+   "latency_ns": 0,
+   "signals": 0,
+   "fills": 716191,
+   "fill_rate": null,
+   "fills_per_hour": 23226.56072644722,
+   "spread_per_fill": 0.5711849213408156,
+   "markout_per_fill": [
+    -0.06159920130695226,
+    -0.05949797665826051,
+    -0.03837078863586517
+   ],
+   "adverse_per_fill": [
+    -0.6327841226477678,
+    -0.6306828979990761,
+    -0.6095557099766807
+   ],
+   "pnl_ticks_per_hour": -1381.8388195232692,
+   "pnl_usd_per_hour": -17272.985244040865,
+   "cost_vs_fastest_usd_per_hour": 0.0
+  },
+  {
+   "strategy": "make_join",
+   "latency_ns": 1000,
+   "signals": 0,
+   "fills": 696053,
+   "fill_rate": null,
+   "fills_per_hour": 22573.471704232205,
+   "spread_per_fill": 0.5718372020521426,
+   "markout_per_fill": [
+    -0.06578711066860336,
+    -0.06561653204139045,
+    -0.042586297353044755
+   ],
+   "adverse_per_fill": [
+    -0.6376243127207459,
+    -0.6374537340935331,
+    -0.6144234994051874
+   ],
+   "pnl_ticks_per_hour": -1481.0929138965462,
+   "pnl_usd_per_hour": -18513.661423706828,
+   "cost_vs_fastest_usd_per_hour": 1240.676179665963
+  },
+  {
+   "strategy": "make_join",
+   "latency_ns": 3000,
+   "signals": 0,
+   "fills": 688523,
+   "fill_rate": null,
+   "fills_per_hour": 22329.268688179018,
+   "spread_per_fill": 0.5718378325778515,
+   "markout_per_fill": [
+    -0.06785881833485112,
+    -0.0671221654785352,
+    -0.04357963140296755
+   ],
+   "adverse_per_fill": [
+    -0.6396966509127026,
+    -0.6389599980563867,
+    -0.615417463980819
+   ],
+   "pnl_ticks_per_hour": -1498.6865574833794,
+   "pnl_usd_per_hour": -18733.581968542243,
+   "cost_vs_fastest_usd_per_hour": 1460.596724501378
+  },
+  {
+   "strategy": "make_join",
+   "latency_ns": 10000,
+   "signals": 0,
+   "fills": 673882,
+   "fill_rate": null,
+   "fills_per_hour": 21854.45111075077,
+   "spread_per_fill": 0.5715125199960824,
+   "markout_per_fill": [
+    -0.07138553591091351,
+    -0.07041995381665568,
+    -0.04285998497495331
+   ],
+   "adverse_per_fill": [
+    -0.6428980559069959,
+    -0.6419324738127381,
+    -0.6143725049710358
+   ],
+   "pnl_ticks_per_hour": -1538.884384627858,
+   "pnl_usd_per_hour": -19236.054807848224,
+   "cost_vs_fastest_usd_per_hour": 1963.0695638073594
+  },
+  {
+   "strategy": "make_join",
+   "latency_ns": 30000,
+   "signals": 0,
+   "fills": 646623,
+   "fill_rate": null,
+   "fills_per_hour": 20970.42322036647,
+   "spread_per_fill": 0.5711403708188543,
+   "markout_per_fill": [
+    -0.07824352809993149,
+    -0.07612615956620856,
+    -0.04819036625916189
+   ],
+   "adverse_per_fill": [
+    -0.6493838989187858,
+    -0.6472665303850629,
+    -0.6193307370780161
+   ],
+   "pnl_ticks_per_hour": -1596.2866872060972,
+   "pnl_usd_per_hour": -19953.583590076214,
+   "cost_vs_fastest_usd_per_hour": 2680.598346035349
+  },
+  {
+   "strategy": "make_join",
+   "latency_ns": 100000,
+   "signals": 0,
+   "fills": 604846,
+   "fill_rate": null,
+   "fills_per_hour": 19615.566726122914,
+   "spread_per_fill": 0.5682958968067905,
+   "markout_per_fill": [
+    -0.08989167168186658,
+    -0.08930136275103091,
+    -0.08100881176048289
+   ],
+   "adverse_per_fill": [
+    -0.6581875684886571,
+    -0.6575972595578214,
+    -0.6493047085672734
+   ],
+   "pnl_ticks_per_hour": -1751.5809956218584,
+   "pnl_usd_per_hour": -21894.76244527323,
+   "cost_vs_fastest_usd_per_hour": 4621.777201232366
+  },
+  {
+   "strategy": "make_join",
+   "latency_ns": 300000,
+   "signals": 0,
+   "fills": 470828,
+   "fill_rate": null,
+   "fills_per_hour": 15269.271931246962,
+   "spread_per_fill": 0.5513818209622198,
+   "markout_per_fill": [
+    -0.1322452109232792,
+    -0.13839598635496628,
+    -0.16632665854897286
+   ],
+   "adverse_per_fill": [
+    -0.683627031885499,
+    -0.6897778073171861,
+    -0.7177084795111927
+   ],
+   "pnl_ticks_per_hour": -2113.0533484676507,
+   "pnl_usd_per_hour": -26413.166855845633,
+   "cost_vs_fastest_usd_per_hour": 9140.181611804768
+  },
+  {
+   "strategy": "make_join",
+   "latency_ns": 1000000,
+   "signals": 0,
+   "fills": 392238,
+   "fill_rate": null,
+   "fills_per_hour": 12720.544835414303,
+   "spread_per_fill": 0.5150100194269805,
+   "markout_per_fill": [
+    -0.1767268963161075,
+    -0.17567515884590673,
+    -0.24166215995591928
+   ],
+   "adverse_per_fill": [
+    -0.691736915743088,
+    -0.6906851782728873,
+    -0.7566721793828999
+   ],
+   "pnl_ticks_per_hour": -2234.4900275660775,
+   "pnl_usd_per_hour": -27931.12534457597,
+   "cost_vs_fastest_usd_per_hour": 10658.140100535104
+  },
+  {
+   "strategy": "make_join",
+   "latency_ns": 3000000,
+   "signals": 0,
+   "fills": 358444,
+   "fill_rate": null,
+   "fills_per_hour": 11624.582455002434,
+   "spread_per_fill": 0.48627679637544496,
+   "markout_per_fill": [
+    -0.20996730202660477,
+    -0.20651191339768987,
+    -0.31111613573175223
+   ],
+   "adverse_per_fill": [
+    -0.6962440984020497,
+    -0.6927887097731349,
+    -0.7973929321071972
+   ],
+   "pnl_ticks_per_hour": -2400.4540295119186,
+   "pnl_usd_per_hour": -30005.675368898985,
+   "cost_vs_fastest_usd_per_hour": 12732.69012485812
+  },
+  {
+   "strategy": "make_join",
+   "latency_ns": 10000000,
+   "signals": 0,
+   "fills": 324666,
+   "fill_rate": null,
+   "fills_per_hour": 10529.138965461327,
+   "spread_per_fill": 0.44079453961917786,
+   "markout_per_fill": [
+    -0.2471754544838505,
+    -0.2512198202305337,
+    -0.3538516541432173
+   ],
+   "adverse_per_fill": [
+    -0.6879699941030284,
+    -0.6920143598497115,
+    -0.7946461937623952
+   ],
+   "pnl_ticks_per_hour": -2644.900275660775,
+   "pnl_usd_per_hour": -33061.25344575969,
+   "cost_vs_fastest_usd_per_hour": 15788.268201718827
+  },
+  {
+   "strategy": "make_join",
+   "latency_ns": 30000000,
+   "signals": 0,
+   "fills": 283132,
+   "fill_rate": null,
+   "fills_per_hour": 9182.163126317497,
+   "spread_per_fill": 0.4036438834183349,
+   "markout_per_fill": [
+    -0.2627331166996327,
+    -0.27839042620078697,
+    -0.38714243304565404
+   ],
+   "adverse_per_fill": [
+    -0.6663770001179676,
+    -0.6820343096191219,
+    -0.790786316463989
+   ],
+   "pnl_ticks_per_hour": -2555.9915680233503,
+   "pnl_usd_per_hour": -31949.89460029188,
+   "cost_vs_fastest_usd_per_hour": 14676.909356251013
+  },
+  {
+   "strategy": "make_join",
+   "latency_ns": 100000000,
+   "signals": 0,
+   "fills": 214971,
+   "fill_rate": null,
+   "fills_per_hour": 6971.655586184531,
+   "spread_per_fill": 0.3815817017179061,
+   "markout_per_fill": [
+    -0.2536506961792714,
+    -0.2677067728638821,
+    -0.38817951606446266
+   ],
+   "adverse_per_fill": [
+    -0.6352323978971774,
+    -0.6492884745817882,
+    -0.7697612177823687
+   ],
+   "pnl_ticks_per_hour": -1866.142370682666,
+   "pnl_usd_per_hour": -23326.779633533326,
+   "cost_vs_fastest_usd_per_hour": 6053.794389492461
+  },
+  {
+   "strategy": "make_guard",
+   "latency_ns": 0,
+   "signals": 0,
+   "fills": 429398,
+   "fill_rate": null,
+   "fills_per_hour": 13925.668882763095,
+   "spread_per_fill": 0.612626281445186,
+   "markout_per_fill": [
+    -0.09887070780466901,
+    -0.10420878322355856,
+    -0.1112884622106232
+   ],
+   "adverse_per_fill": [
+    -0.711496989249855,
+    -0.7168350646687446,
+    -0.7239147436558092
+   ],
+   "pnl_ticks_per_hour": -1451.0621047510947,
+   "pnl_usd_per_hour": -18138.276309388682,
+   "cost_vs_fastest_usd_per_hour": 0.0
+  },
+  {
+   "strategy": "make_guard",
+   "latency_ns": 1000,
+   "signals": 0,
+   "fills": 426386,
+   "fill_rate": null,
+   "fills_per_hour": 13827.98767634182,
+   "spread_per_fill": 0.611528052046737,
+   "markout_per_fill": [
+    -0.10122287866670107,
+    -0.10708991631328105,
+    -0.10956467460300699
+   ],
+   "adverse_per_fill": [
+    -0.7127509307134381,
+    -0.718617968360018,
+    -0.721092726649744
+   ],
+   "pnl_ticks_per_hour": -1480.719961083185,
+   "pnl_usd_per_hour": -18508.999513539813,
+   "cost_vs_fastest_usd_per_hour": 370.72320415113063
+  },
+  {
+   "strategy": "make_guard",
+   "latency_ns": 3000,
+   "signals": 0,
+   "fills": 424970,
+   "fill_rate": null,
+   "fills_per_hour": 13782.065834279229,
+   "spread_per_fill": 0.6108466479986823,
+   "markout_per_fill": [
+    -0.10337447494440588,
+    -0.10782211909558145,
+    -0.10288820139006612
+   ],
+   "adverse_per_fill": [
+    -0.7142211229430881,
+    -0.7186687670942637,
+    -0.7137348493887484
+   ],
+   "pnl_ticks_per_hour": -1485.892654451111,
+   "pnl_usd_per_hour": -18573.658180638886,
+   "cost_vs_fastest_usd_per_hour": 435.3818712502034
+  },
+  {
+   "strategy": "make_guard",
+   "latency_ns": 10000,
+   "signals": 0,
+   "fills": 421058,
+   "fill_rate": null,
+   "fills_per_hour": 13655.197016377495,
+   "spread_per_fill": 0.6092414821711023,
+   "markout_per_fill": [
+    -0.10803884638861114,
+    -0.11142212457692537,
+    -0.1015591026070591
+   ],
+   "adverse_per_fill": [
+    -0.7172803285597135,
+    -0.7206636067480277,
+    -0.7108005847781614
+   ],
+   "pnl_ticks_per_hour": -1521.3718177395817,
+   "pnl_usd_per_hour": -19017.147721744772,
+   "cost_vs_fastest_usd_per_hour": 878.8714123560894
+  },
+  {
+   "strategy": "make_guard",
+   "latency_ns": 30000,
+   "signals": 0,
+   "fills": 415323,
+   "fill_rate": null,
+   "fills_per_hour": 13469.207069888116,
+   "spread_per_fill": 0.6060620288305728,
+   "markout_per_fill": [
+    -0.11567679890587226,
+    -0.11679159914373295,
+    -0.10301309601819374
+   ],
+   "adverse_per_fill": [
+    -0.721738827736445,
+    -0.7228536279743057,
+    -0.7090751248487666
+   ],
+   "pnl_ticks_per_hour": -1572.9690287011515,
+   "pnl_usd_per_hour": -19662.112858764394,
+   "cost_vs_fastest_usd_per_hour": 1523.836549375712
+  },
+  {
+   "strategy": "make_guard",
+   "latency_ns": 100000,
+   "signals": 0,
+   "fills": 395317,
+   "fill_rate": null,
+   "fills_per_hour": 12820.398897356901,
+   "spread_per_fill": 0.6007596435265875,
+   "markout_per_fill": [
+    -0.13282309311314835,
+    -0.13754838220040982,
+    -0.14178887263413129
+   ],
+   "adverse_per_fill": [
+    -0.7335827366397358,
+    -0.7383080257269974,
+    -0.7425485161607188
+   ],
+   "pnl_ticks_per_hour": -1763.3046862331767,
+   "pnl_usd_per_hour": -22041.308577914708,
+   "cost_vs_fastest_usd_per_hour": 3903.0322685260253
+  },
+  {
+   "strategy": "make_guard",
+   "latency_ns": 300000,
+   "signals": 0,
+   "fills": 333333,
+   "fill_rate": null,
+   "fills_per_hour": 10810.215664018162,
+   "spread_per_fill": 0.5721950721950722,
+   "markout_per_fill": [
+    -0.17884219021417921,
+    -0.19050154962242016,
+    -0.2492608323702892
+   ],
+   "adverse_per_fill": [
+    -0.7510372624092514,
+    -0.7626966218174923,
+    -0.8214559045653613
+   ],
+   "pnl_ticks_per_hour": -2059.2022052862008,
+   "pnl_usd_per_hour": -25740.027566077508,
+   "cost_vs_fastest_usd_per_hour": 7601.751256688825
+  },
+  {
+   "strategy": "make_guard",
+   "latency_ns": 1000000,
+   "signals": 0,
+   "fills": 314078,
+   "fill_rate": null,
+   "fills_per_hour": 10185.762931733421,
+   "spread_per_fill": 0.5207257432866995,
+   "markout_per_fill": [
+    -0.2190533806696066,
+    -0.217532860381588,
+    -0.31325205246407195
+   ],
+   "adverse_per_fill": [
+    -0.7397791239563061,
+    -0.7382586036682875,
+    -0.8339777957507715
+   ],
+   "pnl_ticks_per_hour": -2215.5829414626237,
+   "pnl_usd_per_hour": -27694.786768282796,
+   "cost_vs_fastest_usd_per_hour": 9556.510458894114
+  },
+  {
+   "strategy": "make_guard",
+   "latency_ns": 3000000,
+   "signals": 0,
+   "fills": 296955,
+   "fill_rate": null,
+   "fills_per_hour": 9630.452407977948,
+   "spread_per_fill": 0.48741728544729,
+   "markout_per_fill": [
+    -0.24955631514253482,
+    -0.24553610518020597,
+    -0.37432189283716666
+   ],
+   "adverse_per_fill": [
+    -0.7369736005898249,
+    -0.732953390627496,
+    -0.8617391782844567
+   ],
+   "pnl_ticks_per_hour": -2364.4884060321065,
+   "pnl_usd_per_hour": -29556.10507540133,
+   "cost_vs_fastest_usd_per_hour": 11417.828766012648
+  },
+  {
+   "strategy": "make_guard",
+   "latency_ns": 10000000,
+   "signals": 0,
+   "fills": 276361,
+   "fill_rate": null,
+   "fills_per_hour": 8962.574995946166,
+   "spread_per_fill": 0.43794167773310994,
+   "markout_per_fill": [
+    -0.2813233894576101,
+    -0.28221551555681,
+    -0.40668822211038175
+   ],
+   "adverse_per_fill": [
+    -0.71926506719072,
+    -0.72015719328992,
+    -0.8446298998434917
+   ],
+   "pnl_ticks_per_hour": -2529.2038268201723,
+   "pnl_usd_per_hour": -31615.047835252153,
+   "cost_vs_fastest_usd_per_hour": 13476.77152586347
+  },
+  {
+   "strategy": "make_guard",
+   "latency_ns": 30000000,
+   "signals": 0,
+   "fills": 243607,
+   "fill_rate": null,
+   "fills_per_hour": 7900.340522133939,
+   "spread_per_fill": 0.4009449646356632,
+   "markout_per_fill": [
+    -0.29416739191119723,
+    -0.31300367428207815,
+    -0.4576035522402773
+   ],
+   "adverse_per_fill": [
+    -0.6951123565468604,
+    -0.7139486389177414,
+    -0.8585485168759406
+   ],
+   "pnl_ticks_per_hour": -2472.6122912275014,
+   "pnl_usd_per_hour": -30907.653640343768,
+   "cost_vs_fastest_usd_per_hour": 12769.377330955085
+  },
+  {
+   "strategy": "make_guard",
+   "latency_ns": 100000000,
+   "signals": 0,
+   "fills": 183395,
+   "fill_rate": null,
+   "fills_per_hour": 5947.624452732285,
+   "spread_per_fill": 0.3805529049319774,
+   "markout_per_fill": [
+    -0.2785984600619465,
+    -0.2967181288208059,
+    -0.4402559135677844
+   ],
+   "adverse_per_fill": [
+    -0.6591513649939239,
+    -0.6772710337527833,
+    -0.8208088184997617
+   ],
+   "pnl_ticks_per_hour": -1764.5370520512406,
+   "pnl_usd_per_hour": -22056.713150640506,
+   "cost_vs_fastest_usd_per_hour": 3918.4368412518234
+  },
+  {
+   "strategy": "make_guard_95",
+   "latency_ns": 0,
+   "signals": 0,
+   "fills": 679715,
+   "fill_rate": null,
+   "fills_per_hour": 22043.61926382358,
+   "spread_per_fill": 0.5746607033830355,
+   "markout_per_fill": [
+    -0.06457538245151495,
+    -0.06393553332578064,
+    -0.05511045494957108
+   ],
+   "adverse_per_fill": [
+    -0.6392360858345505,
+    -0.6385962367088162,
+    -0.6297711583326067
+   ],
+   "pnl_ticks_per_hour": -1409.275174314902,
+   "pnl_usd_per_hour": -17615.939678936273,
+   "cost_vs_fastest_usd_per_hour": 0.0
+  },
+  {
+   "strategy": "make_guard_95",
+   "latency_ns": 1000,
+   "signals": 0,
+   "fills": 662203,
+   "fill_rate": null,
+   "fills_per_hour": 21475.693205772663,
+   "spread_per_fill": 0.5752080555358402,
+   "markout_per_fill": [
+    -0.06863737063621386,
+    -0.07004662022263534,
+    -0.0587722041672899
+   ],
+   "adverse_per_fill": [
+    -0.6438454261720541,
+    -0.6452546757584755,
+    -0.6339802597031301
+   ],
+   "pnl_ticks_per_hour": -1504.1997729852442,
+   "pnl_usd_per_hour": -18802.49716231555,
+   "cost_vs_fastest_usd_per_hour": 1186.557483379278
+  },
+  {
+   "strategy": "make_guard_95",
+   "latency_ns": 3000,
+   "signals": 0,
+   "fills": 655547,
+   "fill_rate": null,
+   "fills_per_hour": 21259.834603534946,
+   "spread_per_fill": 0.575155557114898,
+   "markout_per_fill": [
+    -0.07080944034341835,
+    -0.07157861977748385,
+    -0.0592103355387163
+   ],
+   "adverse_per_fill": [
+    -0.6459649974583164,
+    -0.6467341768923818,
+    -0.6343658926536142
+   ],
+   "pnl_ticks_per_hour": -1521.647478514675,
+   "pnl_usd_per_hour": -19020.593481433436,
+   "cost_vs_fastest_usd_per_hour": 1404.6538024971633
+  },
+  {
+   "strategy": "make_guard_95",
+   "latency_ns": 10000,
+   "signals": 0,
+   "fills": 642347,
+   "fill_rate": null,
+   "fills_per_hour": 20831.749635154858,
+   "spread_per_fill": 0.574761772064009,
+   "markout_per_fill": [
+    -0.07458506337114897,
+    -0.07542690065763252,
+    -0.058945707552533165
+   ],
+   "adverse_per_fill": [
+    -0.649346835435158,
+    -0.6501886727216415,
+    -0.6337074796165422
+   ],
+   "pnl_ticks_per_hour": -1571.1691259931897,
+   "pnl_usd_per_hour": -19639.614074914873,
+   "cost_vs_fastest_usd_per_hour": 2023.6743959786
+  },
+  {
+   "strategy": "make_guard_95",
+   "latency_ns": 30000,
+   "signals": 0,
+   "fills": 617549,
+   "fill_rate": null,
+   "fills_per_hour": 20027.533646829903,
+   "spread_per_fill": 0.5742524075012672,
+   "markout_per_fill": [
+    -0.08158969052465552,
+    -0.0811456388348634,
+    -0.06428366597378948
+   ],
+   "adverse_per_fill": [
+    -0.6558420980259226,
+    -0.6553980463361305,
+    -0.6385360734750567
+   ],
+   "pnl_ticks_per_hour": -1625.0364845143506,
+   "pnl_usd_per_hour": -20312.956056429382,
+   "cost_vs_fastest_usd_per_hour": 2697.0163774931098
+  },
+  {
+   "strategy": "make_guard_95",
+   "latency_ns": 100000,
+   "signals": 0,
+   "fills": 575596,
+   "fill_rate": null,
+   "fills_per_hour": 18666.969353007946,
+   "spread_per_fill": 0.5716049103885364,
+   "markout_per_fill": [
+    -0.0937204102303941,
+    -0.09449666411842379,
+    -0.09697027637754216
+   ],
+   "adverse_per_fill": [
+    -0.6653253206189306,
+    -0.6661015745069603,
+    -0.6685751867660786
+   ],
+   "pnl_ticks_per_hour": -1763.856007783363,
+   "pnl_usd_per_hour": -22048.20009729204,
+   "cost_vs_fastest_usd_per_hour": 4432.260418355767
+  },
+  {
+   "strategy": "make_guard_95",
+   "latency_ns": 300000,
+   "signals": 0,
+   "fills": 449614,
+   "fill_rate": null,
+   "fills_per_hour": 14581.287497973084,
+   "spread_per_fill": 0.5538339553483654,
+   "markout_per_fill": [
+    -0.13683365324946564,
+    -0.14478004012616164,
+    -0.18318494072826239
+   ],
+   "adverse_per_fill": [
+    -0.690667608597831,
+    -0.6986139954745271,
+    -0.7370188960766278
+   ],
+   "pnl_ticks_per_hour": -2110.9291389654613,
+   "pnl_usd_per_hour": -26386.61423706827,
+   "cost_vs_fastest_usd_per_hour": 8770.674558131996
+  },
+  {
+   "strategy": "make_guard_95",
+   "latency_ns": 1000000,
+   "signals": 0,
+   "fills": 382349,
+   "fill_rate": null,
+   "fills_per_hour": 12399.837846602888,
+   "spread_per_fill": 0.5155616988667422,
+   "markout_per_fill": [
+    -0.18102460688616176,
+    -0.18044842369028843,
+    -0.2531272571207252
+   ],
+   "adverse_per_fill": [
+    -0.6965863057529039,
+    -0.6960101225570307,
+    -0.7686889559874674
+   ],
+   "pnl_ticks_per_hour": -2237.343927355278,
+   "pnl_usd_per_hour": -27966.799091940975,
+   "cost_vs_fastest_usd_per_hour": 10350.859413004702
+  },
+  {
+   "strategy": "make_guard_95",
+   "latency_ns": 3000000,
+   "signals": 0,
+   "fills": 350587,
+   "fill_rate": null,
+   "fills_per_hour": 11369.774606778014,
+   "spread_per_fill": 0.4863343478223665,
+   "markout_per_fill": [
+    -0.21438636525707766,
+    -0.212242272452391,
+    -0.32600226610461186
+   ],
+   "adverse_per_fill": [
+    -0.7007207130794442,
+    -0.6985766202747575,
+    -0.8123366139269783
+   ],
+   "pnl_ticks_per_hour": -2412.988487108805,
+   "pnl_usd_per_hour": -30162.356088860066,
+   "cost_vs_fastest_usd_per_hour": 12546.416409923793
+  },
+  {
+   "strategy": "make_guard_95",
+   "latency_ns": 10000000,
+   "signals": 0,
+   "fills": 318977,
+   "fill_rate": null,
+   "fills_per_hour": 10344.640830225395,
+   "spread_per_fill": 0.4401947475836816,
+   "markout_per_fill": [
+    -0.25054159547285754,
+    -0.25596174949051576,
+    -0.3618220033252815
+   ],
+   "adverse_per_fill": [
+    -0.6907363430565392,
+    -0.6961564970741974,
+    -0.8020167509089631
+   ],
+   "pnl_ticks_per_hour": -2647.6082373925738,
+   "pnl_usd_per_hour": -33095.10296740717,
+   "cost_vs_fastest_usd_per_hour": 15479.163288470896
+  },
+  {
+   "strategy": "make_guard_95",
+   "latency_ns": 30000000,
+   "signals": 0,
+   "fills": 278614,
+   "fill_rate": null,
+   "fills_per_hour": 9035.641316685585,
+   "spread_per_fill": 0.4030737866726008,
+   "markout_per_fill": [
+    -0.26516405063836357,
+    -0.2823988657166445,
+    -0.3955304553943399
+   ],
+   "adverse_per_fill": [
+    -0.6682378373109643,
+    -0.6854726523892454,
+    -0.7986042420669407
+   ],
+   "pnl_ticks_per_hour": -2551.435057564456,
+   "pnl_usd_per_hour": -31892.9382195557,
+   "cost_vs_fastest_usd_per_hour": 14276.998540619428
+  },
+  {
+   "strategy": "make_guard_95",
+   "latency_ns": 100000000,
+   "signals": 0,
+   "fills": 210539,
+   "fill_rate": null,
+   "fills_per_hour": 6827.922814982974,
+   "spread_per_fill": 0.38063494174475987,
+   "markout_per_fill": [
+    -0.257066789532934,
+    -0.27168501857358657,
+    -0.3944170084937901
+   ],
+   "adverse_per_fill": [
+    -0.6377017312776938,
+    -0.6523199603183465,
+    -0.77505195023855
+   ],
+   "pnl_ticks_per_hour": -1854.8240635641318,
+   "pnl_usd_per_hour": -23185.300794551647,
+   "cost_vs_fastest_usd_per_hour": 5569.361115615375
+  }
+ ]
+}
