@@ -126,6 +126,18 @@ only tuning possible is pinning, which does not reduce the hypervisor's interrup
 spinning thread's time) and makes a blocking receiver slower (median 7 → 39 µs). Summaries:
 `engine/results/linux/`.
 
+## Research: what speed is worth, and latency races
+
+- **Latency → P&L** (`reports/latency_value.md`, `engine/run_latency.sh`): the same strategies replayed in
+  exchange time at reaction latencies from 0 to 100 ms on 10 days of ES. The value of speed sits between
+  ~30 µs and ~1 ms (a taker keeps 80% of its fills at 100 µs and 57% at 1 ms; below 10 µs nothing
+  changes), so the network/OS tail matters more than the book's nanoseconds. Speed scales an edge but
+  does not create one, and following a sweep too fast pays the wide spread.
+- **Latency races** (`reports/latency_races.md`, `engine/run_races.sh`): best levels cleared after
+  several participants hit them within 100 µs carry 25% of ES volume; the second racer is within 20 µs
+  of the first in 55% of races and within 1 µs in 16%; races per minute rise 5.6x at the FOMC
+  statement.
+
 ## Running
 
 ```
@@ -137,6 +149,8 @@ bash tools/fetch_warmup.command  # copy 3/26 16:00 - 3/27 09:00 CT from the iClo
 bash engine/run_validate.sh   # warm-up study, every security, every captured day
 bash engine/run_net.sh        # #9: UDP multicast feed, spin vs blocking, pace up to max
 bash engine/run_jitter.sh     # #10: OS jitter and scheduling settings
+bash engine/run_latency.sh    # research 2: latency -> P&L on every captured day
+bash engine/run_races.sh      # research 3: latency races
 CPU=100 bash engine/run_linux.sh  # #10b: everything above on a Linux machine, no root needed
 
 # Python reference

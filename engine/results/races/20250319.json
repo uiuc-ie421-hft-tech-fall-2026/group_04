@@ -1,0 +1,49 @@
+{
+ "day": "20250319", "front_security": 4916, "hours": 4.300, "sequence_gaps": 0, "duplicates_dropped": 0,
+ "volume": 796164, "level_clears": 153069, "bins_us": [0, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 3000],
+ "windows": [
+  {"window_us": 100, "races": 41998, "take_events": 80964, "cancel_events": 31056, "races_with_cancel": 22708, "races_multi_take": 25004, "take_qty": 223300, "duration_us": {"mean": 38.0, "p50": 28.0, "p90": 91.4}, "gap12_us": {"mean": 27.2, "p50": 15.6, "p90": 81.6}, "duration_hist": [3757, 1174, 2361, 3192, 6812, 10794, 13908, 0, 0, 0, 0, 0, 0], "gap12_hist": [6452, 1943, 3734, 4318, 7613, 9180, 8758, 0, 0, 0, 0, 0, 0]},
+  {"window_us": 500, "races": 70658, "take_events": 152984, "cancel_events": 101238, "races_with_cancel": 46629, "races_multi_take": 44376, "take_qty": 418939, "duration_us": {"mean": 212.1, "p50": 206.9, "p90": 424.7}, "gap12_us": {"mean": 116.1, "p50": 99.3, "p90": 245.2}, "duration_hist": [1462, 514, 1056, 1424, 3188, 4601, 5672, 15460, 37281, 0, 0, 0, 0], "gap12_hist": [3799, 1358, 2862, 3462, 6386, 8148, 9634, 18990, 16019, 0, 0, 0, 0]},
+  {"window_us": 1000, "races": 73479, "take_events": 163341, "cancel_events": 128306, "races_with_cancel": 51018, "races_multi_take": 46120, "take_qty": 450112, "duration_us": {"mean": 307.6, "p50": 226.8, "p90": 749.2}, "gap12_us": {"mean": 145.2, "p50": 105.0, "p90": 297.2}, "duration_hist": [1315, 467, 970, 1332, 2944, 4242, 5061, 13794, 28024, 15330, 0, 0, 0], "gap12_hist": [3371, 1301, 2664, 3318, 6069, 7751, 9568, 19388, 16986, 3063, 0, 0, 0]},
+  {"window_us": 3000, "races": 76552, "take_events": 171793, "cancel_events": 167579, "races_with_cancel": 55850, "races_multi_take": 47426, "take_qty": 484488, "duration_us": {"mean": 587.3, "p50": 263.7, "p90": 1802.1}, "gap12_us": {"mean": 227.1, "p50": 109.5, "p90": 440.9}, "duration_hist": [1218, 440, 908, 1259, 2717, 3915, 4542, 12323, 24608, 10079, 8127, 6416, 0], "gap12_hist": [3160, 1291, 2606, 3314, 5831, 7481, 9515, 19485, 17012, 3180, 2335, 1342, 0]}
+ ],
+ "value_ticks_1s": 45613.0, "value_ticks_10ms": 64866.5, "races_valued": 70656,
+ "buckets": [
+  {"start_utc_s": 1742400000, "races": 949, "clears": 1772, "volume": 10050, "race_volume": 6092},
+  {"start_utc_s": 1742400600, "races": 1390, "clears": 2606, "volume": 18143, "race_volume": 10295},
+  {"start_utc_s": 1742401200, "races": 1055, "clears": 1882, "volume": 12631, "race_volume": 7627},
+  {"start_utc_s": 1742401800, "races": 1253, "clears": 2373, "volume": 15723, "race_volume": 9091},
+  {"start_utc_s": 1742402400, "races": 780, "clears": 1397, "volume": 7753, "race_volume": 4747},
+  {"start_utc_s": 1742403000, "races": 1130, "clears": 2045, "volume": 13918, "race_volume": 8541},
+  {"start_utc_s": 1742403600, "races": 1390, "clears": 2517, "volume": 15833, "race_volume": 9504},
+  {"start_utc_s": 1742404200, "races": 1661, "clears": 2957, "volume": 24970, "race_volume": 14663},
+  {"start_utc_s": 1742404800, "races": 1204, "clears": 2458, "volume": 14582, "race_volume": 8737},
+  {"start_utc_s": 1742405400, "races": 1460, "clears": 3021, "volume": 17687, "race_volume": 10707},
+  {"start_utc_s": 1742406000, "races": 1552, "clears": 3174, "volume": 16630, "race_volume": 9693},
+  {"start_utc_s": 1742406600, "races": 1055, "clears": 2619, "volume": 10544, "race_volume": 5605},
+  {"start_utc_s": 1742407200, "races": 5871, "clears": 15469, "volume": 51417, "race_volume": 23229},
+  {"start_utc_s": 1742407800, "races": 3539, "clears": 8228, "volume": 29044, "race_volume": 15793},
+  {"start_utc_s": 1742408400, "races": 3004, "clears": 7860, "volume": 22102, "race_volume": 11264},
+  {"start_utc_s": 1742409000, "races": 4358, "clears": 11022, "volume": 34718, "race_volume": 17698},
+  {"start_utc_s": 1742409600, "races": 5304, "clears": 13125, "volume": 36450, "race_volume": 19456},
+  {"start_utc_s": 1742410200, "races": 4335, "clears": 9617, "volume": 39231, "race_volume": 19101},
+  {"start_utc_s": 1742410800, "races": 4397, "clears": 9719, "volume": 58068, "race_volume": 27796},
+  {"start_utc_s": 1742411400, "races": 4895, "clears": 10091, "volume": 62788, "race_volume": 30476},
+  {"start_utc_s": 1742412000, "races": 4950, "clears": 9672, "volume": 57424, "race_volume": 30763},
+  {"start_utc_s": 1742412600, "races": 4691, "clears": 9505, "volume": 46872, "race_volume": 25675},
+  {"start_utc_s": 1742413200, "races": 3585, "clears": 7342, "volume": 38376, "race_volume": 20710},
+  {"start_utc_s": 1742413800, "races": 5391, "clears": 10235, "volume": 105283, "race_volume": 55042},
+  {"start_utc_s": 1742414400, "races": 1129, "clears": 1812, "volume": 29724, "race_volume": 13326},
+  {"start_utc_s": 1742415000, "races": 330, "clears": 551, "volume": 6203, "race_volume": 3308}
+ ],
+ "examples": [
+  {"t_clear_ns": 1742404587836788557, "side": "bid", "price": 5693.00, "take_qty": 1014, "cancel_qty": 0, "value_ticks_1s": 1521.0, "events": [{"dt_us": 0.000, "take": 1, "cancels": 0, "cancel_qty": 0}, {"dt_us": 0.174, "take": 1, "cancels": 0, "cancel_qty": 0}, {"dt_us": 56.884, "take": 1012, "cancels": 0, "cancel_qty": 0}]},
+  {"t_clear_ns": 1742412457649594583, "side": "bid", "price": 5735.00, "take_qty": 780, "cancel_qty": 0, "value_ticks_1s": 2730.0, "events": [{"dt_us": 0.000, "take": 12, "cancels": 0, "cancel_qty": 0}, {"dt_us": 2.898, "take": 12, "cancels": 0, "cancel_qty": 0}, {"dt_us": 3.648, "take": 64, "cancels": 0, "cancel_qty": 0}, {"dt_us": 148.868, "take": 18, "cancels": 0, "cancel_qty": 0}, {"dt_us": 153.192, "take": 2, "cancels": 0, "cancel_qty": 0}, {"dt_us": 153.724, "take": 6, "cancels": 0, "cancel_qty": 0}, {"dt_us": 160.680, "take": 666, "cancels": 0, "cancel_qty": 0}]},
+  {"t_clear_ns": 1742404440836251885, "side": "bid", "price": 5696.00, "take_qty": 759, "cancel_qty": 0, "value_ticks_1s": 1897.5, "events": [{"dt_us": 0.000, "take": 3, "cancels": 0, "cancel_qty": 0}, {"dt_us": 237.360, "take": 756, "cancels": 0, "cancel_qty": 0}]},
+  {"t_clear_ns": 1742411134646592645, "side": "bid", "price": 5751.25, "take_qty": 756, "cancel_qty": 0, "value_ticks_1s": -9450.0, "events": [{"dt_us": 0.000, "take": 10, "cancels": 0, "cancel_qty": 0}, {"dt_us": 5.452, "take": 3, "cancels": 0, "cancel_qty": 0}, {"dt_us": 8.062, "take": 64, "cancels": 0, "cancel_qty": 0}, {"dt_us": 8.792, "take": 23, "cancels": 0, "cancel_qty": 0}, {"dt_us": 104.968, "take": 1, "cancels": 0, "cancel_qty": 0}, {"dt_us": 107.710, "take": 33, "cancels": 0, "cancel_qty": 0}, {"dt_us": 112.826, "take": 2, "cancels": 0, "cancel_qty": 0}, {"dt_us": 113.182, "take": 6, "cancels": 0, "cancel_qty": 0}, {"dt_us": 117.444, "take": 1, "cancels": 0, "cancel_qty": 0}, {"dt_us": 118.542, "take": 613, "cancels": 0, "cancel_qty": 0}]},
+  {"t_clear_ns": 1742407516025681461, "side": "bid", "price": 5700.00, "take_qty": 489, "cancel_qty": 1, "value_ticks_1s": 1711.5, "events": [{"dt_us": 0.000, "take": 0, "cancels": 1, "cancel_qty": 1}, {"dt_us": 454.022, "take": 489, "cancels": 0, "cancel_qty": 0}]},
+  {"t_clear_ns": 1742414399347872657, "side": "ask", "price": 5729.50, "take_qty": 472, "cancel_qty": 0, "value_ticks_1s": 4956.0, "events": [{"dt_us": 0.000, "take": 20, "cancels": 0, "cancel_qty": 0}, {"dt_us": 14.496, "take": 33, "cancels": 0, "cancel_qty": 0}, {"dt_us": 14.672, "take": 117, "cancels": 0, "cancel_qty": 0}, {"dt_us": 67.196, "take": 1, "cancels": 0, "cancel_qty": 0}, {"dt_us": 223.930, "take": 269, "cancels": 0, "cancel_qty": 0}, {"dt_us": 226.052, "take": 20, "cancels": 0, "cancel_qty": 0}, {"dt_us": 420.520, "take": 12, "cancels": 0, "cancel_qty": 0}]},
+  {"t_clear_ns": 1742414399526844931, "side": "bid", "price": 5730.00, "take_qty": 261, "cancel_qty": 0, "value_ticks_1s": -2218.5, "events": [{"dt_us": 0.000, "take": 135, "cancels": 0, "cancel_qty": 0}, {"dt_us": 104.138, "take": 126, "cancels": 0, "cancel_qty": 0}]},
+  {"t_clear_ns": 1742414385070486201, "side": "ask", "price": 5730.25, "take_qty": 230, "cancel_qty": 0, "value_ticks_1s": 345.0, "events": [{"dt_us": 0.000, "take": 1, "cancels": 0, "cancel_qty": 0}, {"dt_us": 83.784, "take": 1, "cancels": 0, "cancel_qty": 0}, {"dt_us": 168.222, "take": 5, "cancels": 0, "cancel_qty": 0}, {"dt_us": 171.908, "take": 1, "cancels": 0, "cancel_qty": 0}, {"dt_us": 193.968, "take": 14, "cancels": 0, "cancel_qty": 0}, {"dt_us": 194.144, "take": 13, "cancels": 0, "cancel_qty": 0}, {"dt_us": 200.728, "take": 2, "cancels": 0, "cancel_qty": 0}, {"dt_us": 206.044, "take": 2, "cancels": 0, "cancel_qty": 0}, {"dt_us": 243.118, "take": 4, "cancels": 0, "cancel_qty": 0}, {"dt_us": 243.982, "take": 5, "cancels": 0, "cancel_qty": 0}, {"dt_us": 304.946, "take": 5, "cancels": 0, "cancel_qty": 0}, {"dt_us": 305.120, "take": 177, "cancels": 0, "cancel_qty": 0}]}
+ ]
+}
