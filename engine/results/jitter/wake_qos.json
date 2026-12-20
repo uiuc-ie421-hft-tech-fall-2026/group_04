@@ -1,0 +1,1 @@
+{"label": "wake_qos", "test": "wake", "rt": "qos", "applied": "QoS user-interactive", "wakeups": 20000, "period_us": 1000, "late_us": {"mean": 270.76, "p50": 215.25, "p90": 263.38, "p99": 1130.79, "p99.9": 10620.54, "max": 13506.21}}

@@ -1,0 +1,1 @@
+{"label": "spin_qos", "test": "spin", "rt": "qos", "applied": "QoS user-interactive", "seconds": 20.0, "loops_per_us": 114.5, "gaps_over_1us_per_s": 219.0, "time_lost_pct": 0.1832, "max_gap_us": 628.5, "gaps_by_size_us": {"1-2": 106, "2-5": 782, "5-10": 2634, "10-50": 853, "50-100": 3, "100-500": 0, "500-1000": 2, ">1000": 0}}

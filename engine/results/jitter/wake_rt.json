@@ -1,0 +1,1 @@
+{"label": "wake_rt", "test": "wake", "rt": "rt", "applied": "QoS user-interactive, real-time policy (200 us of every 1000 us)", "wakeups": 20000, "period_us": 1000, "late_us": {"mean": 11.10, "p50": 9.33, "p90": 19.38, "p99": 37.25, "p99.9": 67.17, "max": 130.62}}

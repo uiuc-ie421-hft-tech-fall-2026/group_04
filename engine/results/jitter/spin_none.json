@@ -1,0 +1,1 @@
+{"label": "spin_none", "test": "spin", "rt": "none", "applied": "default scheduling", "seconds": 20.0, "loops_per_us": 114.1, "gaps_over_1us_per_s": 310.4, "time_lost_pct": 0.3072, "max_gap_us": 2867.2, "gaps_by_size_us": {"1-2": 188, "2-5": 1447, "5-10": 2666, "10-50": 1885, "50-100": 9, "100-500": 8, "500-1000": 2, ">1000": 2}}

@@ -17,7 +17,8 @@ captured UDP packets ──► MDP 3.0 / SBE decode ──► L3 order book ─�
 | 2. L3 book + validation vs CME MBP-10 | Done (Python and C++, identical results); warm-up from the previous evening, every security, nine days |
 | 3. Replay + 7-stage latency instrumentation | Done (back to back, recorded pace, stress) |
 | 4. Code-level optimization (Mac) | 3 optimizations done, more planned |
-| 5. System-level tuning (Linux) | Not started |
+| 5. Network receive + system jitter (macOS) | Done: UDP multicast feed, kernel timestamps, scheduling settings (`reports/network_jitter.md`) |
+| 5b. System-level tuning (Linux) | Not started |
 | 6. Live viewer (shared memory) | Done: engine + viewer over shared memory (`engine/run_live.sh`) |
 | 7. Report | Not started |
 
@@ -103,6 +104,17 @@ live, but only from 12.8 M to 11.8 M for the hash version: its smaller working s
 Timer: `mach_absolute_time` (41.67 ns ticks, so per-packet percentiles are multiples of 41.67 ns;
 means are accurate). Full tables: `engine/results/summary.md`, `engine/results/stress_summary.md`.
 
+## Network receive and jitter (macOS, Apple M4 Pro)
+
+The captured packets are replayed as UDP multicast on loopback and the engine reads them from a
+socket; the kernel's receive timestamp shares a clock with the sender and the engine. At recorded
+pace the engine (stages 2–7) is 0.25 µs of a ~21 µs mean kernel→out: the operating system now
+dominates. macOS loopback tops out near 125–130 k packets/s and then drops 0.9–4.4% of packets
+before they reach the socket. Blocking receive with the macOS real-time thread policy is the best
+setup: kernel→out p99 83 µs vs 559 µs for the default spinning receiver; the real-time policy cuts
+timer wake-up lateness from 214 to 9 µs (median) but throttles a thread that spins.
+Details: `reports/network_jitter.md`.
+
 ## Running
 
 ```
@@ -112,6 +124,8 @@ bash engine/run_stress.sh     # latency vs offered load
 bash engine/run_live.sh       # live demo: engine + viewer
 bash tools/fetch_warmup.command  # copy 3/26 16:00 - 3/27 09:00 CT from the iCloud archive (track A)
 bash engine/run_validate.sh   # warm-up study, every security, every captured day
+bash engine/run_net.sh        # #9: UDP multicast feed, spin vs blocking, pace up to max
+bash engine/run_jitter.sh     # #10: OS jitter and scheduling settings
 
 # Python reference
 python book_py/l3book.py data.nosync/raw/20250327/ch310_133000.slim.zst --out out/ --security 4916
