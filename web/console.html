@@ -1,0 +1,391 @@
+<title>TickScope Plan</title>
+<meta name="claude:search" content="Dark results console for TickScope, a C++ order book engine for CME ES futures. It replays two minutes of the real L3 order book around an FOMC statement with every resting order drawn as a block, beside price, depth and engine latency panels, then places engine, network and OS latencies on one ladder with the value lost at each latency, a speed-upgrade calculator, a latency race replay and the validation results. Also called order book viewer, HFT latency dashboard.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: an engineer's trading console, the same instrument as the native TickScope viewer
+   IDEA the live viewer itself, now in the browser, with the research results bolted on as more panels of the same console
+   PICTURE the L3 book replay around the FOMC statement: every order a block, price and depth beside it, a play head
+   COLOUR fixed dark console: near-black ground, panel grey, bid green, ask red, blue for controls, violet and amber for research series
+   TYPE IBM Plex Mono for figures and labels, IBM Plex Sans for prose
+   LAYOUT top bar with transport; book left, charts right; then the latency ladder full width, calculator and race side by side, timelines, engine tables; one column on a phone */
+:root{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--panel2:#1c232c;--line:#30363d;--ink:#e6edf3;--muted:#8b949e;--bid:#3fb950;--ask:#f85149;--blue:#58a6ff;--amb:#d29922;--vio:#bc8cff;--unk:#6e7681}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{padding-block:14px 36px;padding-left:max(2vw,16px,env(safe-area-inset-left,0px));padding-right:max(2vw,16px,env(safe-area-inset-right,0px));max-width:1500px;margin:0 auto;display:grid;gap:12px}
+.mono,.bar,.bookrow,table,.fig text{font-family:"IBM Plex Mono",monospace}
+.top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:14px "IBM Plex Mono",monospace}
+.top .name{color:var(--blue);font-weight:600}
+.top .dim{color:var(--muted)}
+.btn{font:13px "IBM Plex Mono",monospace;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:6px 10px;min-height:34px;cursor:pointer}
+.btn[aria-pressed=true]{background:#1f4d8f;border-color:var(--blue)}
+.btn:hover{border-color:var(--blue)}
+#scrub{flex:1 1 240px;accent-color:var(--blue)}
+.clock{color:var(--bid);white-space:nowrap}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.ph{font:13px "IBM Plex Mono",monospace;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.ph b{font-weight:500}
+.ph span{color:var(--muted)}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px}
+.side{display:grid;gap:12px;grid-template-rows:auto auto auto}
+@media(max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}}
+.book{display:grid;gap:2px;font-size:12.5px}
+.bookrow{display:grid;grid-template-columns:minmax(0,1fr) 5.2em 4.6em 5.2em minmax(0,1fr);align-items:center;height:28px;gap:6px}
+.bookrow .q{white-space:nowrap}
+.bookrow .px{text-align:center;color:var(--ink)}
+.blocks{display:flex;gap:1px;height:20px;overflow:hidden}
+.bidside .blocks{justify-content:flex-end}
+.blk{flex:none;height:100%;border-radius:1px}
+.spread{text-align:center;color:var(--blue);font:12px "IBM Plex Mono",monospace;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2px 0}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-size:12px;fill:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:right;padding:3px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:400}
+.scroll{overflow-x:auto}
+.strip{display:flex;flex-wrap:wrap;gap:4px 18px;font:12.5px "IBM Plex Mono",monospace;color:var(--muted)}
+.strip b{color:var(--ink);font-weight:500}
+h1{font:600 clamp(26px,3.4vw,38px)/1.1 "IBM Plex Sans",sans-serif;letter-spacing:-.02em;margin:14px 0 6px}
+h2{font:600 19px/1.25 "IBM Plex Sans",sans-serif;margin:0 0 4px}
+p{margin:0}
+.zh{color:var(--muted);font-size:13.5px}
+.lead{max-width:80ch;font-size:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px}
+.fg b{display:block;font:500 26px "IBM Plex Mono",monospace;color:var(--bid)}
+.fg span{font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px;font-size:13.5px;color:var(--muted)}
+.ctl input[type=range]{flex:1 1 200px;accent-color:var(--blue)}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:8px;margin-top:8px}
+.read div{border-left:3px solid var(--c);padding:0 10px}
+.read b{font:500 20px "IBM Plex Mono",monospace;display:block;white-space:nowrap}
+.read span{font-size:13px;color:var(--muted)}
+.form{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin:10px 0;font-size:14px}
+select,input[type=number]{font:15px "IBM Plex Mono",monospace;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:5px 8px;width:100%}
+.out{background:var(--panel2);border-radius:5px;padding:10px 12px;display:grid;gap:3px;font-size:14px}
+.out .big{font:500 26px "IBM Plex Mono",monospace;color:var(--bid)}
+.bars{display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:8.6em minmax(0,1fr) 4.6em;gap:8px;align-items:center;font-size:12.5px}
+.bar i{display:block;height:12px;border-radius:2px;background:var(--c)}
+.bar em{font-style:normal;text-align:right}
+ul.m{margin:4px 0 0;padding-left:18px;font-size:14px;display:grid;gap:5px}
+code{font:12.5px "IBM Plex Mono",monospace;background:var(--panel2);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--muted)}
+.load{color:var(--muted);font:13px "IBM Plex Mono",monospace;padding:20px}
+@media(max-width:600px){.bookrow{grid-template-columns:minmax(0,1fr) 4.4em 4.4em 4.4em minmax(0,1fr);font-size:11.5px}.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <span class="name">TickScope</span><span>live L3 order book</span><span class="dim">| CME ES · ESM5 · 2025-03-19 · FOMC statement 13:00 CT</span>
+  </div>
+  <div class="top">
+    <button class="btn" id="play">Pause</button>
+    <span class="dim">speed</span>
+    <button class="btn sp" data-s="1">x1</button><button class="btn sp" data-s="5" aria-pressed="true">x5</button><button class="btn sp" data-s="20">x20</button>
+    <button class="btn" id="jump">Jump to 13:00:00</button>
+    <input type="range" id="scrub" min="0" max="119750" step="250" value="45000" aria-label="replay time">
+    <span class="clock" id="clock">12:59:45.000 CT</span>
+  </div>
+
+  <div class="viewer">
+    <div class="panel">
+      <div class="ph"><b>Order book (L3)</b><span>each block = one resting order, queue front next to the price; grey = resting since before the capture</span></div>
+      <div class="book" id="book"><div class="load" id="loading">Loading the book excerpt…</div></div>
+    </div>
+    <div class="side">
+      <div class="panel"><div class="ph"><b>Top of book and trades</b><span>last 20 s · green buy-initiated, red sell-initiated</span></div><div class="fig" id="tob" style="height:230px"></div></div>
+      <div class="panel"><div class="ph"><b>Depth</b><span>cumulative size from the best price outward</span></div><div class="fig" id="depth" style="height:150px"></div></div>
+      <div class="panel"><div class="ph"><b>Engine latency per packet</b><span>Mac, hash book, recorded pace x20, ns</span></div>
+        <div class="scroll"><table><thead><tr><th>stage</th><th>mean</th><th>p50</th><th>p99</th><th>p99.9</th></tr></thead><tbody id="stages"></tbody></table></div>
+        <div class="strip" id="stats" style="margin-top:6px"></div>
+      </div>
+    </div>
+  </div>
+
+  <h1>The book is fast enough. The tail decides.</h1>
+  <p class="lead">TickScope rebuilds the CME ES book in 60–220 ns per packet and matches CME's own depth on 99.13% of levels. Replaying 10 days of ES shows that trading value is lost between about 30 µs and 1 ms: the range of network and OS delays and of real latency races, not of the book.</p>
+  <p class="zh">订单簿每包 60–220 ns、与 CME 深度吻合 99.13%；10 天回放显示价值流失在 30 µs–1 ms，这是网络、系统抖动和延迟竞赛的尺度，不是订单簿的尺度。</p>
+  <div class="figs">
+    <div class="panel fg"><b>60 ns</b><span>book update per packet, Mac hash book (217 ns on the course VM)</span></div>
+    <div class="panel fg"><b>99.13%</b><span>MBP-10 levels matched over a full session with warm-up; 4.4 M fills all at the queue front</span></div>
+    <div class="panel fg"><b>18 µs</b><span>kernel → order out p99, Linux spinning receiver (Mac best 83 µs)</span></div>
+    <div class="panel fg"><b>57%</b><span>of a taker's fills left at 1 ms reaction latency (80% at 100 µs)</span></div>
+    <div class="panel fg"><b>25%</b><span>of ES volume traded in races decided within 100 µs</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>The latency ladder</h2>
+    <p class="zh">对数时间轴：绿/橙 = 同一策略在该延迟下还剩多少成交；紫 = 第二名与第一名时间差小于该延迟的竞赛比例（3 ms 窗口）；底部是 TickScope 实测的各段延迟。</p>
+    <div class="fig" id="ladder" style="height:360px"></div>
+    <div class="ctl"><label for="lat">Your reaction latency</label><input type="range" id="lat" min="-1" max="5" step="0.01" value="2"><span class="mono" id="latv"></span></div>
+    <div class="read" id="readout"></div>
+  </div>
+
+  <div class="two">
+    <div class="panel">
+      <h2>Should you pay for speed?</h2>
+      <p class="zh">用 ② 的回测曲线估算一次提速的价值（1 手、无手续费；成本是示例，可改）。</p>
+      <div class="form">
+        <label for="st">Strategy</label><select id="st"><option value="take_imb_95">Taker, imbalance ≥ 0.95</option><option value="take_imb">Taker, imbalance ≥ 0.8</option><option value="make_join">Maker, join best</option><option value="make_guard_95">Maker, pull at 0.95</option><option value="take_sweep">Taker, follow sweeps</option></select>
+        <label for="from">Today</label><select id="from"></select>
+        <label for="to">After upgrade</label><select id="to"></select>
+        <label for="cost">Cost / month ($)</label><input type="number" id="cost" value="25000" min="0" step="1000">
+        <label for="hrs">Hours / month</label><input type="number" id="hrs" value="136" min="1" step="1">
+      </div>
+      <div class="out" id="calc"></div>
+    </div>
+    <div class="panel">
+      <h2>Can you win the race?</h2>
+      <p class="zh">同一天 FOMC 后的一次真实竞赛：卖一 5730.25 在 305 µs 内被 12 个独立事件吃光。拖动看晚到多少就拿不到。</p>
+      <div class="fig" id="race" style="height:300px"></div>
+      <div class="ctl"><label for="arr">You arrive after the first taker</label><input type="range" id="arr" min="0" max="320" step="1" value="120"><span class="mono" id="arrv"></span></div>
+      <p id="raceout" style="font-size:14px;margin-top:6px"></p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Races follow the news</h2>
+    <p class="zh">每分钟竞赛次数（500 µs 窗口，美国中部时间）。FOMC 13:00 那 10 分钟是之前的 5.6 倍；4/7 关税暴跌在 09:10 达到每分钟 2,310 次。</p>
+    <div class="fig" id="tl" style="height:260px"></div>
+  </div>
+
+  <div class="three">
+    <div class="panel">
+      <h2>Book versions, Mac vs VM</h2>
+      <p class="zh">四个版本输出完全一致；两台机器上排序相同。</p>
+      <div class="bars" id="versions" style="margin-top:8px"></div>
+    </div>
+    <div class="panel">
+      <h2>Receive path and jitter</h2>
+      <p class="zh">录制节奏下，内核收到包 → 发出订单；以及 1 ms 定时唤醒晚了多少。</p>
+      <div class="scroll"><table>
+        <thead><tr><th>kernel → out, µs</th><th>p50</th><th>p99</th></tr></thead>
+        <tbody><tr><td>Linux VM, spin</td><td>3.5</td><td>18</td></tr><tr><td>Linux VM, block</td><td>9.1</td><td>136</td></tr><tr><td>Mac, block + RT policy</td><td>11.0</td><td>83</td></tr><tr><td>Mac, spin, default</td><td>15.7</td><td>559</td></tr></tbody>
+        <thead><tr><th>1 ms wake-up late, µs</th><th>p50</th><th>p99</th></tr></thead>
+        <tbody><tr><td>Mac default</td><td>214</td><td>491</td></tr><tr><td>Mac real-time policy</td><td>9.3</td><td>37</td></tr><tr><td>Linux VM default</td><td>80.5</td><td>90</td></tr><tr><td>Linux VM, timer slack 1 ns</td><td>31.3</td><td>41</td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="panel">
+      <h2>Correctness</h2>
+      <p class="zh">L3 订单簿与 CME 官方 MBP-10 逐档比对。</p>
+      <div class="scroll"><table>
+        <thead><tr><th>ESM5 levels matched</th><th>cold</th><th>warm</th></tr></thead>
+        <tbody><tr><td>3/27 08:30–09:00</td><td>88.05%</td><td>98.12%</td></tr><tr><td>3/27 session, all securities</td><td>97.07%</td><td>99.13%</td></tr></tbody>
+      </table></div>
+      <ul class="m"><li>Warm = replay from 16:00 CT the evening before.</li><li>964,574 resting fills checked: 100% at the front of their queue.</li><li>No extra quantity and no sequence gaps on any of 9 days; every mismatch is an order resting before the capture.</li></ul>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>What each layer is worth</h2>
+    <ul class="m">
+      <li><b>Book speed is solved.</b> Three optimisations took the update from 59.5 to 20.1 ns on the Mac; below 10 µs the latency curve is flat, so more nanoseconds do not change P&amp;L.</li>
+      <li><b>The tail is the lever.</b> OS jitter puts p99 at 83–559 µs on macOS and 18–137 µs on the VM, inside the 30 µs–1 ms band where a taker drops from 92% to 57% of its fills and a maker from 94% to 55%.</li>
+      <li><b>Cheap fixes that worked:</b> macOS real-time policy (wake-up 214 → 9 µs), Linux timer slack without root (81 → 31 µs), and spinning instead of blocking on the VM.</li>
+      <li><b>Races are microseconds apart:</b> the second racer is within 20 µs of the first in 55% of races and within 1 µs in 16%; the FOMC statement multiplied races per minute by 5.6.</li>
+      <li><b>Speed scales an edge, it does not make one:</b> every strategy tested loses at zero latency before fees, and following a sweep is worse when fast.</li>
+    </ul>
+  </div>
+  <p class="note">CME MDP 3.0 course captures, ES front month, 10 days (2025-02-11 to 04-23), 30.8 h; the book replay is 2025-03-19 12:59–13:01 CT, sampled every 250 ms. Course data: keep this page within the course. One-contract orders, no fees, mid-price markouts; races counted from successful trades and cancels only. Code and reports: <code>sock-wy/Tickscope</code> · <code>reports/latency_value.md</code> · <code>reports/latency_races.md</code> · <code>reports/network_jitter.md</code> · <code>reports/validation_extended.md</code>.</p>
+</div>
+
+<script>
+{
+const D = {"lat":{"take_imb":[[0,45760.9,-0.1507,-0.5274,-86218.0],[1000,45191.6,-0.1533,-0.5273,-86566.8],[3000,44827.2,-0.155,-0.5273,-86825.6],[10000,44028.4,-0.1587,-0.5271,-87336.8],[30000,42515.6,-0.1659,-0.5267,-88147.6],[100000,39855.9,-0.1778,-0.5258,-88557.0],[300000,31720.2,-0.2265,-0.525,-89794.1],[1000000,28929.8,-0.2664,-0.5263,-96339.8],[3000000,28139.3,-0.29,-0.5271,-102010.3],[10000000,27258.9,-0.3279,-0.5289,-111723.5],[30000000,26078.7,-0.3662,-0.5326,-119359.7],[100000000,24987.4,-0.4179,-0.5401,-130522.5]],"take_imb_95":[[0,6389.3,-0.0937,-0.5148,-7480.5],[1000,6186.0,-0.0996,-0.515,-7698.8],[3000,6088.6,-0.1028,-0.515,-7825.9],[10000,5898.8,-0.1084,-0.5151,-7995.2],[30000,5594.9,-0.1178,-0.515,-8237.4],[100000,5108.0,-0.1329,-0.5149,-8482.6],[300000,4048.5,-0.1783,-0.5135,-9023.6],[1000000,3618.8,-0.244,-0.5137,-11037.2],[3000000,3591.2,-0.2691,-0.5129,-12081.0],[10000000,3583.8,-0.2975,-0.5123,-13323.9],[30000000,3492.0,-0.3487,-0.5127,-15218.9],[100000000,3426.8,-0.4031,-0.5139,-17263.3]],"take_sweep":[[0,33270.6,-0.9084,-1.061,-377744.0],[1000,33257.9,-0.9071,-1.0298,-377075.6],[3000,33248.8,-0.9044,-1.0218,-375834.1],[10000,33227.7,-0.8946,-1.0035,-371542.3],[30000,33196.3,-0.8777,-0.9664,-364173.4],[100000,33139.0,-0.8513,-0.926,-352618.0],[300000,32690.3,-0.8521,-0.7543,-348169.3],[1000000,31222.1,-0.7785,-0.7412,-303798.4],[3000000,30431.5,-0.763,-0.7311,-290208.6],[10000000,29296.9,-0.7401,-0.7115,-271008.0],[30000000,27975.4,-0.6995,-0.6985,-244598.9],[100000000,26365.2,-0.6677,-0.6846,-220035.9]],"make_join":[[0,23226.6,-0.0595,0.5712,-17273.0],[1000,22573.5,-0.0656,0.5718,-18513.7],[3000,22329.3,-0.0671,0.5718,-18733.6],[10000,21854.5,-0.0704,0.5715,-19236.1],[30000,20970.4,-0.0761,0.5711,-19953.6],[100000,19615.6,-0.0893,0.5683,-21894.8],[300000,15269.3,-0.1384,0.5514,-26413.2],[1000000,12720.5,-0.1757,0.515,-27931.1],[3000000,11624.6,-0.2065,0.4863,-30005.7],[10000000,10529.1,-0.2512,0.4408,-33061.3],[30000000,9182.2,-0.2784,0.4036,-31949.9],[100000000,6971.7,-0.2677,0.3816,-23326.8]],"make_guard_95":[[0,22043.6,-0.0639,0.5747,-17615.9],[1000,21475.7,-0.07,0.5752,-18802.5],[3000,21259.8,-0.0716,0.5752,-19020.6],[10000,20831.7,-0.0754,0.5748,-19639.6],[30000,20027.5,-0.0811,0.5743,-20313.0],[100000,18667.0,-0.0945,0.5716,-22048.2],[300000,14581.3,-0.1448,0.5538,-26386.6],[1000000,12399.8,-0.1804,0.5156,-27966.8],[3000000,11369.8,-0.2122,0.4863,-30162.4],[10000000,10344.6,-0.256,0.4402,-33095.1],[30000000,9035.6,-0.2824,0.4031,-31892.9],[100000000,6827.9,-0.2717,0.3806,-23185.3]]},"hours":30.834999999999997,"days":10,"races":{"bins":[0,1,2,5,10,20,50,100,200,500,1000,2000,3000],"gap100":[52389,13975,27447,35369,54070,70019,79312,0,0,0,0,0,0],"gap500":[38335,10947,23070,31493,51281,65312,81188,170117,145612,0,0,0,0],"win":[{"window_us":100,"races":332581,"races_per_hour":10785.8278,"clears_in_races":0.207,"race_volume_share":0.2519,"multi_take_share":0.5685,"with_cancel_share":0.5452,"events_per_race":2.5977,"duration_mean_us":39.3354,"gap12_mean_us":29.237},{"window_us":500,"races":617355,"races_per_hour":20021.2421,"clears_in_races":0.3842,"race_volume_share":0.4981,"multi_take_share":0.5751,"with_cancel_share":0.6753,"events_per_race":3.4732,"duration_mean_us":215.5948,"gap12_mean_us":120.3715},{"window_us":1000,"races":653120,"races_per_hour":21181.1253,"clears_in_races":0.4064,"race_volume_share":0.5376,"multi_take_share":0.5672,"with_cancel_share":0.7137,"events_per_race":3.838,"duration_mean_us":320.2796,"gap12_mean_us":157.5349},{"window_us":3000,"races":699069,"races_per_hour":22671.2826,"clears_in_races":0.435,"race_volume_share":0.583,"multi_take_share":0.5522,"with_cancel_share":0.7532,"events_per_race":4.27,"duration_mean_us":652.8161,"gap12_mean_us":281.2176}],"volume":6238579,"clears":1606922,"hours":30.834999999999997,"tl":{"0319":[[1742400000,949],[1742400600,1390],[1742401200,1055],[1742401800,1253],[1742402400,780],[1742403000,1130],[1742403600,1390],[1742404200,1661],[1742404800,1204],[1742405400,1460],[1742406000,1552],[1742406600,1055],[1742407200,5871],[1742407800,3539],[1742408400,3004],[1742409000,4358],[1742409600,5304],[1742410200,4335],[1742410800,4397],[1742411400,4895],[1742412000,4950],[1742412600,4691],[1742413200,3585],[1742413800,5391],[1742414400,1129],[1742415000,330]],"0407":[[1744032600,12256],[1744033200,11644],[1744033800,10687],[1744034400,12727],[1744035000,23102],[1744035600,17315],[1744036200,15145],[1744036800,10293],[1744037400,9887],[1744038000,7299],[1744038600,9857],[1744039200,6738]],"0327":[[1743082200,3979],[1743082800,4462],[1743083400,5192],[1743084000,4409],[1743084600,3786],[1743085200,2868],[1743085800,2768],[1743086400,2216],[1743087000,2126],[1743087600,1973],[1743088200,1928],[1743088800,1520],[1743089400,2658],[1743090000,2201],[1743090600,1888],[1743091200,2218],[1743091800,1627],[1743092400,1821],[1743093000,2026],[1743093600,1756],[1743094200,2225],[1743094800,2187],[1743095400,1432],[1743096000,1774],[1743096600,2016],[1743097200,1833],[1743097800,1777],[1743098400,2289],[1743099000,1948],[1743099600,1955],[1743100200,2281],[1743100800,1441],[1743101400,2181],[1743102000,2297],[1743102600,1858],[1743103200,2095],[1743103800,2369],[1743104400,2268],[1743105000,5017],[1743105600,1216],[1743106200,322]]},"example":{"side":"ask","price":5730.25,"events":[[0.0,1,0],[83.784,1,0],[168.222,5,0],[171.908,1,0],[193.968,14,0],[194.144,13,0],[200.728,2,0],[206.044,2,0],[243.118,4,0],[243.982,5,0],[304.946,5,0],[305.12,177,0]]},"value10ms":624881.0,"gap3000":[33804,10030,21888,29320,48026,61311,79096,171810,153496,38832,33141,18315,0]}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const fmtL = us => us < 1 ? (us * 1000).toFixed(0) + ' ns' : us < 1000 ? (us < 10 ? us.toFixed(1) : us.toFixed(0)) + ' µs' : (us / 1000 < 10 ? (us / 1000).toFixed(1) : (us / 1000).toFixed(0)) + ' ms';
+const money = v => (v < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US');
+const px = q => (q / 4).toFixed(2);
+
+// ---------- book replay ----------
+let B = null, T = 45000, playing = true, speed = 5, last = 0, shownFrame = -1;
+const T0 = Date.UTC(2025, 2, 19, 17, 59, 0);
+const clockText = t => { const d = new Date(T0 + t - 5 * 3600e3); return d.toISOString().slice(11, 23) + ' CT'; };
+const STAGES = [['1 queue', 976.8, 0, 1417, 17292], ['2 parse', 8.0, 0, 42, 1750], ['3 decode', 14.6, 0, 83, 1750], ['4 apply book', 72.6, 42, 458, 1125], ['5 top of book', 8.1, 0, 42, 125], ['6 strategy', 3.2, 0, 42, 42], ['7 out', 3.9, 0, 42, 42]];
+$('stages').innerHTML = STAGES.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td>${v.toLocaleString('en-US')}</td>`).join('')}</tr>`).join('') + '<tr><td style="color:var(--blue)">total</td><td>1,087</td><td>42</td><td>2,625</td><td>19,000</td></tr>';
+
+function blocks(lv, side, scale) {
+  const col = side ? 'var(--ask)' : 'var(--bid)';
+  const qs = lv[4], parts = [];
+  if (lv[3] > 0) parts.push(`<i class="blk" style="width:${Math.max(3, lv[3] * scale)}px;background:var(--unk)"></i>`);
+  qs.forEach((q, i) => parts.push(`<i class="blk" style="width:${Math.max(3, q * scale)}px;background:${col};opacity:${Math.max(.45, 1 - i * .025)}"></i>`));
+  if (side === 0) parts.reverse();   // bids: queue front next to the price, on the right
+  return parts.join('');
+}
+function drawBook(f) {
+  const bids = f[1].slice(0, 10), asks = f[2].slice(0, 10);
+  const maxq = Math.max(12, ...bids.map(l => l[1]), ...asks.map(l => l[1]));
+  const w = Math.max(80, ($('book').clientWidth - 230) / 2), scale = (w - 30) / maxq;
+  const rowA = l => `<div class="bookrow"><span></span><span></span><span class="px">${px(l[0])}</span><span class="q" style="color:var(--ask)">${l[1]} (${l[2]})</span><span class="blocks">${blocks(l, 1, scale)}</span></div>`;
+  const rowB = l => `<div class="bookrow bidside"><span class="blocks">${blocks(l, 0, scale)}</span><span class="q" style="color:var(--bid);text-align:right">${l[1]} (${l[2]})</span><span class="px">${px(l[0])}</span><span></span><span></span></div>`;
+  const sp = asks.length && bids.length ? ((asks[0][0] - bids[0][0]) / 4).toFixed(2) : '—';
+  $('book').innerHTML = asks.slice().reverse().map(rowA).join('') + `<div class="spread">spread ${sp}</div>` + bids.map(rowB).join('');
+}
+function drawTob() {
+  const s = $('tob'), W = s.clientWidth, H = s.clientHeight, m = {l: 8, r: 58, t: 8, b: 20};
+  const t1 = T, t0 = Math.max(0, T - 20000);
+  const tb = B.tob.filter(r => r[0] >= t0 - 2000 && r[0] <= t1), tr = B.trades.filter(r => r[0] >= t0 && r[0] <= t1);
+  if (!tb.length) { s.innerHTML = ''; return; }
+  let lo = Infinity, hi = -Infinity;
+  tb.forEach(r => { lo = Math.min(lo, r[1]); hi = Math.max(hi, r[2]); });
+  lo -= 1; hi += 1;
+  const xs = t => m.l + (t - t0) / Math.max(1, 20000) * (W - m.l - m.r), ys = p => m.t + (hi - p) / (hi - lo) * (H - m.t - m.b);
+  const step = k => tb.map((r, i) => (i ? `H${Math.max(m.l, xs(r[0])).toFixed(1)}V` : `M${Math.max(m.l, xs(r[0])).toFixed(1)} `) + ys(r[k]).toFixed(1)).join('') + `H${xs(t1).toFixed(1)}`;
+  let o = '';
+  const stepTick = Math.max(1, Math.ceil((hi - lo) / 6));
+  for (let p = Math.ceil(lo); p <= hi; p += stepTick) o += `<line x1="${m.l}" x2="${W - m.r}" y1="${ys(p)}" y2="${ys(p)}" stroke="var(--line)"/><text x="${W - m.r + 6}" y="${ys(p) + 4}">${px(p)}</text>`;
+  for (let k = Math.ceil(t0 / 5000) * 5000; k <= t1; k += 5000) o += `<text x="${xs(k)}" y="${H - 4}" text-anchor="middle">${clockText(k).slice(3, 8)}</text>`;
+  o += `<path d="${step(1)}" fill="none" stroke="var(--bid)" stroke-width="1.6"/><path d="${step(2)}" fill="none" stroke="var(--ask)" stroke-width="1.6"/>`;
+  tr.forEach(r => { const rr = Math.min(7, 1.5 + Math.sqrt(r[2])); o += `<circle cx="${xs(r[0]).toFixed(1)}" cy="${ys(r[1]).toFixed(1)}" r="${rr.toFixed(1)}" fill="${r[3] === 1 ? 'var(--bid)' : 'var(--ask)'}" opacity=".75"/>`; });
+  s.innerHTML = `<svg>${o}</svg>`;
+}
+function drawDepth(f) {
+  const s = $('depth'), W = s.clientWidth, H = s.clientHeight, m = {l: 8, r: 46, t: 8, b: 20};
+  const bids = f[1], asks = f[2];
+  if (!bids.length || !asks.length) { s.innerHTML = ''; return; }
+  const cum = side => { let c = 0; return side.map(l => [l[0], c += l[1]]); };
+  const cb = cum(bids), ca = cum(asks);
+  const lo = bids[bids.length - 1][0], hi = asks[asks.length - 1][0], maxc = Math.max(cb[cb.length - 1][1], ca[ca.length - 1][1]);
+  const xs = p => m.l + (p - lo) / Math.max(1, hi - lo) * (W - m.l - m.r), ys = c => m.t + (1 - c / maxc) * (H - m.t - m.b);
+  const area = (pts, col) => `<path d="M${xs(pts[0][0])} ${ys(0)}${pts.map(p => `L${xs(p[0]).toFixed(1)} ${ys(p[1]).toFixed(1)}`).join('')}L${xs(pts[pts.length - 1][0])} ${ys(0)}Z" fill="${col}" fill-opacity=".25" stroke="${col}"/>`;
+  let o = area(cb, 'var(--bid)') + area(ca, 'var(--ask)');
+  o += `<text x="${W - m.r + 6}" y="${m.t + 10}">${maxc}</text><text x="${W - m.r + 6}" y="${H - m.b}">0</text>`;
+  o += `<text x="${xs(lo)}" y="${H - 4}">${px(lo)}</text><text x="${xs(hi)}" y="${H - 4}" text-anchor="end">${px(hi)}</text>`;
+  s.innerHTML = `<svg>${o}</svg>`;
+}
+function renderReplay(force) {
+  if (!B) return;
+  const idx = Math.min(B.frames.length - 1, Math.floor(T / 250));
+  const f = B.frames[idx];
+  if (idx !== shownFrame || force) { drawBook(f); drawDepth(f); shownFrame = idx; }
+  drawTob();
+  $('clock').textContent = clockText(T);
+  $('scrub').value = T;
+  const done = B.trades.filter(r => r[0] <= T);
+  const vol = done.reduce((a, r) => a + r[2], 0), recent = B.trades.filter(r => r[0] > T - 1000 && r[0] <= T).length;
+  const ord = f[1].concat(f[2]).reduce((a, l) => a + l[2], 0);
+  $('stats').innerHTML = `<span>resting orders top 10 <b>${ord}</b></span><span>trades so far <b>${done.length.toLocaleString()}</b></span><span>contracts <b>${vol.toLocaleString()}</b></span><span>trades last 1 s <b>${recent}</b></span>`;
+}
+function tick(now) {
+  if (playing && B && last) { T += (now - last) * speed; if (T >= 119750) { T = 119750; playing = false; $('play').textContent = 'Play'; } }
+  last = now;
+  renderReplay(false);
+  requestAnimationFrame(tick);
+}
+$('play').addEventListener('click', () => { if (T >= 119750) T = 0; playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; });
+document.querySelectorAll('.sp').forEach(b => b.addEventListener('click', () => { speed = +b.dataset.s; document.querySelectorAll('.sp').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+$('jump').addEventListener('click', () => { T = 58000; renderReplay(true); });
+$('scrub').addEventListener('input', e => { T = +e.target.value; renderReplay(true); });
+fetch('book.json').then(r => r.json()).then(j => { B = j; renderReplay(true); requestAnimationFrame(tick); })
+  .catch(() => { $('loading').textContent = 'The book excerpt could not be loaded.'; });
+
+// ---------- latency research ----------
+const X0 = 0.1;
+const series = (s, col) => D.lat[s].map(r => [Math.max(r[0] / 1000, X0), r[col]]);
+function interp(pts, us) {
+  const x = Math.log10(Math.max(us, X0));
+  for (let i = 1; i < pts.length; i++) { const a = Math.log10(pts[i - 1][0]), b = Math.log10(pts[i][0]); if (x <= b) { const t = (x - a) / (b - a); return pts[i - 1][1] + t * (pts[i][1] - pts[i - 1][1]); } }
+  return pts[pts.length - 1][1];
+}
+const kept = s => { const p = series(s, 1); const f0 = p[0][1]; return p.map(([x, y]) => [x, y / f0 * 100]); };
+const g = D.races.gap3000, bins = D.races.bins, gt = g.reduce((a, b) => a + b, 0);
+const cdfPts = [[X0, 0]]; { let c = 0; for (let i = 0; i < g.length - 1; i++) { c += g[i]; cdfPts.push([bins[i + 1], c / gt * 100]); } }
+const cdf = us => us >= 3000 ? 100 : us <= 1 ? us * cdfPts[1][1] : interp(cdfPts, us);
+const MARKS = [[0.06, 'book, Mac', '--bid'], [0.22, 'book, VM', '--bid'], [18, 'VM spin p99', '--blue'], [83, 'Mac best p99', '--ask'], [137, 'VM block p99', '--ask'], [559, 'Mac spin p99', '--ask']];
+let L = 100;
+function ladder() {
+  const s = $('ladder'), W = s.clientWidth, H = s.clientHeight, m = {l: 44, r: 30, t: 14, b: 84};
+  const xs = us => m.l + (Math.log10(us) + 2) / 7 * (W - m.l - m.r), ys = p => m.t + (1 - p / 100) * (H - m.t - m.b);
+  const path = pts => pts.map((p, i) => (i ? 'L' : 'M') + xs(p[0]).toFixed(1) + ' ' + ys(p[1]).toFixed(1)).join('');
+  let o = `<rect x="${xs(30)}" y="${m.t}" width="${xs(1000) - xs(30)}" height="${H - m.t - m.b}" fill="#58a6ff" opacity=".08"/>`;
+  for (let d = -2; d <= 5; d++) { if (W < 520 && d % 2) continue; const x = xs(10 ** d); o += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${H - m.b}" stroke="var(--line)"/><text x="${Math.min(W - m.r - 16, x)}" y="${H - m.b + 16}" text-anchor="middle">${fmtL(10 ** d)}</text>`; }
+  for (const p of [0, 50, 100]) o += `<line x1="${m.l}" x2="${W - m.r}" y1="${ys(p)}" y2="${ys(p)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${ys(p) + 4}" text-anchor="end">${p}%</text>`;
+  o += `<text x="${xs(1000) + 6}" y="${m.t + 14}" fill="var(--blue)">← value is lost here</text>`;
+  [[kept('take_imb_95'), '--bid', 'taker fills kept', -8], [kept('make_join'), '--amb', 'maker fills kept', 16]].forEach(([p, c, lab, dy]) => {
+    o += `<path d="${path(p)}" fill="none" stroke="var(${c})" stroke-width="2.4"/><text x="${W - m.r - 4}" y="${ys(p[p.length - 1][1]) + dy}" text-anchor="end" fill="var(${c})">${lab}</text>`;
+  });
+  o += `<path d="${path(cdfPts.concat([[1e5, 100]]))}" fill="none" stroke="var(--vio)" stroke-width="2.4"/><text x="${xs(2)}" y="${ys(cdf(2)) - 10}" fill="var(--vio)">races already decided</text>`;
+  MARKS.forEach(([us, lab, c], i) => {
+    const x = xs(us), y = H - m.b + 34 + (i < 2 ? i : (i - 2) % 3) * 16;
+    o += `<line x1="${x}" x2="${x}" y1="${H - m.b}" y2="${y - 11}" stroke="var(${c})"/><circle cx="${x}" cy="${H - m.b}" r="4" fill="var(${c})"/><text x="${x}" y="${y}" text-anchor="${us < 0.1 ? 'start' : us > 300 ? 'end' : 'middle'}" fill="var(${c})">${lab}</text>`;
+  });
+  const x = xs(Math.max(L, 0.01));
+  o += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${H - m.b}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x + (x > W - 120 ? -6 : 6)}" y="${H - m.b - 8}" text-anchor="${x > W - 120 ? 'end' : 'start'}" fill="var(--ink)">you: ${fmtL(L)}</text>`;
+  s.innerHTML = `<svg>${o}</svg>`;
+}
+function readout() {
+  const pf = s => interp(series(s, 2), L) - series(s, 2)[0][1];
+  $('latv').textContent = fmtL(L);
+  $('readout').innerHTML = [[interp(kept('take_imb_95'), L).toFixed(0) + '%', "of the taker's fills still available", '--bid'], [interp(kept('make_join'), L).toFixed(0) + '%', "of the maker's fills", '--amb'],
+    [pf('take_imb_95').toFixed(3) + ' t', 'taker P&L per fill vs the fastest copy, ES ticks', '--bid'], [cdf(L).toFixed(0) + '%', 'of races where the 2nd racer was closer behind than your latency', '--vio']]
+    .map(([b, s, c]) => `<div style="--c:var(${c})"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+$('lat').addEventListener('input', e => { L = 10 ** +e.target.value; ladder(); readout(); });
+L = 10 ** +$('lat').value;
+
+const OPTS = [[0.1, 'Co-located, kernel bypass (~0.1 µs)'], [5, 'Co-located, tuned Linux (~5 µs)'], [18, 'Linux spin, p99 18 µs (this project)'], [83, 'Mac block + RT, p99 83 µs'], [137, 'Linux block, p99 137 µs'], [559, 'Mac spin default, p99 559 µs'], [1000, 'Remote data centre (~1 ms)'], [10000, 'Cloud / retail path (~10 ms)']];
+$('from').innerHTML = OPTS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+$('to').innerHTML = $('from').innerHTML;
+$('from').value = '559'; $('to').value = '18';
+function calc() {
+  const s = $('st').value, a = +$('from').value, b = +$('to').value, cost = +$('cost').value || 0, hrs = +$('hrs').value || 0;
+  const pnl = series(s, 4), fills = series(s, 1), mk = series(s, 2);
+  const dh = interp(pnl, b) - interp(pnl, a), dm = dh * hrs;
+  const verdict = dm > cost ? `pays for itself: ${money(dm - cost)} a month left after the cost` : dm > 0 ? `does not pay: it gains ${money(dm)} a month but costs ${money(cost)}` : 'loses money for this strategy: being faster makes it worse';
+  $('calc').innerHTML = `<span>P&amp;L change per month, one contract per trade</span><span class="big">${money(dm)}</span>
+    <span class="mono" style="font-size:13px">${money(dh)} / hour · fills ${Math.round(interp(fills, a)).toLocaleString()} → ${Math.round(interp(fills, b)).toLocaleString()} / h · per fill ${interp(mk, a).toFixed(3)} → ${interp(mk, b).toFixed(3)} ticks</span><span>The upgrade ${verdict}.</span>`;
+}
+['st', 'from', 'to', 'cost', 'hrs'].forEach(id => $(id).addEventListener('input', calc));
+
+const R = D.races.example, ev = R.events, total = ev.reduce((a, e) => a + e[1], 0);
+let A = 120;
+function race() {
+  const s = $('race'), W = s.clientWidth, H = s.clientHeight, m = {l: 14, r: 14, t: 18, b: 30}, TT = 320;
+  const xs = t => m.l + t / TT * (W - m.l - m.r), rowH = (H - m.t - m.b) / ev.length;
+  let o = `<rect x="${xs(0)}" y="${m.t}" width="${xs(A) - xs(0)}" height="${H - m.t - m.b}" fill="#58a6ff" opacity=".08"/>`;
+  for (let t = 0; t <= 300; t += 100) o += `<line x1="${xs(t)}" x2="${xs(t)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--line)"/><text x="${xs(t)}" y="${H - 8}" text-anchor="middle">${t} µs</text>`;
+  ev.forEach(([t, q], i) => {
+    const y = m.t + i * rowH + rowH / 2, w = 4 + Math.log2(q + 1) * 5, right = xs(t) > W - 70;
+    o += `<rect x="${xs(t) - 1}" y="${y - rowH * .35}" width="${w}" height="${rowH * .7}" rx="2" fill="${t < A ? 'var(--unk)' : 'var(--ask)'}"/><text x="${right ? xs(t) - 6 : xs(t) + w + 4}" y="${y + 4}" text-anchor="${right ? 'end' : 'start'}" fill="var(--ink)">${q}</text>`;
+  });
+  const x = xs(A);
+  o += `<line x1="${x}" x2="${x}" y1="${m.t - 6}" y2="${H - m.b}" stroke="var(--blue)" stroke-width="2"/><text x="${x}" dx="${x > W / 2 ? -4 : 4}" y="${m.t - 6}" text-anchor="${x > W / 2 ? 'end' : 'start'}" fill="var(--blue)">you</text>`;
+  s.innerHTML = `<svg>${o}</svg>`;
+  const ahead = ev.filter(e => e[0] < A), took = ahead.reduce((a, e) => a + e[1], 0), lastT = ev[ev.length - 1][0];
+  $('arrv').textContent = A + ' µs';
+  $('raceout').textContent = A <= lastT
+    ? `${ahead.length} of ${ev.length} takers got there first and took ${took} of ${total} contracts; ${total - took} were still offered at ${R.price.toFixed(2)}, so your one lot fills.`
+    : `All ${ev.length} takers beat you and the ${R.price.toFixed(2)} offer is gone: you missed by ${(A - lastT).toFixed(0)} µs. Across all races, ${cdf(A).toFixed(0)}% are decided by a smaller gap than ${A} µs.`;
+}
+$('arr').addEventListener('input', e => { A = +e.target.value; race(); });
+
+function tl() {
+  const s = $('tl'), W = s.clientWidth, H = s.clientHeight, m = {l: 44, r: 16, t: 12, b: 26};
+  const S = [['0407', 'Apr 7, tariff selloff', '--ask'], ['0319', 'Mar 19, FOMC 13:00', '--vio'], ['0327', 'Mar 27, ordinary day', '--muted']];
+  const ct = u => { const d = new Date((u - 5 * 3600) * 1000); return d.getUTCHours() + d.getUTCMinutes() / 60 + 1 / 12; };
+  const xs = h => m.l + (h - 8.3) / (15.4 - 8.3) * (W - m.l - m.r), ys = v => m.t + (1 - v / 2400) * (H - m.t - m.b);
+  let o = '';
+  for (const v of [0, 1000, 2000]) o += `<line x1="${m.l}" x2="${W - m.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${ys(v) + 4}" text-anchor="end">${v.toLocaleString()}</text>`;
+  for (let h = 9; h <= 15; h++) { if (W < 520 && h % 2) continue; o += `<text x="${xs(h)}" y="${H - 6}" text-anchor="middle">${h}:00</text>`; }
+  S.forEach(([k, lab, c], i) => {
+    const pts = D.races.tl[k].map(([u, r]) => [ct(u), r / 10]);
+    o += `<path d="${pts.map((p, j) => (j ? 'L' : 'M') + xs(p[0]).toFixed(1) + ' ' + ys(p[1]).toFixed(1)).join('')}" fill="none" stroke="var(${c})" stroke-width="2"/><text x="${W - m.r}" y="${m.t + 14 + i * 17}" text-anchor="end" fill="var(${c})">${lab}</text>`;
+  });
+  o += `<text x="${xs(9.18) + 8}" y="${ys(2310) + 4}" fill="var(--ask)">2,310 / min</text>`;
+  s.innerHTML = `<svg>${o}</svg>`;
+}
+
+const VER = [['baseline', 101.4, 314], ['flat', 83.6, 257], ['pool', 76.3, 244], ['hash', 60.2, 217]];
+$('versions').innerHTML = VER.map(([n, mac, vm]) => `<div class="bar" style="--c:var(--bid)"><span>${n}, Mac</span><i style="width:${mac / 314 * 100}%"></i><em>${mac} ns</em></div><div class="bar" style="--c:#2a6b3a"><span>${n}, VM</span><i style="width:${vm / 314 * 100}%"></i><em>${vm} ns</em></div>`).join('') +
+  '<p class="note" style="margin-top:6px">Mean per packet, all 7 stages, back to back. Throughput Mac 9.0 → 14.4 M packets/s, VM 2.9 → 4.0 M.</p>';
+
+const ro = new ResizeObserver(() => { ladder(); race(); tl(); renderReplay(true); });
+['ladder', 'race', 'tl', 'tob'].forEach(id => ro.observe($(id)));
+readout(); calc();
+}
+</script>
