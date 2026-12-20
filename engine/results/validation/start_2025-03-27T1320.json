@@ -1,0 +1,29 @@
+{
+ "book": "hash",
+ "packets": 1691861,
+ "duplicates_dropped": 1595181,
+ "first_packet": "2025-03-27T13:20:00",
+ "last_packet": "2025-03-27T13:59:59",
+ "sequence_gaps": 0,
+ "framing_errors": 0,
+ "front_security": 4916,
+ "order_ids": {"new_orders": 817876, "new_ids_increasing_pct": 99.999, "refs_to_unknown_orders": 6332, "unknown_with_id_before_first_new_pct": 99.984, "unknown_with_priority_before_first_new_pct": 76.595, "skipped_order_refs": 0, "unknown_change_old": 1856, "unknown_change_new": 0, "unknown_delete_old": 4475, "unknown_delete_new": 1},
+ "window": {"from": "2025-03-27T13:30:00", "to": "2025-03-27T14:00:00", "stats": {"levels": 14816583, "match_pct": 91.093, "missing_pct": 8.907, "extra_pct": 0.000, "count_only_pct": 0.000, "front_levels": 12948350, "front_match_pct": 90.009, "front_crossed_pct": 0.00, "queue_checked": 137689, "queue_at_front_pct": 100.000, "resting_fills": 139273, "resting_fills_unknown_pct": 1.129, "front_match_pct_by_level": [99.36, 97.16, 95.07, 92.83, 90.84, 88.78, 86.77, 84.74, 83.03, 81.51]}},
+ "window_by_security": [
+  {"security": 4916, "levels": 12948350, "match_pct": 90.009},
+  {"security": 14160, "levels": 1677120, "match_pct": 99.046},
+  {"security": 294973, "levels": 174360, "match_pct": 97.709},
+  {"security": 6188, "levels": 16240, "match_pct": 64.446},
+  {"security": 42027494, "levels": 340, "match_pct": 37.353},
+  {"security": 42034333, "levels": 161, "match_pct": 78.882},
+  {"security": 42013890, "levels": 6, "match_pct": 100.000},
+  {"security": 42005940, "levels": 4, "match_pct": 100.000},
+  {"security": 42004155, "levels": 2, "match_pct": 0.000}
+ ],
+ "buckets": [
+  {"start": "2025-03-27T13:00:00", "stats": {"levels": 888720, "match_pct": 72.505, "missing_pct": 27.495, "extra_pct": 0.000, "count_only_pct": 0.000, "front_levels": 746277, "front_match_pct": 70.690, "front_crossed_pct": 0.00, "queue_checked": 8006, "queue_at_front_pct": 100.000, "resting_fills": 8333, "resting_fills_unknown_pct": 3.924, "front_match_pct_by_level": [96.50, 89.47, 82.22, 76.19, 71.05, 66.62, 62.34, 58.30, 54.29, 49.89]}},
+  {"start": "2025-03-27T13:30:00", "stats": {"levels": 14816583, "match_pct": 91.093, "missing_pct": 8.907, "extra_pct": 0.000, "count_only_pct": 0.000, "front_levels": 12948350, "front_match_pct": 90.009, "front_crossed_pct": 0.00, "queue_checked": 137689, "queue_at_front_pct": 100.000, "resting_fills": 139273, "resting_fills_unknown_pct": 1.129, "front_match_pct_by_level": [99.36, 97.16, 95.07, 92.83, 90.84, 88.78, 86.77, 84.74, 83.03, 81.51]}}
+ ],
+ "es_status": [
+ ]
+}

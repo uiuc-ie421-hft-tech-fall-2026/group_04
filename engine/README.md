@@ -22,6 +22,9 @@ C++20, header-only core, no external libraries.
 | `tools/stress_summary.py` | Latency-vs-load tables from stress runs → `results/stress_summary.md` |
 | `run_stress.sh` | Stress test: 2025-04-07 open alone and three days merged, replayed at x10 … x3000 and back to back |
 | `run_bench.sh` | Prepare, build, validate every book, time 5 interleaved runs each + one paced run (x20) |
+| `src/validate.cpp` | Long validation runs: warm-up from the previous evening, every security, 10/30/60-min buckets, missing / extra / count-only mismatches, queue order, fills of unknown orders, ES status changes |
+| `run_validate.sh` | Warm-up start-point study on 2025-03-27, the whole session warm vs cold, then every captured day → `results/validation/`, `../reports/validation_extended.md` |
+| `tools/validation_summary.py` | Tables and the warm-up chart from `results/validation/*.json` |
 
 ## Run
 ```
@@ -88,6 +91,14 @@ at the end of the match event, because the feed sends the trade first and the ev
 (e.g. a cancel the engine processed just before the match) only after it.
 Result on 2025-03-27 08:30–09:00 CT: **136,964 fills checked, 100.000% at the front of the queue**.
 The earlier rule (every change moves to the back) scored 94.85%.
+
+**Warm-up and more days** (`run_validate.sh`, details in `../reports/validation_extended.md`).
+Replaying from 16:00 CT the day before (daily halt, 16:45 pre-open, 17:00 open) raises ESM5 on
+2025-03-27 08:30–09:00 from 88.05% to 98.12%, and the whole session from 96.75% to 99.02%. Starting at
+17:00 instead of 16:45 loses 0.3 points (orders entered in pre-open), at 17:05 another 3.6 points
+(orders placed right after the open that rest all night). Every security, nine days: no extra quantity
+and no count-only mismatch anywhere, no sequence gaps, every fill of a known resting order at the front
+of its queue. What remains is orders from earlier days (good-till-cancel) resting away from the price.
 
 ## Notes from development
 - The first Mac run read the ARM generic timer (`cntvct_el0`) directly and got non-monotonic values,

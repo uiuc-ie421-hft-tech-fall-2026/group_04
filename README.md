@@ -14,7 +14,7 @@ captured UDP packets ──► MDP 3.0 / SBE decode ──► L3 order book ─�
 | Step | State |
 |---|---|
 | 1. MDP 3.0 decoder | Python reference done; C++ decoder for the book templates done |
-| 2. L3 book + validation vs CME MBP-10 | Done (Python and C++, identical results) |
+| 2. L3 book + validation vs CME MBP-10 | Done (Python and C++, identical results); warm-up from the previous evening, every security, nine days |
 | 3. Replay + 7-stage latency instrumentation | Done (back to back, recorded pace, stress) |
 | 4. Code-level optimization (Mac) | 3 optimizations done, more planned |
 | 5. System-level tuning (Linux) | Not started |
@@ -55,9 +55,21 @@ missing quantity from orders resting before the capture began (never extra quant
 08:44–08:53, when the visible range contains only orders seen in the capture, the match is 100.0%
 at all ten levels. The Python reference and all four C++ book versions produce identical counts.
 
+**Warm-up from the previous evening.** Replaying from 16:00 CT the day before (the daily halt, the
+16:45 pre-open where orders are accepted but not matched, and the 17:00 open) fills in the orders
+resting before 08:30: ESM5 on 08:30–09:00 goes from 88.05% to 98.12%, and the whole 3/27 session
+(117 M levels, every security) from 97.07% to 99.13%. The rest is orders from earlier days
+(good-till-cancel) resting away from the price; every update to an order the book never saw is either
+the 16:00 expiry of the day's orders or carries an OrderID older than the data. Over nine captured days
+and every security (outrights and calendar spreads) there is no extra quantity, no count-only mismatch
+and no sequence gap. Details: `reports/validation_extended.md`.
+
+![Warm-up](docs/warmup.png)
+
 Queue order is checked against the trades: every resting order a trade fills must be first in its
 queue. With queues ordered by CME's `MDOrderPriority` (a quantity reduction keeps its place, a price
-change or quantity increase goes to the back), 136,964 of 136,964 fills are at the front (100%).
+change or quantity increase goes to the back), 136,964 of 136,964 fills are at the front (100%); over all nine days and every security,
+4.4 M of 4.4 M.
 
 ![TickScope viewer](docs/viewer.png)
 
@@ -98,6 +110,8 @@ means are accurate). Full tables: `engine/results/summary.md`, `engine/results/s
 bash engine/run_bench.sh      # validate all book versions, 5 timed runs each, paced runs
 bash engine/run_stress.sh     # latency vs offered load
 bash engine/run_live.sh       # live demo: engine + viewer
+bash tools/fetch_warmup.command  # copy 3/26 16:00 - 3/27 09:00 CT from the iCloud archive (track A)
+bash engine/run_validate.sh   # warm-up study, every security, every captured day
 
 # Python reference
 python book_py/l3book.py data.nosync/raw/20250327/ch310_133000.slim.zst --out out/ --security 4916

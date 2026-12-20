@@ -1,0 +1,29 @@
+{
+ "book": "hash",
+ "packets": 211272,
+ "duplicates_dropped": 0,
+ "first_packet": "2025-02-02T23:00:00",
+ "last_packet": "2025-02-02T23:09:59",
+ "sequence_gaps": 0,
+ "framing_errors": 0,
+ "front_security": 5002,
+ "order_ids": {"new_orders": 97117, "new_ids_increasing_pct": 99.785, "refs_to_unknown_orders": 2534, "unknown_with_id_before_first_new_pct": 100.000, "unknown_with_priority_before_first_new_pct": 89.345, "skipped_order_refs": 0, "unknown_change_old": 304, "unknown_change_new": 0, "unknown_delete_old": 2230, "unknown_delete_new": 0},
+ "window": {"from": "start", "to": "end", "stats": {"levels": 1613743, "match_pct": 96.991, "missing_pct": 3.009, "extra_pct": 0.000, "count_only_pct": 0.000, "front_levels": 1186870, "front_match_pct": 98.353, "front_crossed_pct": 0.00, "queue_checked": 26918, "queue_at_front_pct": 100.000, "resting_fills": 29727, "resting_fills_unknown_pct": 9.271, "front_match_pct_by_level": [99.82, 99.28, 99.07, 98.85, 98.61, 98.14, 97.97, 97.55, 97.16, 97.08]}},
+ "window_by_security": [
+  {"security": 5002, "levels": 1186870, "match_pct": 98.353},
+  {"security": 4916, "levels": 396821, "match_pct": 94.363},
+  {"security": 18812, "levels": 14604, "match_pct": 86.942},
+  {"security": 14160, "levels": 11348, "match_pct": 82.922},
+  {"security": 42035063, "levels": 3248, "match_pct": 19.212},
+  {"security": 6188, "levels": 836, "match_pct": 78.230},
+  {"security": 42140878, "levels": 8, "match_pct": 100.000},
+  {"security": 294973, "levels": 8, "match_pct": 100.000}
+ ],
+ "buckets": [
+  {"start": "2025-02-02T23:00:00", "stats": {"levels": 1613743, "match_pct": 96.991, "missing_pct": 3.009, "extra_pct": 0.000, "count_only_pct": 0.000, "front_levels": 1186870, "front_match_pct": 98.353, "front_crossed_pct": 0.00, "queue_checked": 26918, "queue_at_front_pct": 100.000, "resting_fills": 29727, "resting_fills_unknown_pct": 9.271, "front_match_pct_by_level": [99.82, 99.28, 99.07, 98.85, 98.61, 98.14, 97.97, 97.55, 97.16, 97.08]}}
+ ],
+ "es_status": [
+  {"time": "2025-02-02T23:00:00.041528", "group": "ES", "security": 0, "status": 15, "event": 0},
+  {"time": "2025-02-02T23:00:00.071668", "group": "ES", "security": 0, "status": 17, "event": 0}
+ ]
+}
