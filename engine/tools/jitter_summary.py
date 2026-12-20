@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 R = Path(__file__).resolve().parent.parent / "results" / "jitter"
-SETTINGS = ("none", "qos", "rt", "pin", "pin_rt")
+SETTINGS = ("none", "qos", "rt", "pin", "pin_rt", "slack", "pin_slack")
 
 
 def load(n):
@@ -17,7 +17,8 @@ def main():
            "Settings (`include/tickscope/rt.hpp`), macOS: **none** = default; **qos** = QoS user-interactive; "
            "**rt** = qos + real-time time-constraint policy (200 us of every 1000 us). Linux: **pin** = thread "
            "pinned to one core; **pin_rt** = pin + nice -20, SCHED_FIFO, mlockall (the Applied column says what "
-           "the system accepted). Times in microseconds.", "",
+           "the system accepted); **slack** = timer slack 1 ns, no root needed (`run_slack.sh`); **pin_slack** = pin + slack. "
+           "Times in microseconds.", "",
            "## Busy loop: time the thread did not run", "",
            "| Setting | Applied | Gaps > 1 us per second | Time lost | Largest gap | 10-50 / 50-100 / 100-500 / 500-1000 / >1000 us gaps |",
            "|---|---|---|---|---|---|"]

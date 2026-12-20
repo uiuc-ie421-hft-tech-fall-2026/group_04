@@ -8,6 +8,9 @@
 //         keeps running past its computation is demoted by the kernel, so this suits a thread
 //         that wakes, works briefly and sleeps). Linux: SCHED_FIFO priority 80 and mlockall
 //         (needs root or CAP_SYS_NICE / CAP_IPC_LOCK).
+//   slack Linux only, no root needed: timer slack 1 ns (prctl PR_SET_TIMERSLACK). The kernel may
+//         delay a normal thread's timed sleep by its timer slack (default 50 us) to batch wake-ups;
+//         1 ns asks for an on-time wake-up. Affects timed sleeps, not a wake-up by an arriving packet.
 //   cpu   Linux only: pin the thread to one core (Apple Silicon has no core pinning).
 // apply() returns a line saying what took effect, so a refused setting is never silent.
 #pragma once
@@ -23,6 +26,7 @@
 #else
 #include <sched.h>
 #include <sys/mman.h>
+#include <sys/prctl.h>
 #include <sys/resource.h>
 #endif
 
@@ -30,10 +34,11 @@ namespace tickscope::rt {
 
 inline std::string apply(const std::string& mode, int cpu = -1, double computation_us = 200, double constraint_us = 1000) {
     std::string r;
-    if (mode != "none" && mode != "qos" && mode != "rt") return "unknown --rt mode (none|qos|rt)";
+    if (mode != "none" && mode != "qos" && mode != "rt" && mode != "slack") return "unknown --rt mode (none|qos|rt|slack)";
 #if defined(__APPLE__)
     (void)cpu;
     if (mode == "none") return "default scheduling";
+    if (mode == "slack") return "default scheduling (timer slack is Linux only)";
     if (pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0) == 0) r = "QoS user-interactive";
     else r = "QoS user-interactive REFUSED";
     if (mode == "rt") {
@@ -63,6 +68,13 @@ inline std::string apply(const std::string& mode, int cpu = -1, double computati
     }
     if (mode == "none") return r.empty() ? "default scheduling" : r;
     if (!r.empty()) r += ", ";
+    if (mode == "slack") {
+        const long before = prctl(PR_GET_TIMERSLACK, 0, 0, 0, 0);
+        r += prctl(PR_SET_TIMERSLACK, 1UL, 0, 0, 0) == 0
+                 ? "timer slack 1 ns (was " + std::to_string(before) + " ns)"
+                 : std::string("timer slack REFUSED (") + std::strerror(errno) + ")";
+        return r;
+    }
     r += setpriority(PRIO_PROCESS, 0, -20) == 0 ? "nice -20" : std::string("nice -20 REFUSED (") + std::strerror(errno) + ")";
     if (mode == "rt") {
         sched_param sp{};

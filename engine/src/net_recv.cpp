@@ -2,7 +2,7 @@
 // packet from send() through the kernel into the order book and out again.
 //
 //   net_recv [--group 239.255.31.10] [--port 14310] [--iface 127.0.0.1] [--mode spin|block]
-//            [--rcvbuf BYTES] [--book hash] [--rt none|qos|rt] [--cpu N] [--out f.json] [--label TEXT]
+//            [--rcvbuf BYTES] [--book hash] [--rt none|qos|rt|slack] [--cpu N] [--out f.json] [--label TEXT]
 //            file.slim ...
 //
 //   --mode spin   non-blocking recvmsg() in a busy loop (one core at 100%; what HFT feed

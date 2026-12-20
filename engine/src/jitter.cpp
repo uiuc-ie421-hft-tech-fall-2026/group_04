@@ -1,6 +1,6 @@
 // TickScope jitter (#10): how much the operating system disturbs one thread.
 //
-//   jitter --test spin|wake [--seconds 20] [--rt none|qos|rt] [--cpu N] [--period-us 1000]
+//   jitter --test spin|wake [--seconds 20] [--rt none|qos|rt|slack] [--cpu N] [--period-us 1000]
 //          [--out f.json] [--label TEXT]
 //
 //   spin  a busy loop reads the clock as fast as it can; any gap above 1 us is time the thread
