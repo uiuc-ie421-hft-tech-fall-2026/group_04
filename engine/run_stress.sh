@@ -10,6 +10,7 @@ set -e
 cd "$(dirname "$0")"
 PY="../../.venv.nosync/bin/python"
 [ -x "$PY" ] || PY=python3
+CXX=${CXX:-$(command -v clang++ || command -v g++)}
 SLIM=../data.nosync/slim
 for d in 20250327 20250407 20250410; do
   "$PY" tools/prep_slim.py ../data.nosync/raw/$d/ch310_133000.slim.zst --out $SLIM/$d
@@ -17,7 +18,7 @@ done
 
 mkdir -p build results
 rm -f results/stress_*.json
-clang++ -std=c++20 -O2 -DNDEBUG -Iinclude src/replay.cpp -o build/replay
+$CXX -std=c++20 -O2 -DNDEBUG -Iinclude src/replay.cpp -o build/replay
 ONE="$SLIM/20250407/ch310_133000.slim"
 THREE="$SLIM/20250327/ch310_133000.slim $SLIM/20250407/ch310_133000.slim $SLIM/20250410/ch310_133000.slim"
 SPEEDS="10 30 100 300 1000 3000 0"

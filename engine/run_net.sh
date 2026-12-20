@@ -11,7 +11,7 @@ set -e
 cd "$(dirname "$0")"
 PY="../../.venv.nosync/bin/python"
 [ -x "$PY" ] || PY=python3
-CXX=${CXX:-clang++}
+CXX=${CXX:-$(command -v clang++ || command -v g++)}
 R=results/net
 mkdir -p build $R
 SLIM=../data.nosync/slim/20250327

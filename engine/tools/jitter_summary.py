@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 R = Path(__file__).resolve().parent.parent / "results" / "jitter"
+SETTINGS = ("none", "qos", "rt", "pin", "pin_rt")
 
 
 def load(n):
@@ -13,12 +14,14 @@ def load(n):
 
 def main():
     out = ["# System jitter (#10)", "",
-           "Settings (`include/tickscope/rt.hpp`): **none** = default; **qos** = QoS user-interactive; "
-           "**rt** = qos + real-time time-constraint policy (200 us of every 1000 us). Times in microseconds.", "",
+           "Settings (`include/tickscope/rt.hpp`), macOS: **none** = default; **qos** = QoS user-interactive; "
+           "**rt** = qos + real-time time-constraint policy (200 us of every 1000 us). Linux: **pin** = thread "
+           "pinned to one core; **pin_rt** = pin + nice -20, SCHED_FIFO, mlockall (the Applied column says what "
+           "the system accepted). Times in microseconds.", "",
            "## Busy loop: time the thread did not run", "",
            "| Setting | Applied | Gaps > 1 us per second | Time lost | Largest gap | 10-50 / 50-100 / 100-500 / 500-1000 / >1000 us gaps |",
            "|---|---|---|---|---|---|"]
-    for m in ("none", "qos", "rt"):
+    for m in SETTINGS:
         j = load(f"spin_{m}")
         if not j:
             continue
@@ -27,7 +30,7 @@ def main():
                    f"{g['10-50']} / {g['50-100']} / {g['100-500']} / {g['500-1000']} / {g['>1000']} |")
     out += ["", "## Sleep until a deadline every 1 ms: how late the thread wakes", "",
             "| Setting | Applied | mean | p50 | p90 | p99 | p99.9 | max |", "|---|---|---|---|---|---|---|---|"]
-    for m in ("none", "qos", "rt"):
+    for m in SETTINGS:
         j = load(f"wake_{m}")
         if not j:
             continue
@@ -38,7 +41,7 @@ def main():
             "| Receive | Setting | Packets | Lost | kernel→engine p50 / p99 / p99.9 | engine p50 / p99 / p99.9 | kernel→out p50 / p99 / p99.9 |",
             "|---|---|---|---|---|---|---|"]
     for mode in ("spin", "block"):
-        for m in ("none", "qos", "rt"):
+        for m in SETTINGS:
             j = load(f"net_{mode}_{m}")
             if not j:
                 continue

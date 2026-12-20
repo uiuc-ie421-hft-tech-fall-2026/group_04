@@ -11,6 +11,7 @@ set -e
 cd "$(dirname "$0")"
 PY="../../.venv.nosync/bin/python"
 [ -x "$PY" ] || PY=python3
+CXX=${CXX:-$(command -v clang++ || command -v g++)}
 BOOKS="baseline flat pool hash"
 RAW=../data.nosync/raw/20250327
 SLIM=../data.nosync/slim/20250327
@@ -18,7 +19,7 @@ SLIM=../data.nosync/slim/20250327
 
 mkdir -p build results
 rm -f results/*.json
-clang++ -std=c++20 -O2 -DNDEBUG -Iinclude src/replay.cpp -o build/replay
+$CXX -std=c++20 -O2 -DNDEBUG -Iinclude src/replay.cpp -o build/replay
 FILES="$SLIM/ch310_133000.slim $SLIM/ch310_134000.slim $SLIM/ch310_135000.slim"
 
 echo; echo ">> validation (ESM5 = SecurityID 4916)"

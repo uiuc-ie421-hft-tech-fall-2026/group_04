@@ -7,9 +7,14 @@ format directly and needs no zstd library.
     python prep_slim.py ../data.nosync/raw/20250327/ch310_13*.slim.zst --out ../data.nosync/slim/20250327
 """
 import argparse
+import shutil
+import subprocess
 from pathlib import Path
 
-import zstandard
+try:
+    import zstandard
+except ImportError:          # e.g. a machine without pip access: use the zstd command instead
+    zstandard = None
 
 
 def main():
@@ -22,11 +27,16 @@ def main():
     for f in a.files:
         src = Path(f)
         dst = out / src.name.removesuffix(".zst")
-        if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
+        if dst.exists() and (not src.exists() or dst.stat().st_mtime >= src.stat().st_mtime):
             print(f"have {dst.name}")
             continue
-        with open(src, "rb") as fi, open(dst, "wb") as fo:
-            zstandard.ZstdDecompressor().copy_stream(fi, fo)
+        if zstandard is not None:
+            with open(src, "rb") as fi, open(dst, "wb") as fo:
+                zstandard.ZstdDecompressor().copy_stream(fi, fo)
+        elif shutil.which("zstd"):
+            subprocess.run(["zstd", "-q", "-d", "-f", str(src), "-o", str(dst)], check=True)
+        else:
+            raise SystemExit("need the Python package zstandard (pip install --user zstandard) or the zstd command")
         print(f"wrote {dst.name} ({dst.stat().st_size / 1e6:.0f} MB)")
 
 
