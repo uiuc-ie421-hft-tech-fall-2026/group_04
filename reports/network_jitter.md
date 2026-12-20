@@ -163,10 +163,21 @@ up and, past it, grows the queue more slowly.
    ~1,250 interruptions per second (largest 1.4 ms), with or without pinning: the interruptions come
    from the hypervisor and kernel ticks, which only core isolation (`isolcpus`, `nohz_full`) and a
    dedicated host would remove. That is about 6x the Mac's 0.3%.
-2. **Timer wake-ups are ~83 µs late at the median, very steadily.** The constant offset points to the
-   default Linux timer slack (50 µs for normal threads) plus the cost of waking a virtual CPU; it can be
-   tested without root via `prctl(PR_SET_TIMER_SLACK, 1)`. The Mac default was 214 µs, and 9 µs with the
-   macOS real-time policy.
+2. **Timer wake-ups are ~83 µs late at the median, and timer slack explains 50 µs of it.** Linux lets
+   the kernel delay a normal thread's timed sleep by its timer slack (default 50 µs) to batch wake-ups.
+   `prctl(PR_SET_TIMERSLACK, 1)` needs no root (`--rt slack`, `engine/run_slack.sh`) and cuts the
+   lateness from 80.5 to 31.3 µs at the median and from 90 to 41 µs at p99; the remaining ~30 µs is
+   the cost of waking a virtual CPU. It does not help a blocking socket receiver (kernel→out p99
+   137 → 138 µs): that thread is woken by an arriving packet, not by a timer. The Mac default was
+   214 µs, and 9 µs with the macOS real-time policy.
+
+   | Wake every 1 ms (µs late) | p50 | p99 | p99.9 |
+   |---|---|---|---|
+   | default | 80.5 | 90.4 | 276 |
+   | pinned | 82.5 | 97.7 | 494 |
+   | **timer slack 1 ns** | **31.3** | **40.8** | **138** |
+   | pinned + timer slack | 30.7 | 41.8 | 319 |
+
 3. **Pinning hurts a blocking receiver on a VM** (median 7 → 39 µs): a pinned thread must wait for its
    own idle virtual CPU to be woken by the hypervisor, while an unpinned one runs on whichever core is
    already awake. A spinning thread keeps its core awake and is unaffected.
@@ -185,5 +196,5 @@ up and, past it, grows the queue more slowly.
 Measured on Linux without root: the tuning that needs privileges is untested — core isolation
 (`isolcpus`, `nohz_full`), `SCHED_FIFO` + `mlockall`, interrupt affinity, socket busy polling
 (`SO_BUSY_POLL`), then kernel bypass (DPDK, ef_vi) with a real NIC and hardware timestamps on bare
-metal. Without root, the next things to try are `prctl(PR_SET_TIMER_SLACK, 1)` for a blocking receiver
-and a longer, repeated run to measure run-to-run spread on the shared VM.
+metal. Without root, timer slack (done above) was the one setting left; a longer, repeated run would measure
+run-to-run spread on the shared VM (the blocking receiver's median moved from 7 to 19 µs between two runs).
