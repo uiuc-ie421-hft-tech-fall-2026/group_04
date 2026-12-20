@@ -108,7 +108,6 @@ code{font:12.5px "IBM Plex Mono",monospace;background:var(--panel2);padding:1px 
 
   <h1>The book is fast enough. The tail decides.</h1>
   <p class="lead">TickScope rebuilds the CME ES book in 60–220 ns per packet and matches CME's own depth on 99.13% of levels. Replaying 10 days of ES shows that trading value is lost between about 30 µs and 1 ms: the range of network and OS delays and of real latency races, not of the book.</p>
-  <p class="zh">订单簿每包 60–220 ns、与 CME 深度吻合 99.13%；10 天回放显示价值流失在 30 µs–1 ms，这是网络、系统抖动和延迟竞赛的尺度，不是订单簿的尺度。</p>
   <div class="figs">
     <div class="panel fg"><b>60 ns</b><span>book update per packet, Mac hash book (217 ns on the course VM)</span></div>
     <div class="panel fg"><b>99.13%</b><span>MBP-10 levels matched over a full session with warm-up; 4.4 M fills all at the queue front</span></div>
@@ -119,7 +118,6 @@ code{font:12.5px "IBM Plex Mono",monospace;background:var(--panel2);padding:1px 
 
   <div class="panel">
     <h2>The latency ladder</h2>
-    <p class="zh">对数时间轴：绿/橙 = 同一策略在该延迟下还剩多少成交；紫 = 第二名与第一名时间差小于该延迟的竞赛比例（3 ms 窗口）；底部是 TickScope 实测的各段延迟。</p>
     <div class="fig" id="ladder" style="height:360px"></div>
     <div class="ctl"><label for="lat">Your reaction latency</label><input type="range" id="lat" min="-1" max="5" step="0.01" value="2"><span class="mono" id="latv"></span></div>
     <div class="read" id="readout"></div>
@@ -128,7 +126,6 @@ code{font:12.5px "IBM Plex Mono",monospace;background:var(--panel2);padding:1px 
   <div class="two">
     <div class="panel">
       <h2>Should you pay for speed?</h2>
-      <p class="zh">用 ② 的回测曲线估算一次提速的价值（1 手、无手续费；成本是示例，可改）。</p>
       <div class="form">
         <label for="st">Strategy</label><select id="st"><option value="take_imb_95">Taker, imbalance ≥ 0.95</option><option value="take_imb">Taker, imbalance ≥ 0.8</option><option value="make_join">Maker, join best</option><option value="make_guard_95">Maker, pull at 0.95</option><option value="take_sweep">Taker, follow sweeps</option></select>
         <label for="from">Today</label><select id="from"></select>
@@ -140,7 +137,6 @@ code{font:12.5px "IBM Plex Mono",monospace;background:var(--panel2);padding:1px 
     </div>
     <div class="panel">
       <h2>Can you win the race?</h2>
-      <p class="zh">同一天 FOMC 后的一次真实竞赛：卖一 5730.25 在 305 µs 内被 12 个独立事件吃光。拖动看晚到多少就拿不到。</p>
       <div class="fig" id="race" style="height:300px"></div>
       <div class="ctl"><label for="arr">You arrive after the first taker</label><input type="range" id="arr" min="0" max="320" step="1" value="120"><span class="mono" id="arrv"></span></div>
       <p id="raceout" style="font-size:14px;margin-top:6px"></p>
@@ -149,19 +145,16 @@ code{font:12.5px "IBM Plex Mono",monospace;background:var(--panel2);padding:1px 
 
   <div class="panel">
     <h2>Races follow the news</h2>
-    <p class="zh">每分钟竞赛次数（500 µs 窗口，美国中部时间）。FOMC 13:00 那 10 分钟是之前的 5.6 倍；4/7 关税暴跌在 09:10 达到每分钟 2,310 次。</p>
     <div class="fig" id="tl" style="height:260px"></div>
   </div>
 
   <div class="three">
     <div class="panel">
       <h2>Book versions, Mac vs VM</h2>
-      <p class="zh">四个版本输出完全一致；两台机器上排序相同。</p>
       <div class="bars" id="versions" style="margin-top:8px"></div>
     </div>
     <div class="panel">
       <h2>Receive path and jitter</h2>
-      <p class="zh">录制节奏下，内核收到包 → 发出订单；以及 1 ms 定时唤醒晚了多少。</p>
       <div class="scroll"><table>
         <thead><tr><th>kernel → out, µs</th><th>p50</th><th>p99</th></tr></thead>
         <tbody><tr><td>Linux VM, spin</td><td>3.5</td><td>18</td></tr><tr><td>Linux VM, block</td><td>9.1</td><td>136</td></tr><tr><td>Mac, block + RT policy</td><td>11.0</td><td>83</td></tr><tr><td>Mac, spin, default</td><td>15.7</td><td>559</td></tr></tbody>
@@ -171,7 +164,6 @@ code{font:12.5px "IBM Plex Mono",monospace;background:var(--panel2);padding:1px 
     </div>
     <div class="panel">
       <h2>Correctness</h2>
-      <p class="zh">L3 订单簿与 CME 官方 MBP-10 逐档比对。</p>
       <div class="scroll"><table>
         <thead><tr><th>ESM5 levels matched</th><th>cold</th><th>warm</th></tr></thead>
         <tbody><tr><td>3/27 08:30–09:00</td><td>88.05%</td><td>98.12%</td></tr><tr><td>3/27 session, all securities</td><td>97.07%</td><td>99.13%</td></tr></tbody>
@@ -180,16 +172,39 @@ code{font:12.5px "IBM Plex Mono",monospace;background:var(--panel2);padding:1px 
     </div>
   </div>
 
+  <div class="two">
+    <div class="panel">
+      <h2>Conclusions: what speed is worth</h2>
+      <ul class="m">
+        <li><b>Value is lost between ~30 µs and 1 ms.</b> A taker keeps 92% of its fills at 10 µs, 80% at 100 µs and 57% at 1 ms; a maker 94%, 84% and 55%. Per-fill P&amp;L falls by 0.11–0.15 tick over the same range.</li>
+        <li><b>Below 10 µs nothing changes</b> (≤ 0.015 tick per fill), so the book's 60–220 ns is already fast enough; more nanoseconds do not move P&amp;L.</li>
+        <li><b>The OS and network tail sits in the steep part:</b> p99 83–559 µs on macOS, 18–137 µs on the VM. Controlling the tail is worth more than optimising the book.</li>
+        <li><b>Speed scales an edge, it does not make one:</b> every strategy tested loses at zero latency before fees.</li>
+        <li><b>Speed can hurt:</b> following a sweep at once pays the momentarily wide spread; waiting 1–100 ms improves the per-fill result from −0.91 to −0.67 tick.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>Conclusions: latency races</h2>
+      <ul class="m">
+        <li><b>Races are a large share of ES trading:</b> best levels cleared by ≥ 2 separate events within 100 µs carry 25% of front-month volume and are 21% of level clears, the same order as reported for FTSE 100 stocks.</li>
+        <li><b>Racers are microseconds apart:</b> the second is within 20 µs of the first in 55% of races and within 1 µs in 16%. Being 100 µs late loses essentially every race.</li>
+        <li><b>Sniping and escaping:</b> over half the races have ≥ 2 takers, and over half include a maker cancelling the stale quote.</li>
+        <li><b>Races follow information:</b> 5.6x more per minute at the FOMC statement, up to 2,310 per minute in the 2025-04-07 selloff, about 2x in the minutes before the 15:00 CT close.</li>
+        <li><b>Winners gain about 0.2 tick per contract</b> (mid 10 ms later, before fees), roughly $2.50 per contract taken in a race.</li>
+      </ul>
+    </div>
+  </div>
+
   <div class="panel">
     <h2>What each layer is worth</h2>
     <ul class="m">
-      <li><b>Book speed is solved.</b> Three optimisations took the update from 59.5 to 20.1 ns on the Mac; below 10 µs the latency curve is flat, so more nanoseconds do not change P&amp;L.</li>
-      <li><b>The tail is the lever.</b> OS jitter puts p99 at 83–559 µs on macOS and 18–137 µs on the VM, inside the 30 µs–1 ms band where a taker drops from 92% to 57% of its fills and a maker from 94% to 55%.</li>
-      <li><b>Cheap fixes that worked:</b> macOS real-time policy (wake-up 214 → 9 µs), Linux timer slack without root (81 → 31 µs), and spinning instead of blocking on the VM.</li>
-      <li><b>Races are microseconds apart:</b> the second racer is within 20 µs of the first in 55% of races and within 1 µs in 16%; the FOMC statement multiplied races per minute by 5.6.</li>
-      <li><b>Speed scales an edge, it does not make one:</b> every strategy tested loses at zero latency before fees, and following a sweep is worse when fast.</li>
+      <li><b>Correctness:</b> 99.13% of CME's levels matched over a full session with warm-up; every checked fill at the front of its queue.</li>
+      <li><b>Book speed is solved:</b> three optimisations took the book update from 59.5 to 20.1 ns on the Mac.</li>
+      <li><b>Cheap fixes that worked:</b> macOS real-time policy (wake-up 214 → 9 µs), Linux timer slack without root (81 → 31 µs), and spinning instead of blocking on the VM (p99 136 → 18 µs).</li>
+      <li><b>Next lever:</b> root-level tuning and kernel bypass on bare metal, aimed at the tail rather than the mean.</li>
     </ul>
   </div>
+
   <p class="note">CME MDP 3.0 course captures, ES front month, 10 days (2025-02-11 to 04-23), 30.8 h; the book replay is 2025-03-19 12:59–13:01 CT, sampled every 250 ms. Course data: keep this page within the course. One-contract orders, no fees, mid-price markouts; races counted from successful trades and cancels only. Code and reports: <code>sock-wy/Tickscope</code> · <code>reports/latency_value.md</code> · <code>reports/latency_races.md</code> · <code>reports/network_jitter.md</code> · <code>reports/validation_extended.md</code>.</p>
 </div>
 
