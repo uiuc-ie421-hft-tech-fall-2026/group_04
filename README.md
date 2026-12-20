@@ -18,7 +18,7 @@ captured UDP packets ──► MDP 3.0 / SBE decode ──► L3 order book ─�
 | 3. Replay + 7-stage latency instrumentation | Done (back to back, recorded pace, stress) |
 | 4. Code-level optimization (Mac) | 3 optimizations done, more planned |
 | 5. Network receive + system jitter (macOS) | Done: UDP multicast feed, kernel timestamps, scheduling settings (`reports/network_jitter.md`) |
-| 5b. System-level tuning (Linux) | Not started |
+| 5b. Same measurements on Linux | Done on the course VM without root (pinning only; `reports/network_jitter.md`) |
 | 6. Live viewer (shared memory) | Done: engine + viewer over shared memory (`engine/run_live.sh`) |
 | 7. Report | Not started |
 
@@ -115,6 +115,17 @@ setup: kernel→out p99 83 µs vs 559 µs for the default spinning receiver; the
 timer wake-up lateness from 214 to 9 µs (median) but throttles a thread that spins.
 Details: `reports/network_jitter.md`.
 
+## Linux (course VM, AMD EPYC Milan, no root)
+
+`engine/run_linux.sh` repeats every measurement on Linux. The four books give identical output and
+rank the same (hash: 217 ns vs 314 ns per packet, 4.0 M vs 2.9 M packets/s; the VM is ~3.5x slower
+than the Mac). The network path is much faster than on macOS: a spinning receiver gets each packet
+3.5 µs after the kernel (13 µs on the Mac), p99 18 µs, and loopback carries ~240 k packets/s without
+loss. Spinning beats blocking here (p99 18 vs 136 µs), the opposite of the Mac. Without root the
+only tuning possible is pinning, which does not reduce the hypervisor's interruptions (1.75% of a
+spinning thread's time) and makes a blocking receiver slower (median 7 → 39 µs). Summaries:
+`engine/results/linux/`.
+
 ## Running
 
 ```
@@ -126,6 +137,7 @@ bash tools/fetch_warmup.command  # copy 3/26 16:00 - 3/27 09:00 CT from the iClo
 bash engine/run_validate.sh   # warm-up study, every security, every captured day
 bash engine/run_net.sh        # #9: UDP multicast feed, spin vs blocking, pace up to max
 bash engine/run_jitter.sh     # #10: OS jitter and scheduling settings
+CPU=100 bash engine/run_linux.sh  # #10b: everything above on a Linux machine, no root needed
 
 # Python reference
 python book_py/l3book.py data.nosync/raw/20250327/ch310_133000.slim.zst --out out/ --security 4916
@@ -138,7 +150,7 @@ Python needs `zstandard` (and `pyarrow` for the Parquet export).
 - More code-level work: direct-indexed security table, fused decode/apply, hot/cold order layout,
   `-O3 -march=native`, LTO/PGO, cache warming between packets.
 - Two threads (feed handler → book) over a lock-free SPSC queue.
-- Linux system tuning (core isolation, pinning, frequency, huge pages) with `rdtsc` timing.
+- Linux tuning that needs root (core isolation, `SCHED_FIFO`, busy polling, kernel bypass) on bare metal.
 
 ## License
 

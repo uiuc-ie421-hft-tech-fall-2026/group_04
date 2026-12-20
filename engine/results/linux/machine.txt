@@ -1,0 +1,3 @@
+Linux 5.15.0-91-generic, 192 cpus, AMD EPYC-Milan Processor
+clocksource kvm-clock, load average: 0.78, 0.42, 0.16
+compiler g++ (Ubuntu 11.4.0-1ubuntu1~22.04.2) 11.4.0, benchmark core 100

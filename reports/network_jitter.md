@@ -1,4 +1,4 @@
-# Network receive (#9) and system jitter (#10) on macOS
+# Network receive (#9) and system jitter (#10) on macOS and Linux
 
 Machine: MacBook Pro, Apple M4 Pro, macOS 26.3 (Darwin 25.3). Data: 2025-03-27 08:30 CT, ES channel 310.
 Raw results: `engine/results/net/` (`run_net.sh`) and `engine/results/jitter/` (`run_jitter.sh`).
@@ -91,10 +91,99 @@ Findings:
 4. Run-to-run variation on a desktop is large (the blocking default gave 38 µs median in the #9 run
    and 12.5 µs here); compare settings within one run, as the tables above do.
 
-## What is left (needs Linux)
+## #10b The same measurements on Linux (course VM)
 
-The remaining median (~11 µs) and tail are inside the macOS network stack and scheduler, which a
-laptop does not let us isolate. On Linux: isolate cores (`isolcpus`, `nohz_full`), pin the receive
-thread (`rt.hpp` already supports `--cpu`), `SCHED_FIFO` + `mlockall`, socket busy polling
-(`SO_BUSY_POLL`), interrupt affinity, then kernel bypass (DPDK, ef_vi) with a real NIC and
-hardware timestamps, timed with `rdtsc`.
+Machine: course virtual machine (KVM), AMD EPYC Milan, 192 vCPUs, Ubuntu 22.04 (Linux 5.15), g++ 11.4
+-O2, clock source `kvm-clock`, stage timing with `rdtsc` (9.8 ns resolution, 16.8 ns per read).
+No root: `nice -20`, `SCHED_FIFO` and `mlockall` were refused, and core isolation (`isolcpus`,
+`nohz_full`) could not be set, so the only tuning available was pinning a thread to one core
+(core 100; the sender on core 102). Everything ran with `engine/run_linux.sh`; raw summaries are in
+`engine/results/linux/`.
+
+### Engine (`run_bench.sh`, back to back, mean ns per packet)
+
+| Version | Linux total | Linux 4_apply | Linux packets/s | Mac total | Mac 4_apply | Mac packets/s |
+|---|---|---|---|---|---|---|
+| baseline | 314 | 173 | 2.88 M | 101 | 59.5 | 8.99 M |
+| flat | 257 | 126 | 3.44 M | 84 | 43.0 | 10.73 M |
+| pool | 244 | 114 | 3.61 M | 76 | 35.5 | 11.74 M |
+| hash | 217 | 89 | 4.00 M | 60 | 20.1 | 14.36 M |
+
+All four books produce identical output on Linux (88.053% of MBP-10 levels matched without warm-up,
+the same as on the Mac). The ranking of the optimizations is the same on both machines: hash cuts
+the apply stage by 48% on Linux (66% on the Mac) and raises throughput by 39% (60%). The VM is about
+3.5x slower per packet. Part of the Linux per-stage numbers is the timer itself: one `rdtsc` read
+costs 16.8 ns, so stages 1, 6 and 7 (~17–21 ns) are almost pure measurement overhead.
+
+### Load (`run_stress.sh`, total p99)
+
+| Run | Speed | Offered avg | Linux baseline | Linux hash | Mac baseline | Mac hash |
+|---|---|---|---|---|---|---|
+| 1 day | x1000 | 1.71 M/s | 1.1 ms | 459 µs | 41 µs | 19 µs |
+| 1 day | x3000 | 5.14 M/s | 177 ms (saturated) | 59 ms (saturated) | 410 µs | 127 µs |
+| 3 days merged | x1000 | 3.94 M/s | 311 ms (saturated) | 67 ms (saturated) | 769 µs | 244 µs |
+| 3 days merged | x3000 | 11.82 M/s | 696 ms | 454 ms | 120 ms (saturated) | 7.3 ms |
+
+One rule explains both machines: the queue grows without bound once the average offered rate passes
+the back-to-back capacity (Linux 2.6–4.0 M packets/s, Mac 5.7–14 M depending on version and how many books are live). Below that point the p99 is set by
+bursts (the busiest millisecond holds 111–131 packets). The faster book moves the saturation point
+up and, past it, grows the queue more slowly.
+
+### Network receive (`run_net.sh`, µs)
+
+| Pace | Receive | Lost | kernel→out p50 / p99 / p99.9 (Linux) | Lost | kernel→out p50 / p99 / p99.9 (Mac) |
+|---|---|---|---|---|---|
+| x1 | spin | 0 | **3.5 / 17.9 / 191** | 0 | 13.0 / 158 / 469 |
+| x1 | block | 0 | 9.1 / 136 / 191 | 0 | 39.3 / 292 / 1,284 |
+| x100 (92 k pkt/s) | spin | 0 | 2.7 / 25.0 / 163 | 0 | 1.25 / 2.42 / 17.1 |
+| x100 | block | 0.28% | 5.5 / 2,985 / 6,512 | 0 | 4.17 / 20.0 / 105 |
+| as fast as possible | spin | 0.008% (241 k pkt/s) | 2.8 / 41.2 / 1,097 | 0.89% (124 k pkt/s) | 1.42 / 3.62 / 35.9 |
+| as fast as possible | block | 0 (230 k pkt/s) | 10.0 / 40.0 / 453 | 3.56% (131 k pkt/s) | 3.42 / 14.3 / 55.7 |
+
+1. **Linux loopback is faster at low rates and carries twice the rate.** At recorded pace a spinning
+   receiver gets the packet 3.5 µs after the kernel has it (13 µs on the Mac), and send→kernel is
+   ~3 µs instead of 80 µs. Linux sustains ~240 k packets/s with almost no loss; the Mac stops near
+   130 k and drops 1–4%.
+2. **The engine is now a visible share of the path:** stages 2–7 take 0.43 µs of a 3.5 µs median
+   (~12%, vs 1–2% on the Mac), so on a faster network path code-level work matters again.
+3. **Spinning wins on Linux.** At recorded pace spin gives p99 18 µs vs 136 µs for blocking, the
+   opposite of the Mac result. The blocking receiver also produced the worst outliers (one run at
+   x100 lost 0.28% with a 3 ms p99): when the thread sleeps, packets wait for it to be scheduled.
+
+### Jitter (`run_jitter.sh`, µs)
+
+| Test | default | pinned | pinned + RT (refused) |
+|---|---|---|---|
+| Busy loop: time lost / gaps per s / largest gap | 1.75% / 1,250 / 1,437 | 1.77% / 1,250 / 1,434 | 1.80% / 1,249 / 1,579 |
+| Wake every 1 ms: late p50 / p99 / p99.9 | 82.7 / 92.4 / 325 | 82.8 / 98.5 / 445 | 80.2 / 94.6 / 1,160 |
+| Network, spin: kernel→out p50 / p99 / p99.9 | 3.3 / 17.8 / 223 | 3.3 / 19.1 / 269 | 3.3 / 22.9 / 372 |
+| Network, block: kernel→out p50 / p99 / p99.9 | 7.0 / 97.8 / 167 | 38.8 / 160 / 331 | 38.9 / 159 / 213 |
+
+1. **Without root, nothing reduces jitter on this VM.** A spinning thread loses 1.75% of its time in
+   ~1,250 interruptions per second (largest 1.4 ms), with or without pinning: the interruptions come
+   from the hypervisor and kernel ticks, which only core isolation (`isolcpus`, `nohz_full`) and a
+   dedicated host would remove. That is about 6x the Mac's 0.3%.
+2. **Timer wake-ups are ~83 µs late at the median, very steadily.** The constant offset points to the
+   default Linux timer slack (50 µs for normal threads) plus the cost of waking a virtual CPU; it can be
+   tested without root via `prctl(PR_SET_TIMER_SLACK, 1)`. The Mac default was 214 µs, and 9 µs with the
+   macOS real-time policy.
+3. **Pinning hurts a blocking receiver on a VM** (median 7 → 39 µs): a pinned thread must wait for its
+   own idle virtual CPU to be woken by the hypervisor, while an unpinned one runs on whichever core is
+   already awake. A spinning thread keeps its core awake and is unaffected.
+
+### Mac vs Linux: which setup to use
+
+| | macOS laptop | Linux VM (no root) |
+|---|---|---|
+| Best receive setup | block + real-time policy (p99 83 µs) | spin, unpinned or pinned (p99 18 µs) |
+| What limits it | OS network path (~11 µs median), scheduler | hypervisor interruptions (1.75% of time), timer slack |
+| Loopback capacity | ~130 k packets/s, then loss | ~240 k packets/s, no loss |
+| Engine share of kernel→out | 1–2% | ~12% |
+
+## What is left
+
+Measured on Linux without root: the tuning that needs privileges is untested — core isolation
+(`isolcpus`, `nohz_full`), `SCHED_FIFO` + `mlockall`, interrupt affinity, socket busy polling
+(`SO_BUSY_POLL`), then kernel bypass (DPDK, ef_vi) with a real NIC and hardware timestamps on bare
+metal. Without root, the next things to try are `prctl(PR_SET_TIMER_SLACK, 1)` for a blocking receiver
+and a longer, repeated run to measure run-to-run spread on the shared VM.
