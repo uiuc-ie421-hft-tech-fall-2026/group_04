@@ -45,99 +45,9 @@
 #include "tickscope/clock.hpp"
 #include "tickscope/mbp10.hpp"
 #include "tickscope/mdp3.hpp"
+#include "tickscope/pipeline.hpp"
 
 using namespace tickscope;
-
-struct Packet {
-    uint64_t capture_ns;
-    uint64_t t;           // replay time: ns since the start of its own stream
-    const uint8_t* data;
-    uint32_t len;
-    uint8_t stream;       // 0 unless --merge combines several days
-};
-
-// Streams of different days share SecurityIDs and OrderIDs, so merged streams get their own
-// ID ranges. Stream 0 keeps the original IDs.
-inline void remap(Events& ev, uint8_t stream) {
-    if (!stream) return;
-    const int32_t sid_off = int32_t(stream) << 28;
-    const uint64_t oid_tag = uint64_t(stream) << 56;
-    for (auto& o : ev.orders) { o.security_id += sid_off; o.order_id ^= oid_tag; }
-    for (auto& l : ev.levels) l.security_id += sid_off;
-}
-
-static std::vector<uint8_t> read_file(const char* path) {
-    std::ifstream f(path, std::ios::binary | std::ios::ate);
-    if (!f) { std::fprintf(stderr, "cannot open %s\n", path); std::exit(1); }
-    std::vector<uint8_t> buf(size_t(f.tellg()));
-    f.seekg(0);
-    f.read(reinterpret_cast<char*>(buf.data()), std::streamsize(buf.size()));
-    return buf;
-}
-
-static void index_packets(const std::vector<uint8_t>& buf, uint8_t stream, std::vector<Packet>& out) {
-    size_t off = 0;
-    while (off + 16 <= buf.size()) {
-        const uint8_t* h = buf.data() + off;
-        const uint16_t len = rd<uint16_t>(h + 14);
-        if (off + 16 + len > buf.size()) break;
-        out.push_back({rd<uint64_t>(h), 0, h + 16, len, stream});
-        off += 16 + len;
-    }
-}
-
-// Tick size per security = gcd of every price seen (stand-in for template 54 definitions).
-static std::unordered_map<int32_t, int64_t> derive_ticks(const std::vector<Packet>& packets) {
-    std::unordered_map<int32_t, int64_t> g;
-    Events ev;
-    for (const auto& pk : packets) {
-        ev.clear();
-        decode_packet(pk.data, pk.len, ev);
-        remap(ev, pk.stream);
-        for (const auto& o : ev.orders)
-            if (o.price != PRICE_NULL) g[o.security_id] = std::gcd(g[o.security_id], o.price < 0 ? -o.price : o.price);
-        for (const auto& l : ev.levels)
-            if (l.price != PRICE_NULL) g[l.security_id] = std::gcd(g[l.security_id], l.price < 0 ? -l.price : l.price);
-    }
-    for (auto& [sid, t] : g)
-        if (t == 0) t = 1'000'000'000;
-    return g;
-}
-
-// ---- stages 6 and 7: strategy stub, order encoding, snapshot publishing ----------------
-
-struct OrderMsg {              // fixed-size outbound order (iLink-like layout, not sent anywhere)
-    uint64_t client_id;
-    int64_t price;
-    int32_t security_id;
-    int32_t qty;
-    uint8_t side;
-    uint8_t pad[7];
-};
-
-struct Snapshot {              // what the live viewer will read from shared memory
-    uint64_t seq;              // seqlock: odd while writing
-    uint64_t sending_time;
-    int64_t bid_px, bid_qty, ask_px, ask_qty;
-};
-
-struct Outbox {
-    std::vector<OrderMsg> ring = std::vector<OrderMsg>(4096);
-    uint64_t sent = 0;
-    Snapshot snap{};
-};
-
-// Imbalance rule on the front month: join the bid when it is 4x the ask (and vice versa).
-// The rule only exists to put a realistic decision on the critical path.
-struct Strategy {
-    int32_t sid;
-    uint64_t next_id = 1;
-    bool decide(int64_t bpx, int64_t bq, int64_t apx, int64_t aq, OrderMsg& out) {
-        if (bq > 4 * aq) { out = {next_id++, bpx, sid, 1, BID, {}}; return true; }
-        if (aq > 4 * bq) { out = {next_id++, apx, sid, 1, ASK, {}}; return true; }
-        return false;
-    }
-};
 
 // ---- statistics --------------------------------------------------------------------------
 
@@ -196,6 +106,14 @@ static int run(const Options& opt, const std::vector<Packet>& packets) {
     total.reserve(packets.size());
 
     uint64_t events_compared = 0, levels_compared = 0, levels_matched = 0;
+    uint64_t queue_checked = 0, queue_at_front = 0, queue_ahead_sum = 0;
+    struct QueueCheck {
+        int32_t sid;
+        uint8_t side;
+        int64_t px;
+        std::vector<std::pair<uint64_t, uint64_t>> ahead;   // (order id, priority) when the trade printed
+    };
+    std::vector<QueueCheck> pending_checks;
     uint64_t by_level[10] = {}, by_level_match[10] = {};
     uint64_t framing_errors = 0, seq_gaps = 0, skipped_refs = 0, orders_out = 0;
     uint32_t last_seq[256] = {};
@@ -225,7 +143,8 @@ static int run(const Options& opt, const std::vector<Packet>& packets) {
         }
         const uint64_t t1 = ticks();
 
-        frame_packet(pk.data, pk.len, fr);
+        if (validate) frame_packet<true>(pk.data, pk.len, fr);   // + trades, for the queue check
+        else frame_packet(pk.data, pk.len, fr);
         if (!fr.ok) ++framing_errors;
         if (last_seq[pk.stream] && fr.seq != last_seq[pk.stream] + 1) ++seq_gaps;
         last_seq[pk.stream] = fr.seq;
@@ -237,8 +156,35 @@ static int run(const Options& opt, const std::vector<Packet>& packets) {
         const uint64_t t3 = ticks();
 
         tob_sids.clear();
-        uint32_t oi = 0, li = 0;
+        uint32_t oi = 0, li = 0, fi = 0, ti = 0;
         for (const auto& m : ev.marks) {
+            if (validate && fi < m.n_fills) {
+                // Queue check (ES matches FIFO): a resting order filled by a trade must be at the
+                // front of its queue. Orders ahead of it are recorded now and judged at the end of
+                // the match event, because the feed reports trades first and the book changes of the
+                // same event (e.g. a cancel processed just before the match) only afterwards.
+                // Orders filled in the same trade, and the aggressor itself, are not "ahead".
+                const uint8_t aggr = ev.trades[ti].aggressor;
+                const int resting = aggr == 1 ? ASK : aggr == 2 ? BID : -1;
+                std::vector<uint64_t> ids;
+                for (uint32_t k = fi; k < m.n_fills; ++k) ids.push_back(ev.fills[k].order_id);
+                for (uint32_t k = fi; k < m.n_fills && resting >= 0; ++k) {
+                    int32_t sid; uint8_t side; int64_t px;
+                    if (!book.locate(ev.fills[k].order_id, sid, side, px) || sid != opt.validate_sid) continue;
+                    if (side != resting) continue;
+                    QueueCheck qc{sid, side, px, {}};
+                    bool reached = false;
+                    book.for_each_order(sid, side, px, [&](const QueuedOrder& q) {
+                        if (reached) return;
+                        if (q.order_id == ev.fills[k].order_id) { reached = true; return; }
+                        if (std::find(ids.begin(), ids.end(), q.order_id) == ids.end())
+                            qc.ahead.push_back({q.order_id, q.priority});
+                    });
+                    pending_checks.push_back(std::move(qc));
+                }
+                fi = m.n_fills;
+            }
+            ti = m.n_trades;
             for (; oi < m.n_orders; ++oi) {
                 book.apply(ev.orders[oi]);
                 tob_sids.push_back(ev.orders[oi].security_id);
@@ -248,6 +194,19 @@ static int run(const Options& opt, const std::vector<Packet>& packets) {
                     const LevelEvent& le = ev.levels[li];
                     mbp.apply(le);
                     touched.insert(MBP10::key(le.security_id, le.side));
+                }
+                if (m.end_of_event) {
+                    for (const auto& qc : pending_checks) {
+                        int still = 0;           // orders ahead that are still there, unchanged
+                        for (const auto& [oid, prio] : qc.ahead) {
+                            int32_t s2; uint8_t d2; int64_t p2; uint64_t q2;
+                            if (book.locate(oid, s2, d2, p2, &q2) && s2 == qc.sid && d2 == qc.side && p2 == qc.px && q2 == prio) ++still;
+                        }
+                        ++queue_checked;
+                        if (still == 0) ++queue_at_front;
+                        else queue_ahead_sum += uint64_t(still);
+                    }
+                    pending_checks.clear();
                 }
                 if (m.end_of_event && !touched.empty()) {
                     ++events_compared;
@@ -364,7 +323,14 @@ static int run(const Options& opt, const std::vector<Packet>& packets) {
                           100.0 * double(by_level_match[j]) / double(std::max<uint64_t>(by_level[j], 1)));
             js += b;
         }
-        js += "]}";
+        js += "]";
+        std::snprintf(b, sizeof b,
+                      ",\n  \"queue\": {\"filled_orders_checked\": %" PRIu64 ", \"at_front_pct\": %.3f, "
+                      "\"mean_orders_ahead_when_not\": %.2f, \"changes_in_place\": %" PRIu64 "}}",
+                      queue_checked, 100.0 * double(queue_at_front) / double(std::max<uint64_t>(queue_checked, 1)),
+                      double(queue_ahead_sum) / double(std::max<uint64_t>(queue_checked - queue_at_front, 1)),
+                      st.change_in_place);
+        js += b;
     }
     js += "\n}\n";
     std::fputs(js.c_str(), stdout);

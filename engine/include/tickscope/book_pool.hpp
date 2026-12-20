@@ -3,12 +3,14 @@
 //   2 "pool"  Orders live in one contiguous pool (std::vector) with a free list, and each
 //             price level's queue is an intrusive doubly linked list of pool indices.
 //             No heap allocation per order or per queue node; an order is one 48-byte record.
+//             Queue order follows MDOrderPriority (see book_baseline.hpp).
 //             The OrderID -> pool index lookup is still std::unordered_map.
 //   3 "hash"  Same, with the lookup replaced by an open-addressing hash table (linear
 //             probing, backward-shift deletion): one array, no nodes, no pointer chasing.
 //
 // Both are FlatPoolBook<Index>; only the Index type differs, so 2 vs 3 isolates the lookup.
 #pragma once
+#include <algorithm>
 #include <cstdint>
 #include <unordered_map>
 #include <vector>
@@ -139,13 +141,22 @@ public:
                 return;
             }
             {
-                unlink(idx);
                 Order& o = pool_[idx];
-                o.side = e.side;
-                o.price = e.price;
-                o.qty = e.qty;
-                if (e.priority != UINT64_NULL) o.priority = e.priority;
-                link(idx);
+                const bool same_place = o.side == e.side && o.price == e.price &&
+                                        (e.priority == UINT64_NULL || e.priority == o.priority);
+                if (same_place) {          // keeps its queue position (see book_baseline.hpp)
+                    PriceArray& a = secs_[o.security_id].side[o.side];
+                    a.slots[size_t(a.index(o.price))].qty += e.qty - o.qty;
+                    o.qty = e.qty;
+                    ++stats_.change_in_place;
+                } else {
+                    unlink(idx);
+                    o.side = e.side;
+                    o.price = e.price;
+                    o.qty = e.qty;
+                    if (e.priority != UINT64_NULL) o.priority = e.priority;
+                    link(idx);
+                }
             }
             ++stats_.n_change;
             break;
@@ -181,6 +192,42 @@ public:
 
     size_t resting_orders() const { return index_.size(); }
     const BookStats& stats() const { return stats_; }
+
+    // ---- queue inspection (viewer and queue validation; not on the timed path) ----
+    template <class F>
+    void for_each_level(int32_t sid, uint8_t side, int n, F f) const {
+        auto s = secs_.find(sid);
+        if (s == secs_.end()) return;
+        const PriceArray& a = s->second.side[side];
+        if (a.best < 0) return;
+        const int step = side == BID ? -1 : 1;
+        for (int64_t i = a.best; i >= 0 && i < int64_t(a.slots.size()) && n > 0; i += step)
+            if (a.slots[size_t(i)].count) { f(a.base + i * a.tick, a.slots[size_t(i)].qty, a.slots[size_t(i)].count); --n; }
+    }
+
+    template <class F>
+    void for_each_order(int32_t sid, uint8_t side, int64_t px, F f) const {
+        if (const Level* l = level(sid, side, px))
+            for (uint32_t i = l->head; i != NIL; i = pool_[i].next)
+                f(QueuedOrder{pool_[i].order_id, pool_[i].priority, pool_[i].qty});
+    }
+
+    bool locate(uint64_t oid, int32_t& sid, uint8_t& side, int64_t& px, uint64_t* prio = nullptr) const {
+        const uint32_t i = index_.find(oid);
+        if (i == NIL) return false;
+        sid = pool_[i].security_id; side = pool_[i].side; px = pool_[i].price;
+        if (prio) *prio = pool_[i].priority;
+        return true;
+    }
+
+    int orders_ahead(uint64_t oid, const uint64_t* skip, int n_skip) const {
+        const uint32_t i = index_.find(oid);
+        if (i == NIL) return -1;
+        int ahead = 0;
+        for (uint32_t j = pool_[i].prev; j != NIL; j = pool_[j].prev)
+            if (std::find(skip, skip + n_skip, pool_[j].order_id) == skip + n_skip) ++ahead;
+        return ahead;
+    }
 
 private:
     struct Order {                 // 48 bytes
@@ -263,17 +310,20 @@ private:
         free_ = idx;
     }
 
-    // append to the back of its price level
+    // insert into its price level by priority (lower = earlier); nearly always the back
     void link(uint32_t idx) {
         Order& o = pool_[idx];
         PriceArray& a = secs_[o.security_id].side[o.side];
         const size_t i = a.slot(o.price);
         Level& l = a.slots[i];
-        o.prev = l.tail;
-        o.next = NIL;
-        if (l.tail != NIL) pool_[l.tail].next = idx;
+        uint32_t after = l.tail;               // insert after this one (NIL = at the front)
+        while (after != NIL && pool_[after].priority > o.priority) after = pool_[after].prev;
+        o.prev = after;
+        o.next = after == NIL ? l.head : pool_[after].next;
+        if (o.next != NIL) pool_[o.next].prev = idx;
+        else l.tail = idx;
+        if (after != NIL) pool_[after].next = idx;
         else l.head = idx;
-        l.tail = idx;
         l.qty += o.qty;
         if (l.count++ == 0) a.added(int32_t(i));
     }

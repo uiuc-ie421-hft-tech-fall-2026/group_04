@@ -18,7 +18,7 @@ captured UDP packets ──► MDP 3.0 / SBE decode ──► L3 order book ─�
 | 3. Replay + 7-stage latency instrumentation | Done (back to back, recorded pace, stress) |
 | 4. Code-level optimization (Mac) | 3 optimizations done, more planned |
 | 5. System-level tuning (Linux) | Not started |
-| 6. Live viewer (shared memory) | Snapshot publishing in place; viewer not started |
+| 6. Live viewer (shared memory) | Done: engine + viewer over shared memory (`engine/run_live.sh`) |
 | 7. Report | Not started |
 
 ## Data
@@ -54,6 +54,12 @@ At the end of every matching event, each price level CME publishes in its MBP-10
 missing quantity from orders resting before the capture began (never extra quantity); in
 08:44–08:53, when the visible range contains only orders seen in the capture, the match is 100.0%
 at all ten levels. The Python reference and all four C++ book versions produce identical counts.
+
+Queue order is checked against the trades: every resting order a trade fills must be first in its
+queue. With queues ordered by CME's `MDOrderPriority` (a quantity reduction keeps its place, a price
+change or quantity increase goes to the back), 136,964 of 136,964 fills are at the front (100%).
+
+![TickScope viewer](docs/viewer.png)
 
 ## Results so far (MacBook Pro, Apple Silicon, clang -O2)
 
@@ -91,6 +97,7 @@ means are accurate). Full tables: `engine/results/summary.md`, `engine/results/s
 # C++ benchmarks (needs data.nosync/raw/20250327/ch310_13{30,40,50}00.slim.zst)
 bash engine/run_bench.sh      # validate all book versions, 5 timed runs each, paced runs
 bash engine/run_stress.sh     # latency vs offered load
+bash engine/run_live.sh       # live demo: engine + viewer
 
 # Python reference
 python book_py/l3book.py data.nosync/raw/20250327/ch310_133000.slim.zst --out out/ --security 4916
@@ -102,7 +109,7 @@ Python needs `zstandard` (and `pyarrow` for the Parquet export).
 
 - More code-level work: direct-indexed security table, fused decode/apply, hot/cold order layout,
   `-O3 -march=native`, LTO/PGO, cache warming between packets.
-- Two threads (feed handler → book) over a lock-free SPSC queue; shared-memory snapshot for the live viewer.
+- Two threads (feed handler → book) over a lock-free SPSC queue.
 - Linux system tuning (core isolation, pinning, frequency, huge pages) with `rdtsc` timing.
 
 ## License

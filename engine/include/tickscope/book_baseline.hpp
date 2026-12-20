@@ -2,13 +2,20 @@
 //
 //   orders   std::unordered_map<OrderID, Order>          O(1) lookup by id
 //   levels   std::map<price, Level> per security & side  sorted price levels
-//   queue    std::list<OrderID> per level                time priority, O(1) unlink
+//   queue    std::list per level, ordered by MDOrderPriority (lower = earlier), O(1) unlink
+//
+// Queue rule (CME price-time priority, as published in MDOrderPriority):
+//   new order                       -> placed by its priority (normally the back of the queue)
+//   change, same price and priority -> keeps its place (e.g. quantity reduced, partial fill)
+//   change of price or priority     -> leaves its place, re-queued by the new priority
 //
 // Every container allocates on the heap through the default allocator. This is the
 // reference that later versions (flat arrays, pools, custom hash) are measured against.
 #pragma once
+#include <algorithm>
 #include <cstdint>
 #include <functional>
+#include <iterator>
 #include <list>
 #include <map>
 #include <unordered_map>
@@ -20,6 +27,14 @@ namespace tickscope {
 struct BookStats {
     uint64_t n_new = 0, n_change = 0, n_delete = 0;
     uint64_t new_existing = 0, change_unknown = 0, delete_unknown = 0;
+    uint64_t change_in_place = 0;   // changes that kept their queue position
+};
+
+// Order seen through the queue-inspection API (viewer, queue validation).
+struct QueuedOrder {
+    uint64_t order_id;
+    uint64_t priority;
+    int32_t qty;
 };
 
 class BaselineBook {
@@ -27,7 +42,7 @@ public:
     struct Level {
         int64_t qty = 0;
         int32_t count = 0;
-        std::list<uint64_t> queue;            // order ids in arrival order
+        std::list<QueuedOrder> queue;         // ordered by priority, front = next to fill
     };
     using BidMap = std::map<int64_t, Level, std::greater<int64_t>>;
     using AskMap = std::map<int64_t, Level>;
@@ -43,7 +58,7 @@ public:
         int64_t price;
         int32_t qty;
         uint64_t priority;
-        std::list<uint64_t>::iterator pos;    // position in its level's queue
+        std::list<QueuedOrder>::iterator pos; // position in its level's queue
     };
 
     void apply(const OrderEvent& e) {
@@ -66,12 +81,22 @@ public:
             }
             {
                 Order& o = it->second;
-                remove_from_level(o, e.order_id);
-                o.side = e.side;               // security stays the order's own
-                o.price = e.price;
-                o.qty = e.qty;
-                if (e.priority != UINT64_NULL) o.priority = e.priority;
-                add_to_level(o, e.order_id);
+                const bool same_place = o.side == e.side && o.price == e.price &&
+                                        (e.priority == UINT64_NULL || e.priority == o.priority);
+                if (same_place) {              // keeps its queue position: only the size changes
+                    Level* l = level_mut(o.security_id, o.side, o.price);
+                    l->qty += e.qty - o.qty;
+                    o.qty = e.qty;
+                    o.pos->qty = e.qty;
+                    ++stats_.change_in_place;
+                } else {
+                    remove_from_level(o, e.order_id);
+                    o.side = e.side;           // security stays the order's own
+                    o.price = e.price;
+                    o.qty = e.qty;
+                    if (e.priority != UINT64_NULL) o.priority = e.priority;
+                    add_to_level(o, e.order_id);
+                }
             }
             ++stats_.n_change;
             break;
@@ -117,7 +142,50 @@ public:
     size_t resting_orders() const { return orders_.size(); }
     const BookStats& stats() const { return stats_; }
 
+    // ---- queue inspection (viewer and queue validation; not on the timed path) ----
+
+    // Up to n levels from the best price outward: f(price, qty, count).
+    template <class F>
+    void for_each_level(int32_t sid, uint8_t side, int n, F f) const {
+        auto s = secs_.find(sid);
+        if (s == secs_.end()) return;
+        auto walk = [&](const auto& m) {
+            for (auto it = m.begin(); it != m.end() && n-- > 0; ++it) f(it->first, it->second.qty, it->second.count);
+        };
+        if (side == BID) walk(s->second.bids);
+        else walk(s->second.asks);
+    }
+
+    // Orders at one price, front of the queue first: f(const QueuedOrder&).
+    template <class F>
+    void for_each_order(int32_t sid, uint8_t side, int64_t px, F f) const {
+        if (const Level* l = level(sid, side, px))
+            for (const auto& q : l->queue) f(q);
+    }
+
+    // Where an order rests; false if unknown.
+    bool locate(uint64_t oid, int32_t& sid, uint8_t& side, int64_t& px, uint64_t* prio = nullptr) const {
+        auto it = orders_.find(oid);
+        if (it == orders_.end()) return false;
+        sid = it->second.security_id; side = it->second.side; px = it->second.price;
+        if (prio) *prio = it->second.priority;
+        return true;
+    }
+
+    // Orders ahead of oid in its queue, not counting the ids in skip[]; -1 if unknown.
+    int orders_ahead(uint64_t oid, const uint64_t* skip, int n_skip) const {
+        auto it = orders_.find(oid);
+        if (it == orders_.end()) return -1;
+        const Level* l = level(it->second.security_id, it->second.side, it->second.price);
+        int ahead = 0;
+        for (auto q = l->queue.begin(); q != it->second.pos; ++q)
+            if (std::find(skip, skip + n_skip, q->order_id) == skip + n_skip) ++ahead;
+        return ahead;
+    }
+
 private:
+    Level* level_mut(int32_t sid, uint8_t side, int64_t px) { return const_cast<Level*>(level(sid, side, px)); }
+
     void insert(const OrderEvent& e) {
         Order& o = orders_[e.order_id];
         o = Order{e.security_id, e.side, e.price, e.qty, e.priority, {}};
@@ -129,7 +197,9 @@ private:
         Level& l = book[o.price];
         l.qty += o.qty;
         l.count += 1;
-        o.pos = l.queue.insert(l.queue.end(), oid);
+        auto at = l.queue.end();               // by priority; nearly always the back
+        while (at != l.queue.begin() && std::prev(at)->priority > o.priority) --at;
+        o.pos = l.queue.insert(at, QueuedOrder{oid, o.priority, o.qty});
     }
 
     template <class M>

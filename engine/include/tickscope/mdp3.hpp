@@ -3,6 +3,8 @@
 // Only the two templates the order book needs are decoded:
 //   46 MDIncrementalRefreshBook       price-level entries (MBP-10) + the order events behind them
 //   47 MDIncrementalRefreshOrderBook  order events that do not change the top 10 levels
+// plus, on request (frame_packet<true>), the trades the viewer and queue validation need:
+//   48 MDIncrementalRefreshTradeSummary  trade price/size/aggressor + every filled OrderID
 // Everything else is skipped by its MsgSize.
 //
 // Decoding writes plain structs into an Events buffer; the book never sees raw bytes.
@@ -52,15 +54,33 @@ struct LevelEvent {
     uint8_t side;
 };
 
+// One trade entry of template 48 (only decoded when asked for: viewer, queue validation).
+struct TradeEvent {
+    int64_t price;
+    int32_t qty;
+    int32_t security_id;
+    int32_t n_orders;
+    uint8_t aggressor;      // 1 = buy, 2 = sell, 0 = none
+};
+
+// One filled order listed in template 48 (aggressor and resting orders).
+struct FillEvent {
+    uint64_t order_id;
+    int32_t qty;
+};
+
 // Everything one packet produced, in feed order. `end_of_event` marks positions
 // (index into `marks`) where a matching event ended, so validation can run there.
 struct Events {
     struct Mark {
         uint32_t n_orders, n_levels;  // counts at the end of the message
         bool end_of_event;
+        uint32_t n_trades = 0, n_fills = 0;
     };
     std::vector<OrderEvent> orders;
     std::vector<LevelEvent> levels;
+    std::vector<TradeEvent> trades;   // template 48, only with frame_packet<true>
+    std::vector<FillEvent> fills;
     std::vector<Mark> marks;          // one per decoded 46/47 message
     uint32_t seq = 0;
     uint64_t sending_time = 0;
@@ -69,6 +89,8 @@ struct Events {
     void clear() {
         orders.clear();
         levels.clear();
+        trades.clear();
+        fills.clear();
         marks.clear();
         skipped_refs = 0;
     }
@@ -83,6 +105,8 @@ inline bool book_side(uint8_t entry_type, uint8_t& side) {
 
 // Stage "parse": packet header and message framing only. Each 46/47 message is recorded
 // as (template, block length, body, end); everything else is skipped by MsgSize.
+// WithTrades = true also records template 48 (trades), for the viewer and queue validation;
+// the timed benchmark path uses false.
 struct Frame {
     uint16_t tid, block;
     const uint8_t* body;
@@ -97,6 +121,7 @@ struct Frames {
     Frame f[64];
 };
 
+template <bool WithTrades = false>
 inline void frame_packet(const uint8_t* p, uint32_t len, Frames& fr) {
     fr.n = 0;
     fr.ok = len >= 12;
@@ -108,7 +133,7 @@ inline void frame_packet(const uint8_t* p, uint32_t len, Frames& fr) {
         const uint16_t size = rd<uint16_t>(p + off);
         if (size < 10 || off + size > len) { fr.ok = false; return; }
         const uint16_t tid = rd<uint16_t>(p + off + 4);
-        if ((tid == 46 || tid == 47) && fr.n < 64)
+        if ((tid == 46 || tid == 47 || (WithTrades && tid == 48)) && fr.n < 64)
             fr.f[fr.n++] = {tid, rd<uint16_t>(p + off + 2), p + off + 10, p + off + size};
         off += size;
     }
@@ -125,7 +150,25 @@ inline bool decode_frames(const Frames& fr, Events& ev) {
         const uint8_t* end = m.end;
         const uint8_t match = body[8];
         const uint8_t* g = body + m.block;
-        if (m.tid == 46) {
+        if (m.tid == 48) {
+            const uint16_t eblk = rd<uint16_t>(g);
+            const uint8_t ne = g[2];
+            const uint8_t* e0 = g + 3;
+            if (e0 + size_t(eblk) * ne > end) return false;
+            const uint8_t* og = e0 + size_t(eblk) * ne;
+            const uint16_t oblk = rd<uint16_t>(og);
+            const uint8_t no = og[7];
+            const uint8_t* o0 = og + 8;
+            if (o0 + size_t(oblk) * no > end) return false;
+            for (uint8_t i = 0; i < ne; ++i) {
+                const uint8_t* e = e0 + size_t(eblk) * i;
+                ev.trades.push_back({rd<int64_t>(e), rd<int32_t>(e + 8), rd<int32_t>(e + 12), rd<int32_t>(e + 20), e[24]});
+            }
+            for (uint8_t i = 0; i < no; ++i) {
+                const uint8_t* o = o0 + size_t(oblk) * i;
+                ev.fills.push_back({rd<uint64_t>(o), rd<int32_t>(o + 8)});
+            }
+        } else if (m.tid == 46) {
             // NoMDEntries: groupSize = blockLength u16 + numInGroup u8
             const uint16_t eblk = rd<uint16_t>(g);
             const uint8_t ne = g[2];
@@ -172,15 +215,16 @@ inline bool decode_frames(const Frames& fr, Events& ev) {
             }
         }
         ev.marks.push_back({uint32_t(ev.orders.size()), uint32_t(ev.levels.size()),
-                            (match & END_OF_EVENT) != 0});
+                            (match & END_OF_EVENT) != 0, uint32_t(ev.trades.size()), uint32_t(ev.fills.size())});
     }
     return true;
 }
 
 // Both stages in one call.
+template <bool WithTrades = false>
 inline bool decode_packet(const uint8_t* p, uint32_t n, Events& ev) {
     Frames fr;
-    frame_packet(p, n, fr);
+    frame_packet<WithTrades>(p, n, fr);
     return decode_frames(fr, ev) && fr.ok;
 }
 

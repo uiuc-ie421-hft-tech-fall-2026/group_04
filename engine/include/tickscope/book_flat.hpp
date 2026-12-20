@@ -12,7 +12,9 @@
 // the instrument definitions (template 54); the captures have none, so replay derives it from
 // the prices before timing starts.
 #pragma once
+#include <algorithm>
 #include <cstdint>
+#include <iterator>
 #include <list>
 #include <unordered_map>
 #include <vector>
@@ -27,7 +29,7 @@ public:
     struct Level {
         int64_t qty = 0;
         int32_t count = 0;
-        std::list<uint64_t> queue;
+        std::list<QueuedOrder> queue;         // ordered by priority (see book_baseline.hpp)
     };
 
     void set_tick(int32_t sid, int64_t tick) {
@@ -55,12 +57,22 @@ public:
             }
             {
                 Order& o = it->second;
-                remove_from_level(o);
-                o.side = e.side;
-                o.price = e.price;
-                o.qty = e.qty;
-                if (e.priority != UINT64_NULL) o.priority = e.priority;
-                add_to_level(o, e.order_id);
+                const bool same_place = o.side == e.side && o.price == e.price &&
+                                        (e.priority == UINT64_NULL || e.priority == o.priority);
+                if (same_place) {
+                    PriceArray& a = secs_[o.security_id].side[o.side];
+                    a.slots[size_t(a.index(o.price))].qty += e.qty - o.qty;
+                    o.qty = e.qty;
+                    o.pos->qty = e.qty;
+                    ++stats_.change_in_place;
+                } else {
+                    remove_from_level(o);
+                    o.side = e.side;
+                    o.price = e.price;
+                    o.qty = e.qty;
+                    if (e.priority != UINT64_NULL) o.priority = e.priority;
+                    add_to_level(o, e.order_id);
+                }
             }
             ++stats_.n_change;
             break;
@@ -98,6 +110,42 @@ public:
     const BookStats& stats() const { return stats_; }
     uint64_t off_tick() const { return off_tick_; }
 
+    // ---- queue inspection (viewer and queue validation; not on the timed path) ----
+    template <class F>
+    void for_each_level(int32_t sid, uint8_t side, int n, F f) const {
+        auto s = secs_.find(sid);
+        if (s == secs_.end()) return;
+        const PriceArray& a = s->second.side[side];
+        if (a.best < 0) return;
+        const int step = side == BID ? -1 : 1;
+        for (int64_t i = a.best; i >= 0 && i < int64_t(a.slots.size()) && n > 0; i += step)
+            if (a.slots[size_t(i)].count) { f(a.base + i * a.tick, a.slots[size_t(i)].qty, a.slots[size_t(i)].count); --n; }
+    }
+
+    template <class F>
+    void for_each_order(int32_t sid, uint8_t side, int64_t px, F f) const {
+        if (const Level* l = level(sid, side, px))
+            for (const auto& q : l->queue) f(q);
+    }
+
+    bool locate(uint64_t oid, int32_t& sid, uint8_t& side, int64_t& px, uint64_t* prio = nullptr) const {
+        auto it = orders_.find(oid);
+        if (it == orders_.end()) return false;
+        sid = it->second.security_id; side = it->second.side; px = it->second.price;
+        if (prio) *prio = it->second.priority;
+        return true;
+    }
+
+    int orders_ahead(uint64_t oid, const uint64_t* skip, int n_skip) const {
+        auto it = orders_.find(oid);
+        if (it == orders_.end()) return -1;
+        const Level* l = level(it->second.security_id, it->second.side, it->second.price);
+        int ahead = 0;
+        for (auto q = l->queue.begin(); q != it->second.pos; ++q)
+            if (std::find(skip, skip + n_skip, q->order_id) == skip + n_skip) ++ahead;
+        return ahead;
+    }
+
 private:
     struct Order {
         int32_t security_id;
@@ -105,7 +153,7 @@ private:
         int64_t price;
         int32_t qty;
         uint64_t priority;
-        std::list<uint64_t>::iterator pos;
+        std::list<QueuedOrder>::iterator pos;
     };
 
     struct PriceArray {
@@ -172,7 +220,9 @@ private:
         Level& l = a.slots[i];
         l.qty += o.qty;
         if (l.count++ == 0) a.added(int32_t(i));
-        o.pos = l.queue.insert(l.queue.end(), oid);
+        auto at = l.queue.end();               // by priority; nearly always the back
+        while (at != l.queue.begin() && std::prev(at)->priority > o.priority) --at;
+        o.pos = l.queue.insert(at, QueuedOrder{oid, o.priority, o.qty});
     }
 
     void remove_from_level(Order& o) {

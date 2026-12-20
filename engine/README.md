@@ -8,9 +8,15 @@ C++20, header-only core, no external libraries.
 | `include/tickscope/book_baseline.hpp` | **Baseline L3 book**, the standard design: `std::unordered_map` orders, `std::map` price levels, `std::list` queues, default allocator |
 | `include/tickscope/book_flat.hpp` | **Optimization 1** (`flat`): price levels in a flat array indexed by tick; everything else as in the baseline |
 | `include/tickscope/book_pool.hpp` | **Optimization 2** (`pool`): + orders in one contiguous pool with intrusive level queues (no per-order heap allocation). **Optimization 3** (`hash`): + open-addressing OrderID index instead of `std::unordered_map` |
+| `include/tickscope/pipeline.hpp` | Shared by replay and live: capture loading, per-day ID remapping, tick derivation, strategy stub and outbound order |
+| `include/tickscope/live_shm.hpp` | Shared-memory layout between the live engine and the viewer (seqlocked snapshots, trade ring, control atomics) |
 | `include/tickscope/mbp10.hpp` | CME's MBP-10 rebuilt from template 46, for validation only |
 | `include/tickscope/clock.hpp` | Timestamps: `mach_absolute_time` on macOS, `rdtsc` on x86-64; resolution, per-read overhead and monotonicity checked at start (replay refuses to run on a bad clock) |
 | `src/replay.cpp` | Loads captures into memory, replays them (back to back or at recorded pace), times 7 stages per packet, optional validation |
+| `src/live.cpp` | Live engine: replays one day at a chosen pace through the same 7 stages and publishes book, trades and latency to shared memory |
+| `viewer/viewer.cpp` | Viewer (Dear ImGui + ImPlot): L3 ladder with every order, top of book and trades, depth, live latency; controls pace, pause, day, book |
+| `run_live.sh` | Build engine and viewer, start both (the demo) |
+| `third_party/` | ImGui, ImPlot, GLFW, stb_image_write, for the viewer only (see `third_party/README.md`) |
 | `tools/prep_slim.py` | Decompresses `.slim.zst` slices to `.slim` |
 | `tools/summarize.py` | Median-of-runs comparison table → `results/summary.md` |
 | `tools/stress_summary.py` | Latency-vs-load tables from stress runs → `results/stress_summary.md` |
@@ -22,6 +28,20 @@ C++20, header-only core, no external libraries.
 bash engine/run_bench.sh     # from the repository root; data in data.nosync/ (see top-level README)
 ```
 Takes about 8 minutes (each paced run is 90 s).
+
+## Live demo
+```
+bash engine/run_live.sh            # optional: --book baseline|flat|pool|hash
+```
+Two processes: `build/live` replays a day and publishes to shared memory (`/tickscope.live`);
+`build/viewer` draws it. The engine never waits for the viewer (seqlocked snapshots, a trade ring,
+command atomics polled between packets), so opening or closing the viewer does not change the
+engine's path. Building the book snapshot (top 15 levels, up to 64 orders each) runs in the engine
+thread at most every 16 ms and is reported separately as "snapshot publish"; it is not part of the 7
+stages. Switching the book implementation in the viewer rebuilds the new book up to the current
+packet, then continues, so the same moment can be watched with each implementation.
+
+![viewer](../docs/viewer.png)
 
 ## Stress test
 `run_stress.sh` (about 6 minutes) answers "how much load before latency blows up":
@@ -55,6 +75,19 @@ Takes about 8 minutes (each paced run is 90 s).
 Every book version must reproduce the Python reference (`book_py/l3book.py`) on 2025-03-27
 08:30–09:00 CT: 1,479,613 events, 12,945,176 levels compared, 11,398,635 matched (88.053%).
 All four versions (baseline, flat, pool, hash) do.
+
+**Queue order.** CME matches ES first-in, first-out, and publishes each order's priority
+(`MDOrderPriority`). The books keep every price level's queue in priority order:
+- new order: placed by its priority (normally the back);
+- change at the same price with the same priority (a quantity reduction, e.g. a partial fill): keeps its place;
+- change of price, or a new priority (e.g. a quantity increase): leaves its place and is re-queued.
+
+Validation checks this against the trades: every resting order a trade (template 48) fills must be at
+the front of its queue, after skipping orders filled earlier in the same trade. Orders "ahead" are judged
+at the end of the match event, because the feed sends the trade first and the event's other book changes
+(e.g. a cancel the engine processed just before the match) only after it.
+Result on 2025-03-27 08:30–09:00 CT: **136,964 fills checked, 100.000% at the front of the queue**.
+The earlier rule (every change moves to the back) scored 94.85%.
 
 ## Notes from development
 - The first Mac run read the ARM generic timer (`cntvct_el0`) directly and got non-monotonic values,
