@@ -20,7 +20,7 @@ captured UDP packets ──► MDP 3.0 / SBE decode ──► L3 order book ─�
 | 5. Network receive + system jitter (macOS) | Done: UDP multicast feed, kernel timestamps, scheduling settings (`reports/network_jitter.md`) |
 | 5b. Same measurements on Linux | Done on the course VM without root (pinning only; `reports/network_jitter.md`) |
 | 6. Live viewer (shared memory) | Done: engine + viewer over shared memory (`engine/run_live.sh`) |
-| 7. Report | Not started |
+| 7. Report | Done ([Final report](FINAL_REPORT.md)) |
 
 ## Data
 
