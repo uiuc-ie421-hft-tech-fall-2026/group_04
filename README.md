@@ -20,7 +20,7 @@ captured UDP packets ──► MDP 3.0 / SBE decode ──► L3 order book ─�
 | 5. Network receive + system jitter (macOS) | Done: UDP multicast feed, kernel timestamps, scheduling settings (`reports/network_jitter.md`) |
 | 5b. Same measurements on Linux | Done on the course VM without root (pinning only; `reports/network_jitter.md`) |
 | 6. Live viewer (shared memory) | Done: engine + viewer over shared memory (`engine/run_live.sh`) |
-| 7. Report | Not started |
+| 7. Report | Done (`final/TickScope_Report.pdf`, `final/TickScope_Presentation.pptx`) |
 
 ## Data
 
@@ -46,6 +46,8 @@ Facts that shape the design:
 | `tools/fetch_es.py`, `fetch_es.command` | Pull capture slices from Box with rclone |
 | `reports/` | Data structure report and L3 validation report |
 | `engine/results/` | Raw benchmark and stress results (JSON) and summary tables |
+| `web/` | Interactive results console (`console.html`) |
+| `final/` | Final report (`TickScope_Report.pdf`), presentation (`TickScope_Presentation.pptx`), and peer evaluations |
 
 ## Correctness
 
